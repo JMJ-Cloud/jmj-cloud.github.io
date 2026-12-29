@@ -45,10 +45,6 @@ Not at first. We recommend three levels, described in Matt Paine's article on [M
 
 The principles are the same, but the tools are different. Oracle Integration Cloud (OIC) can publish integrations as MCP tools, so a separate server is often unnecessary. The article above covers that approach.
 
-## Does our financial data go to the AI provider?
-
-The results of each tool call do, because the assistant needs them to answer. That makes the tool list your main control: return only the columns the question needs, and leave out anything you would not share. Your agreement with the AI provider should cover how that data is stored and used.
-
 ## Do we need MCP, or an assistant inside an app?
 
 Use an [assistant inside your APEX app](/ai-for-oracle/apex-ai-assistant) when people already work in that app. Choose MCP when they already use Claude, ChatGPT or Copilot and want ERP answers there. The same reviewed PL/SQL can serve both.
