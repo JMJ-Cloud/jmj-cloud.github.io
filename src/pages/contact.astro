@@ -1,7 +1,7 @@
 ---
 // contact.astro
-// Contact page. The Project Assistant is the default; the form is one click away
-// (or at /contact#form) and takes over when the assistant is offline or full.
+// Contact page. Visitors use the Project Assistant; the form has no link of its own
+// and appears only when the assistant is offline, full or failing.
 // The form posts to the JMJWEB ORDS intake endpoint.
 // No plaintext email on this page (scraper bait); leads land in JMJWEB.WEB_INQUIRIES
 // and trigger a notification email out-of-band.
@@ -26,7 +26,8 @@ const CHAT_API =
     <div class="container">
       <h1 class="page-title fade-in fade-in-1">Get in Touch</h1>
       <p class="page-subtitle fade-in fade-in-2">
-        Tell us about your project. A senior engineer replies within one business day.
+        Tell our AI assistant about your project. A senior engineer replies within one
+        business day.
       </p>
     </div>
   </section>
@@ -34,11 +35,6 @@ const CHAT_API =
   <section class="contact-section">
     <div class="container">
       <div class="contact-content">
-        <div class="contact-switch fade-in fade-in-3" id="contact-switch" role="group" aria-label="How to reach us">
-          <button type="button" data-view="assistant" aria-pressed="true">Chat with our AI assistant</button>
-          <button type="button" data-view="form" aria-pressed="false">Send a message</button>
-        </div>
-
         <div id="view-assistant" class="fade-in fade-in-3">
           <ChatWidget endpoint={CHAT_API} />
         </div>
@@ -136,40 +132,6 @@ const CHAT_API =
     gap: var(--space-8);
     max-width: 900px;
     margin: 0 auto;
-  }
-
-  .contact-switch {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: var(--space-3);
-  }
-
-  .contact-switch[hidden] {
-    display: none;
-  }
-
-  .contact-switch button {
-    background-color: transparent;
-    border: 1px solid var(--border-subtle);
-    border-radius: var(--radius-md);
-    color: var(--text-secondary);
-    cursor: pointer;
-    font-family: var(--font-display);
-    font-size: var(--text-sm);
-    padding: var(--space-3) var(--space-4);
-    transition: border-color var(--transition-fast), color var(--transition-fast);
-  }
-
-  .contact-switch button:hover,
-  .contact-switch button[aria-pressed='true'] {
-    border-color: var(--accent-primary);
-    color: var(--accent-primary);
-  }
-
-  .contact-switch button:focus-visible {
-    outline: 2px solid var(--accent-primary);
-    outline-offset: 2px;
   }
 
   .form-note {
@@ -333,51 +295,32 @@ const CHAT_API =
 <script>
   import { trackLead } from '../lib/analytics';
 
-  // Assistant or form
-  type View = 'assistant' | 'form';
-  const switchEl = document.getElementById('contact-switch') as HTMLElement;
+  // The form stands in when the assistant cannot take the inquiry
   const noteEl = document.getElementById('cf-note') as HTMLElement;
 
-  function showView(view: View) {
-    (document.getElementById('view-assistant') as HTMLElement).hidden = view !== 'assistant';
-    (document.getElementById('view-form') as HTMLElement).hidden = view !== 'form';
-    switchEl.querySelectorAll<HTMLButtonElement>('button').forEach((button) => {
-      button.setAttribute('aria-pressed', String(button.dataset.view === view));
-    });
-  }
-
-  function useFormInstead(note: string, email = '') {
+  function showForm(note: string, email = '', keepChat = false) {
     noteEl.hidden = false;
     noteEl.textContent = note;
     const emailInput = document.getElementById('cf-email') as HTMLInputElement;
     if (!emailInput.value) emailInput.value = email;
-    showView('form');
+    (document.getElementById('view-assistant') as HTMLElement).hidden = !keepChat;
+    (document.getElementById('view-form') as HTMLElement).hidden = false;
   }
 
   function assistantOffline() {
-    switchEl.hidden = true;
     const typed = document.getElementById('aw-email-input') as HTMLInputElement;
-    useFormInstead('Our assistant is offline right now. Send us a message here instead.', typed.value.trim());
+    showForm('Our assistant is offline right now. Send us a message here instead.', typed.value.trim());
   }
-
-  switchEl.addEventListener('click', (e) => {
-    const button = (e.target as HTMLElement).closest<HTMLButtonElement>('button');
-    if (button) showView(button.dataset.view as View);
-  });
-
-  const showFormFromHash = () => {
-    if (window.location.hash === '#form') showView('form');
-  };
-  window.addEventListener('hashchange', showFormFromHash);
-  showFormFromHash();
 
   // The assistant may already have reported itself offline before this script ran
   if (!(document.getElementById('aw-offline') as HTMLElement).hidden) assistantOffline();
   document.addEventListener('assistant:unavailable', (e) => {
-    const { reason, email } = (e as CustomEvent<{ reason: string; email: string }>).detail;
-    if (reason === 'offline') assistantOffline();
-    else {
-      useFormInstead('Our assistant cannot start a new chat right now. Send us a message here instead.', email);
+    const { stage, email } = (e as CustomEvent<{ stage: string; email: string }>).detail;
+    if (stage === 'offline') assistantOffline();
+    else if (stage === 'chat') {
+      showForm('Our assistant cannot continue this chat right now. Send us a message here instead.', email, true);
+    } else {
+      showForm('Our assistant cannot start a new chat right now. Send us a message here instead.', email);
       document.getElementById('cf-name')?.focus();
     }
   });

@@ -11,16 +11,43 @@ async function mockAssistant(page: Page, enabled = 'Y', otp: object = { status: 
   await page.route('**/ords/jmjweb/chat/otp', (r) => r.fulfill(json(otp, otpStatus)));
 }
 
-test('contact page opens on the assistant, with the form one click away', async ({ page }) => {
+test('contact page offers only the assistant', async ({ page }) => {
   await mockAssistant(page);
   await page.goto('/contact');
   await expect(page.getByTestId('aw-email-input')).toBeVisible();
   await expect(page.locator('#contact-form')).toBeHidden();
-  await page.getByRole('button', { name: 'Send a message' }).click();
+  await expect(page.getByRole('button', { name: /send a message/i })).toHaveCount(0);
+});
+
+test('a mistyped email or code does not open the form', async ({ page }) => {
+  await mockAssistant(page);
+  await page.route('**/ords/jmjweb/chat/sessions', (r) =>
+    r.fulfill(json({ status: 'error', detail: 'invalid_code' }, 401)));
+  await page.goto('/contact');
+  await page.getByTestId('aw-email-input').fill('pat@example.com');
+  await page.getByTestId('aw-email-submit').click();
+  await page.getByTestId('aw-code-input').fill('000000');
+  await page.getByTestId('aw-code-submit').click();
+  await expect(page.getByTestId('aw-code-status')).toContainText('not right');
+  await expect(page.locator('#contact-form')).toBeHidden();
+});
+
+test('a chat cut off by the daily limit keeps its text and adds the form', async ({ page }) => {
+  await mockAssistant(page);
+  await page.route('**/ords/jmjweb/chat/sessions', (r) =>
+    r.fulfill(json({ status: 'ok', token: 'a'.repeat(64), greeting: 'Test greeting', remaining: 20 }, 201)));
+  await page.route('**/ords/jmjweb/chat/messages', (r) =>
+    r.fulfill(json({ status: 'error', detail: 'at_capacity' }, 503)));
+  await page.goto('/contact');
+  await page.getByTestId('aw-email-input').fill('pat@example.com');
+  await page.getByTestId('aw-email-submit').click();
+  await page.getByTestId('aw-code-input').fill('123456');
+  await page.getByTestId('aw-code-submit').click();
+  await page.getByTestId('aw-input').fill('hello');
+  await page.getByTestId('aw-send').click();
   await expect(page.locator('#contact-form')).toBeVisible();
-  await expect(page.getByTestId('aw-email-input')).toBeHidden();
-  await page.getByRole('button', { name: 'Chat with our AI assistant' }).click();
-  await expect(page.getByTestId('aw-email-input')).toBeVisible();
+  await expect(page.getByTestId('aw-log')).toContainText('Test greeting');
+  await expect(page.locator('#cf-email')).toHaveValue('pat@example.com');
 });
 
 test('contact page shows the form when the assistant is offline', async ({ page }) => {
@@ -28,7 +55,6 @@ test('contact page shows the form when the assistant is offline', async ({ page 
   await page.goto('/contact');
   await expect(page.locator('#contact-form')).toBeVisible();
   await expect(page.locator('#cf-note')).toContainText('offline');
-  await expect(page.locator('#contact-switch')).toBeHidden();
 });
 
 test('contact page moves to the form and keeps the email when the assistant is full', async ({ page }) => {

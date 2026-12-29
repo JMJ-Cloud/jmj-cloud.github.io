@@ -65,7 +65,7 @@ const { endpoint } = Astro.props;
   <!-- offline -->
   <div id="aw-offline" data-testid="aw-offline" hidden>
     <h2 class="aw-step-title">The assistant is offline right now</h2>
-    <p class="aw-step-sub">Please use the <a href="/contact#form">contact form</a> instead. We reply within one business day.</p>
+    <p class="aw-step-sub">Please use the <a href="/contact">contact form</a> instead. We reply within one business day.</p>
   </div>
 </div>
 
@@ -167,13 +167,15 @@ const { endpoint } = Astro.props;
     $('aw-log').appendChild(div);
     $('aw-log').scrollTop = $('aw-log').scrollHeight;
   }
-  // Lets the page offer the contact form when no chat can start
-  function reportUnavailable(reason: string) {
+  // Lets the contact page show its form when the assistant cannot take the inquiry
+  function reportUnavailable(stage: 'offline' | 'start' | 'chat') {
     root.dispatchEvent(new CustomEvent('assistant:unavailable', {
-      bubbles: true, detail: { reason, email: state.email },
+      bubbles: true, detail: { stage, email: state.email },
     }));
   }
-  const CANNOT_START = ['rate_limited', 'at_capacity', 'chat_disabled'];
+  // Errors the visitor can fix; any other failure before a chat starts is ours
+  const FIXABLE = ['invalid_email', 'invalid_code', 'code_expired', 'too_many_attempts'];
+  const CANNOT_CONTINUE = ['rate_limited', 'at_capacity', 'chat_disabled'];
   function renderChat() {
     $('aw-log').replaceChildren();
     state.log.forEach((m) => addBubble(m.role, m.text));
@@ -215,9 +217,12 @@ const { endpoint } = Astro.props;
       if (ok && body.status === 'ok') { state.email = email; show('aw-code'); $('aw-code-input').focus(); }
       else {
         $('aw-email-status').textContent = msg(body.detail);
-        if (CANNOT_START.includes(body.detail)) { state.email = email; reportUnavailable(body.detail); }
+        if (!FIXABLE.includes(body.detail)) { state.email = email; reportUnavailable('start'); }
       }
-    } catch { $('aw-email-status').textContent = MESSAGES.default; }
+    } catch {
+      $('aw-email-status').textContent = MESSAGES.default;
+      state.email = email; reportUnavailable('start');
+    }
     busy('aw-email-submit', false);
   });
 
@@ -250,9 +255,9 @@ const { endpoint } = Astro.props;
         save(state); renderChat(); show('aw-chat'); $('aw-input').focus();
       } else {
         $('aw-code-status').textContent = msg(body.detail);
-        if (CANNOT_START.includes(body.detail)) reportUnavailable(body.detail);
+        if (!FIXABLE.includes(body.detail)) reportUnavailable('start');
       }
-    } catch { $('aw-code-status').textContent = MESSAGES.default; }
+    } catch { $('aw-code-status').textContent = MESSAGES.default; reportUnavailable('start'); }
     busy('aw-code-submit', false);
   });
 
@@ -275,7 +280,10 @@ const { endpoint } = Astro.props;
       } else if (body.detail === 'session_expired') {
         sessionStorage.removeItem(STORE);
         $('aw-chat-status').textContent = msg(body.detail);
-      } else $('aw-chat-status').textContent = msg(body.detail);
+      } else {
+        $('aw-chat-status').textContent = msg(body.detail);
+        if (CANNOT_CONTINUE.includes(body.detail)) reportUnavailable('chat');
+      }
     } catch { $('aw-chat-status').textContent = MESSAGES.default; }
     busy('aw-send', false); $('aw-typing').hidden = true;
     input.focus();
@@ -305,7 +313,10 @@ const { endpoint } = Astro.props;
         try { summary = JSON.parse(body.brief)?.summary_text ?? ''; } catch { /* fallback brief */ }
         $('aw-done-summary').textContent = summary;
         show('aw-done'); $('aw-done').focus();
-      } else $('aw-chat-status').textContent = msg(body.detail);
+      } else {
+        $('aw-chat-status').textContent = msg(body.detail);
+        if (CANNOT_CONTINUE.includes(body.detail)) reportUnavailable('chat');
+      }
     } catch { $('aw-chat-status').textContent = MESSAGES.default; }
     busy('aw-wrapup', false); busy('aw-send', false); $('aw-typing').hidden = true;
   });
