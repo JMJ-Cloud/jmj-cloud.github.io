@@ -41,10 +41,6 @@ It depends on the documents, so we measure it on a sample of yours before you co
 
 In our [tax certificate project](/projects/azure-tax-certificate-extraction), which used Azure's document AI, the extraction service reported confidence scores of 95 to 99%. The score is stored beside each result, so low ones can be sent for review. A confidence score is not proof, which is why the review step stays.
 
-## Does our data have to leave our systems?
-
-Some of it does if you use a hosted AI model, because the model has to read the document or record. We agree what may be sent, and to which provider, before any work starts. Checks that need no AI run entirely inside your database.
-
 ## Is this only for one-time cleanups?
 
 No. The same checks can run as part of a load or on a schedule, so new errors are caught as they arrive. Our guide to [Oracle ERP data conversions with APEX](/blog/oracle-erp-data-conversions-with-apex) covers how we build loads that business users can run and correct themselves.
