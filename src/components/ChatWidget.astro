@@ -1,6 +1,6 @@
 ---
 // ChatWidget.astro
-// The whole /assistant chat state machine: email -> code -> chat -> done, plus an
+// The Project Assistant chat, used on /contact and /assistant: email -> code -> chat -> done, plus an
 // offline state driven by GET /chat/status. All LLM/visitor content is rendered
 // via textContent (never innerHTML): the chat log is not an HTML injection surface.
 interface Props { endpoint: string }
@@ -65,7 +65,7 @@ const { endpoint } = Astro.props;
   <!-- offline -->
   <div id="aw-offline" data-testid="aw-offline" hidden>
     <h2 class="aw-step-title">The assistant is offline right now</h2>
-    <p class="aw-step-sub">Please use the <a href="/contact">contact form</a> instead. We reply within one business day.</p>
+    <p class="aw-step-sub">Please use the <a href="/contact#form">contact form</a> instead. We reply within one business day.</p>
   </div>
 </div>
 
@@ -167,6 +167,13 @@ const { endpoint } = Astro.props;
     $('aw-log').appendChild(div);
     $('aw-log').scrollTop = $('aw-log').scrollHeight;
   }
+  // Lets the page offer the contact form when no chat can start
+  function reportUnavailable(reason: string) {
+    root.dispatchEvent(new CustomEvent('assistant:unavailable', {
+      bubbles: true, detail: { reason, email: state.email },
+    }));
+  }
+  const CANNOT_START = ['rate_limited', 'at_capacity', 'chat_disabled'];
   function renderChat() {
     $('aw-log').replaceChildren();
     state.log.forEach((m) => addBubble(m.role, m.text));
@@ -188,8 +195,8 @@ const { endpoint } = Astro.props;
     try {
       const res = await fetch(`${api}/status`);
       const body = await res.json();
-      if (body.enabled !== 'Y') { show('aw-offline'); return; }
-    } catch { show('aw-offline'); return; }
+      if (body.enabled !== 'Y') { show('aw-offline'); reportUnavailable('offline'); return; }
+    } catch { show('aw-offline'); reportUnavailable('offline'); return; }
     const saved = load();
     if (saved?.token) { state = saved; renderChat(); show('aw-chat'); }
   })();
@@ -206,7 +213,10 @@ const { endpoint } = Astro.props;
         email, website: ($('aw-website') as HTMLInputElement).value ?? '',
       });
       if (ok && body.status === 'ok') { state.email = email; show('aw-code'); $('aw-code-input').focus(); }
-      else $('aw-email-status').textContent = msg(body.detail);
+      else {
+        $('aw-email-status').textContent = msg(body.detail);
+        if (CANNOT_START.includes(body.detail)) { state.email = email; reportUnavailable(body.detail); }
+      }
     } catch { $('aw-email-status').textContent = MESSAGES.default; }
     busy('aw-email-submit', false);
   });
@@ -238,7 +248,10 @@ const { endpoint } = Astro.props;
         state = { token: body.token, email: state.email, remaining: body.remaining,
                   log: [{ role: 'assistant', text: body.greeting }] };
         save(state); renderChat(); show('aw-chat'); $('aw-input').focus();
-      } else $('aw-code-status').textContent = msg(body.detail);
+      } else {
+        $('aw-code-status').textContent = msg(body.detail);
+        if (CANNOT_START.includes(body.detail)) reportUnavailable(body.detail);
+      }
     } catch { $('aw-code-status').textContent = MESSAGES.default; }
     busy('aw-code-submit', false);
   });
