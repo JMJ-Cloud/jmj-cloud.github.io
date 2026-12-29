@@ -141,6 +141,7 @@ const { endpoint } = Astro.props;
     message_too_long: 'That message is too long (2000 characters max).',
     message_cap: 'This chat has reached its length limit. Click Send summary to finish.',
     empty_session: 'Say something first, then send the summary.',
+    email_limit: 'You have used all of today\'s chats for this email address. You can chat again tomorrow, or use the contact form.',
     rate_limited: 'The assistant is very popular today. Please try again tomorrow, or use the contact form.',
     session_expired: 'This chat session has ended. Refresh the page to start again.',
     chat_disabled: 'The assistant is offline right now. Please use the contact form.',
@@ -168,13 +169,15 @@ const { endpoint } = Astro.props;
     $('aw-log').scrollTop = $('aw-log').scrollHeight;
   }
   // Lets the contact page show its form when the assistant cannot take the inquiry
-  function reportUnavailable(stage: 'offline' | 'start' | 'chat') {
+  function reportUnavailable(stage: 'offline' | 'email_limit' | 'start' | 'chat') {
     root.dispatchEvent(new CustomEvent('assistant:unavailable', {
       bubbles: true, detail: { stage, email: state.email },
     }));
   }
   // Errors the visitor can fix; any other failure before a chat starts is ours
   const FIXABLE = ['invalid_email', 'invalid_code', 'code_expired', 'too_many_attempts'];
+  // email_limit: this address has had its chats for today, though others can still start one
+  const startStage = (d: Detail) => (d === 'email_limit' ? 'email_limit' : 'start');
   const CANNOT_CONTINUE = ['rate_limited', 'at_capacity', 'chat_disabled'];
   function renderChat() {
     $('aw-log').replaceChildren();
@@ -217,7 +220,7 @@ const { endpoint } = Astro.props;
       if (ok && body.status === 'ok') { state.email = email; show('aw-code'); $('aw-code-input').focus(); }
       else {
         $('aw-email-status').textContent = msg(body.detail);
-        if (!FIXABLE.includes(body.detail)) { state.email = email; reportUnavailable('start'); }
+        if (!FIXABLE.includes(body.detail)) { state.email = email; reportUnavailable(startStage(body.detail)); }
       }
     } catch {
       $('aw-email-status').textContent = MESSAGES.default;
@@ -255,7 +258,7 @@ const { endpoint } = Astro.props;
         save(state); renderChat(); show('aw-chat'); $('aw-input').focus();
       } else {
         $('aw-code-status').textContent = msg(body.detail);
-        if (!FIXABLE.includes(body.detail)) reportUnavailable('start');
+        if (!FIXABLE.includes(body.detail)) reportUnavailable(startStage(body.detail));
       }
     } catch { $('aw-code-status').textContent = MESSAGES.default; reportUnavailable('start'); }
     busy('aw-code-submit', false);

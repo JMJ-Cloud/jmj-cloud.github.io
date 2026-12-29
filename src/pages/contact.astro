@@ -320,7 +320,12 @@ const CHAT_API =
     else if (stage === 'chat') {
       showForm('Our assistant cannot continue this chat right now. Send us a message here instead.', email, true);
     } else {
-      showForm('Our assistant cannot start a new chat right now. Send us a message here instead.', email);
+      showForm(
+        stage === 'email_limit'
+          ? 'You have used all of today\'s chats for this email address. You can chat again tomorrow, or send us a message here now.'
+          : 'Our assistant cannot start a new chat right now. Send us a message here instead.',
+        email
+      );
       document.getElementById('cf-name')?.focus();
     }
   });

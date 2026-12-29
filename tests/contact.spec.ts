@@ -72,3 +72,21 @@ test('the assistant page offers the form when it is offline', async ({ page }) =
   await page.getByTestId('aw-offline').getByRole('link', { name: 'contact form' }).click();
   await expect(page.locator('#contact-form')).toBeVisible();
 });
+
+for (const step of ['otp', 'sessions']) {
+  test(`an email that has used today's chats is told so (${step})`, async ({ page }) => {
+    await mockAssistant(page);
+    await page.route(`**/ords/jmjweb/chat/${step}`, (r) =>
+      r.fulfill(json({ status: 'error', detail: 'email_limit' }, 429)));
+    await page.goto('/contact');
+    await page.getByTestId('aw-email-input').fill('pat@example.com');
+    await page.getByTestId('aw-email-submit').click();
+    if (step === 'sessions') {
+      await page.getByTestId('aw-code-input').fill('123456');
+      await page.getByTestId('aw-code-submit').click();
+    }
+    await expect(page.locator('#cf-note')).toContainText('You can chat again tomorrow');
+    await expect(page.locator('#contact-form')).toBeVisible();
+    await expect(page.locator('#cf-email')).toHaveValue('pat@example.com');
+  });
+}
