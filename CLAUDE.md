@@ -114,6 +114,5 @@ page that supports it. See `src/content/config.ts` for the fields.
 3. Commit and push
 
 **Changing Navigation**:
-1. Edit `src/components/Header.astro` for desktop nav
-2. Edit `src/components/MobileNav.astro` for mobile nav
-3. Keep both in sync
+1. Edit `src/lib/navigation.ts`, which feeds both the desktop header and the mobile drawer
+2. Keep it to about four items plus the "Talk to Us" button; every page is listed in `Footer.astro`

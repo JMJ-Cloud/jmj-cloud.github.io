@@ -17,7 +17,7 @@ for (const [slug, question] of SERVICES) {
     await page.goto(`/ai-for-oracle/${slug}`);
     await expect(page.getByRole('heading', { level: 1, name: question })).toBeVisible();
     await expect(page.locator('.post-answer')).toBeVisible();
-    await expect(page.getByRole('link', { name: 'Talk to Us' })).toBeVisible();
+    await expect(page.getByRole('main').getByRole('link', { name: 'Talk to Us' })).toBeVisible();
     expect((await structuredData(page)).map((node) => node['@type'])).toContain('Service');
   });
 }
@@ -29,16 +29,41 @@ test('AI for Oracle is in the navigation and links to every service', async ({ p
 });
 
 test('desktop navigation fits on one line at its narrowest width', async ({ page }) => {
-  await page.setViewportSize({ width: 1024, height: 768 });
+  await page.setViewportSize({ width: 768, height: 1024 });
   await page.goto('/');
   const heights = await page
-    .locator('.nav-desktop .nav-link')
-    .evaluateAll((links) => links.map((link) => link.getClientRects().length));
-  expect(heights.every((lines) => lines === 1)).toBe(true);
+    .locator('.nav-desktop .nav-link, .nav-desktop .nav-action')
+    .evaluateAll((links) => links.map((link) => link.clientHeight));
+  // A label that wraps to a second line is taller than 45px
+  expect(Math.max(...heights)).toBeLessThan(45);
   const overflow = await page.evaluate(
     () => document.documentElement.scrollWidth - document.documentElement.clientWidth
   );
   expect(overflow).toBeLessThanOrEqual(0);
+});
+
+test('Services menu opens, and closes on Escape and outside clicks', async ({ page }) => {
+  await page.goto('/');
+  const services = page.locator('.nav-group summary');
+  const expertise = page.locator('.nav-desktop').getByRole('link', { name: 'Expertise' });
+  await services.click();
+  await expect(expertise).toBeVisible();
+  await page.keyboard.press('Escape');
+  await expect(expertise).toBeHidden();
+  await expect(services).toBeFocused();
+  await services.click();
+  await page.locator('.hero-title').click();
+  await expect(expertise).toBeHidden();
+});
+
+test('mobile menu lists the service pages and the contact button', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/');
+  await page.locator('.menu-toggle').click();
+  const menu = page.locator('#mobile-nav');
+  await expect(menu.getByRole('link', { name: 'Software Factory' })).toBeVisible();
+  await menu.getByRole('link', { name: 'Talk to Us' }).click();
+  await expect(page).toHaveURL(/\/contact/);
 });
 
 test('article names its author and ends with a matching contact prompt', async ({ page }) => {

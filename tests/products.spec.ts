@@ -8,7 +8,7 @@ test('solution page renders content and consulting CTA', async ({ page }) => {
   await expect(
     page.getByRole('heading', { name: 'We implement this in your tenancy' })
   ).toBeVisible();
-  await expect(page.getByRole('link', { name: 'Talk to Us' })).toBeVisible();
+  await expect(page.getByRole('main').getByRole('link', { name: 'Talk to Us' })).toBeVisible();
 });
 
 test('compass page renders with embedded demo and beta link', async ({ page }) => {
@@ -22,7 +22,7 @@ test('relay page renders with embedded demo', async ({ page }) => {
   await page.goto('/products/relay');
   await expect(page.getByRole('heading', { level: 1, name: 'JMJ Relay' })).toBeVisible();
   await expect(page.locator('iframe[src="/demos/relay/index.html"]')).toBeAttached();
-  await expect(page.getByRole('link', { name: 'Talk to Us' })).toBeVisible();
+  await expect(page.getByRole('main').getByRole('link', { name: 'Talk to Us' })).toBeVisible();
 });
 
 test('products hub lists both tiers', async ({ page }) => {
@@ -35,8 +35,9 @@ test('products hub lists both tiers', async ({ page }) => {
   await expect(page.getByRole('link', { name: /OIC OAuth Service Account/ })).toBeVisible();
 });
 
-test('desktop nav includes Products link', async ({ page }) => {
+test('desktop nav includes Products link under Services', async ({ page }) => {
   await page.goto('/');
+  await page.locator('.nav-group summary').click();
   await expect(
     page.locator('.nav-desktop').getByRole('link', { name: 'Products' })
   ).toBeVisible();
