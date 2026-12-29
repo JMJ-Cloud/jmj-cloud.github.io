@@ -4,6 +4,7 @@ date: 2026-11-12
 author: "JMJ Cloud"
 tags: ["APEX", "Oracle ERP", "AI Agents", "RPA", "Automation", "E-Business Suite", "Integration"]
 summary: "In 2020 the question was whether to buy an RPA bot. In 2026 it is whether an AI agent should do the work. Our answer has the same core: let an APEX page call the ERP's own APIs for the transaction itself, and use AI at the edges, where it reads, explains and drafts for a person to confirm."
+description: "RPA bot, AI agent or APEX page? Why Oracle ERP transactions belong in an APEX page that calls the ERP's own APIs, with AI reading and drafting."
 ---
 
 *Originally published in 2020 by Jon Dixon. Rewritten in November 2026 for the move from RPA bots to AI agents.*

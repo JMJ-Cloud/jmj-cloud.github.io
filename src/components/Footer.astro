@@ -16,6 +16,7 @@
       <nav class="footer-nav" aria-label="Footer navigation">
         <ul class="footer-links">
           <li><a href="/">Home</a></li>
+          <li><a href="/ai-for-oracle">AI for Oracle</a></li>
           <li><a href="/software-factory">Software Factory</a></li>
           <li><a href="/products">Products</a></li>
           <li><a href="/portfolio">Portfolio</a></li>
@@ -104,6 +105,7 @@
   }
 
   .footer-links a {
+    white-space: nowrap;
     font-family: var(--font-display);
     font-size: var(--text-sm);
     color: var(--text-secondary);
@@ -174,7 +176,8 @@
 
     .footer-links {
       flex-direction: row;
-      gap: var(--space-8);
+      flex-wrap: wrap;
+      gap: var(--space-3) var(--space-6);
     }
   }
 </style>

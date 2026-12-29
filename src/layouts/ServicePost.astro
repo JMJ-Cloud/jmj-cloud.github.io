@@ -1,0 +1,201 @@
+---
+// ServicePost.astro
+// AI service page: question, direct answer, proof, detail, contact prompt
+import type { CollectionEntry } from 'astro:content';
+import BaseLayout from './BaseLayout.astro';
+import ContactPrompt from '../components/ContactPrompt.astro';
+import { breadcrumbSchema, serviceSchema } from '../lib/schema';
+
+interface Props {
+  service: CollectionEntry<'services'>;
+}
+
+const { service } = Astro.props;
+const { title, name, metaTitle, description, answer, updated, proof, promptHeading, promptText } = service.data;
+
+const path = `/ai-for-oracle/${service.slug}/`;
+const formattedDate = updated.toLocaleDateString('en-US', {
+  year: 'numeric',
+  month: 'long',
+  day: 'numeric',
+  timeZone: 'UTC',
+});
+
+const schema = [
+  serviceSchema({ name, description, url: new URL(path, Astro.site).href }),
+  breadcrumbSchema([
+    { name: 'AI for Oracle', path: '/ai-for-oracle/' },
+    { name, path },
+  ]),
+];
+---
+
+<BaseLayout title={metaTitle} description={description} currentPath="/ai-for-oracle" schema={schema}>
+  <article class="service-post">
+    <div class="container">
+      <header class="post-header">
+        <a href="/ai-for-oracle" class="back-link">
+          <span aria-hidden="true">←</span> AI for Oracle
+        </a>
+        <p class="service-name">{name}</p>
+        <h1 class="post-title">{title}</h1>
+        <p class="post-answer">{answer}</p>
+        <p class="post-updated">
+          Updated <time datetime={updated.toISOString()}>{formattedDate}</time>
+        </p>
+      </header>
+
+      <div class="proof-grid">
+        {proof.map((item) => (
+          <a href={item.href} class="proof-item glow-border">
+            <span class="proof-value">{item.value}</span>
+            <span class="proof-label">{item.label}</span>
+          </a>
+        ))}
+      </div>
+
+      <div class="post-content prose">
+        <slot />
+      </div>
+
+      <ContactPrompt heading={promptHeading} text={promptText} />
+    </div>
+  </article>
+</BaseLayout>
+
+<style>
+  .service-post {
+    padding: var(--space-12) 0 var(--space-20);
+  }
+
+  .post-header,
+  .proof-grid,
+  .post-content {
+    max-width: 700px;
+    margin: 0 auto;
+  }
+
+  .back-link {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    font-family: var(--font-display);
+    font-size: var(--text-sm);
+    color: var(--text-secondary);
+    text-decoration: none;
+    margin-bottom: var(--space-6);
+    transition: color var(--transition-fast);
+  }
+
+  .back-link:hover {
+    color: var(--accent-primary);
+  }
+
+  .service-name {
+    font-family: var(--font-display);
+    font-size: var(--text-sm);
+    color: var(--accent-primary);
+    margin-bottom: var(--space-3);
+  }
+
+  .post-title {
+    font-size: var(--text-3xl);
+    line-height: 1.2;
+    margin-bottom: var(--space-6);
+  }
+
+  .post-answer {
+    font-size: var(--text-lg);
+    color: var(--text-primary);
+    padding-left: var(--space-4);
+    border-left: 3px solid var(--accent-primary);
+  }
+
+  .post-updated {
+    font-size: var(--text-sm);
+  }
+
+  .proof-grid {
+    display: grid;
+    gap: var(--space-4);
+    margin-top: var(--space-8);
+  }
+
+  .proof-item {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+    padding: var(--space-4);
+    background-color: var(--bg-secondary);
+    border-radius: var(--radius-md);
+    text-decoration: none;
+  }
+
+  .proof-value {
+    font-family: var(--font-display);
+    font-size: var(--text-2xl);
+    color: var(--accent-primary);
+  }
+
+  .proof-label {
+    font-size: var(--text-sm);
+    color: var(--text-secondary);
+  }
+
+  .prose {
+    font-size: var(--text-base);
+    line-height: 1.8;
+    color: var(--text-secondary);
+  }
+
+  .prose :global(h2) {
+    font-size: var(--text-2xl);
+    margin-top: var(--space-12);
+    margin-bottom: var(--space-4);
+    color: var(--text-primary);
+  }
+
+  .prose :global(ul),
+  .prose :global(ol),
+  .prose :global(table) {
+    margin: var(--space-4) 0;
+  }
+
+  .prose :global(a) {
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+
+  .prose :global(strong) {
+    color: var(--text-primary);
+    font-weight: 600;
+  }
+
+  .prose :global(table) {
+    display: block;
+    overflow-x: auto;
+    border-collapse: collapse;
+    font-size: var(--text-sm);
+  }
+
+  .prose :global(th),
+  .prose :global(td) {
+    padding: var(--space-3) var(--space-4);
+    border: 1px solid var(--border-subtle);
+    text-align: left;
+    vertical-align: top;
+  }
+
+  .prose :global(th) {
+    color: var(--text-primary);
+    background-color: var(--bg-secondary);
+  }
+
+  @media (min-width: 640px) {
+    .proof-grid {
+      grid-auto-flow: column;
+      grid-auto-columns: minmax(0, 1fr);
+      grid-template-columns: none;
+    }
+  }
+</style>

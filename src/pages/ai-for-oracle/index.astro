@@ -1,0 +1,116 @@
+---
+// ai-for-oracle/index.astro
+// AI services hub
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import AiServiceCards from '../../components/AiServiceCards.astro';
+import ContactPrompt from '../../components/ContactPrompt.astro';
+import ProjectCard from '../../components/ProjectCard.astro';
+import { COMPANY } from '../../lib/site';
+
+const PROOF_SLUGS = [
+  'ai-plant-statistics-apex-26',
+  'ai-accrual-automation-fusion-gl',
+  'manufacturing-execution-system-apex',
+];
+
+const projects = await getCollection('projects');
+const proof = PROOF_SLUGS.map((slug) => projects.find((project) => project.slug === slug)).filter(
+  (project) => project !== undefined
+);
+---
+
+<BaseLayout
+  title="AI for Oracle ERP, EBS and APEX"
+  description="AI assistants in Oracle APEX apps, ERP data cleanup, Claude Code for Oracle teams, and secure AI access to E-Business Suite, from senior Oracle engineers."
+  currentPath="/ai-for-oracle"
+>
+  <section class="ai-hero">
+    <div class="container">
+      <h1 class="page-title">Put AI to work inside your Oracle ERP</h1>
+      <p class="page-intro">{COMPANY.description}</p>
+    </div>
+  </section>
+
+  <section class="ai-section">
+    <div class="container">
+      <h2 class="section-title">What we can do for you</h2>
+      <AiServiceCards />
+    </div>
+  </section>
+
+  <section class="ai-section">
+    <div class="container">
+      <h2 class="section-title">Where should we start?</h2>
+      <p class="section-intro">
+        Start small: one app, one data problem or one area of code. Senior engineers lead the
+        work, your security rules stay in charge, and you own the code. We bill in 30-minute
+        increments with no minimum commitment.
+      </p>
+    </div>
+  </section>
+
+  <section class="ai-section">
+    <div class="container">
+      <h2 class="section-title">AI projects we have worked on</h2>
+      <div class="projects-grid">
+        {proof.map((project) => (
+          <ProjectCard
+            title={project.data.title}
+            summary={project.data.summary}
+            technologies={project.data.technologies}
+            industry={project.data.industry}
+            metrics={project.data.metrics}
+            slug={project.slug}
+          />
+        ))}
+      </div>
+
+      <ContactPrompt
+        heading="Not sure what AI could do for you?"
+        text="Tell us what takes your team too long, and a senior engineer will reply within one business day."
+      />
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .ai-hero {
+    padding: var(--space-20) 0 var(--space-12);
+    text-align: center;
+  }
+
+  .page-title {
+    font-size: var(--text-3xl);
+    margin-bottom: var(--space-6);
+  }
+
+  .page-intro,
+  .section-intro {
+    max-width: 700px;
+    margin: 0 auto;
+    font-size: var(--text-lg);
+    text-align: center;
+  }
+
+  .ai-section {
+    padding: var(--space-12) 0;
+  }
+
+  .section-title {
+    font-size: var(--text-2xl);
+    text-align: center;
+    margin-bottom: var(--space-8);
+  }
+
+  .projects-grid {
+    display: grid;
+    gap: var(--space-6);
+  }
+
+  @media (min-width: 1024px) {
+    .projects-grid {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+</style>

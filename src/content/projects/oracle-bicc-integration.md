@@ -4,6 +4,7 @@ status: "Completed"
 date: 2025-01-01
 year: 2025
 summary: "Replaced unreliable BI Publisher extracts with automated BICC integration delivering near real-time data synchronization between Oracle Fusion Cloud and Autonomous Database for pharmaceutical research analytics."
+description: "BICC extracts from Oracle Fusion Cloud to Autonomous Database every 15 minutes, replacing unreliable BI Publisher extracts for research analytics."
 technologies:
   - "Oracle BICC"
   - "Oracle Cloud Infrastructure (OCI)"

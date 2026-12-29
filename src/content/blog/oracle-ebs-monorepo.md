@@ -4,6 +4,7 @@ date: 2026-03-01
 author: "JMJ Cloud"
 tags: ["Oracle EBS", "Claude Code", "AI-Assisted Development", "PL/SQL", "Monorepo", "Edition-Based Redefinition", "ORDS", "Oracle APEX"]
 summary: "How consistent structure, embedded standards, and 143 context files turn Claude Code into an expert on your Oracle EBS extensions and integrations, no database connection required."
+description: "How to set up Claude Code for Oracle EBS: one repository, written standards and 143 context files, with no database connection required."
 ---
 
 *It starts with how you structure the repo.*

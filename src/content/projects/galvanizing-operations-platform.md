@@ -4,6 +4,7 @@ status: "Active"
 date: 2024-10-01
 year: 2024
 summary: "Built comprehensive digital platform integrating Oracle EBS with iOS mobile apps, customer portal, and environmental compliance tracking across 40+ galvanizing plants, eliminating paper and delivering real-time visibility."
+description: "Oracle APEX, E-Business Suite and iOS apps on one platform for 40+ galvanizing plants, with a customer portal and environmental compliance tracking."
 technologies:
   - "Oracle APEX"
   - "Oracle E-Business Suite"

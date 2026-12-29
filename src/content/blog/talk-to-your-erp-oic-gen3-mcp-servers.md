@@ -4,6 +4,7 @@ date: 2026-02-10
 author: "Matt Paine"
 tags: ["Oracle", "OIC", "AI", "MCP", "ERP", "Integration", "OCI", "Fusion", "Automation"]
 summary: "With Oracle Integration 3 (Gen 3) projects now configurable as MCP servers, the pieces are coming together for agentic AI to handle the repetitive orchestration of ERP operations. This post explores what becomes possible when you connect conversational AI to your Oracle Financials environment."
+description: "Oracle Integration 3 projects can now act as MCP servers. What AI agents could do for Oracle Financials, and how to keep them secure."
 ---
 
 If you've spent any time administering Oracle Fusion Financials, you know the reality: most of the job isn't complex decision-making. It's orchestrating the same set of ERP operations, over and over, with different parameters and judgment calls. Check period statuses. Triage journal errors. Monitor integrations. Run reports. Resubmit failed files. Navigate screen after screen after screen.

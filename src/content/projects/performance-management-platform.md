@@ -4,6 +4,7 @@ status: "Active"
 date: 2024-11-01
 year: 2021
 summary: "Comprehensive Oracle APEX solution streamlining employee performance reviews, objectives tracking, and multi-level approval workflows across global operations."
+description: "An Oracle APEX application for employee performance reviews, objectives and multi-level approvals across a global manufacturer."
 technologies:
   - "Oracle APEX"
   - "Oracle Database"

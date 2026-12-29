@@ -23,6 +23,8 @@ const { Content } = await post.render();
   author={post.data.author}
   tags={post.data.tags}
   summary={post.data.summary}
+  description={post.data.description}
+  updated={post.data.updated}
   archived={isArchived(post)}
 >
   <Content />

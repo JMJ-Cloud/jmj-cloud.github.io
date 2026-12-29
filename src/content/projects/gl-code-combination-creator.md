@@ -4,6 +4,7 @@ status: "Completed"
 date: 2025-01-08
 year: 2026
 summary: "Built intelligent Oracle Integration Cloud solution that automatically creates required GL code combinations for BirchStreet integration, eliminating validation errors and enabling seamless financial data flow."
+description: "An Oracle Integration Cloud solution that creates GL code combinations in Fusion automatically, in batches of 1,000, for a BirchStreet integration."
 technologies:
   - "Oracle Integration Cloud (OIC)"
   - "Oracle Fusion General Ledger"

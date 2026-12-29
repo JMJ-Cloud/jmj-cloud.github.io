@@ -4,6 +4,7 @@ status: "Active"
 date: 2026-11-01
 year: 2026
 summary: "An Oracle APEX page that turns a manual, spreadsheet-driven monthly accrual into a drag-and-drop run: fixed rules propose the journal, an AI assistant explains every figure, and the analyst confirms before Oracle Integration Cloud loads it into Fusion General Ledger."
+description: "An Oracle APEX page that proposes monthly accrual journals from fixed rules. An AI assistant explains each figure, and an analyst confirms before Fusion."
 technologies:
   - "Oracle APEX 26.1"
   - "APEX AI Agents"

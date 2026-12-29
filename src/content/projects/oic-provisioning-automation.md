@@ -4,6 +4,7 @@ status: "Completed"
 date: 2025-01-16
 year: 2025
 summary: "Quick start service for Oracle Integration Cloud delivering rapid initial setup with best practice project structure, security hardening, backup procedures, and reusable components for connections, lookups, and error handling."
+description: "A quick-start setup for Oracle Integration Cloud: project structure, security hardening, backup, and reusable connection and error handling components."
 technologies:
   - "Oracle Integration Cloud"
   - "Oracle Cloud Infrastructure"

@@ -6,6 +6,7 @@ import TerminalText from '../components/TerminalText.astro';
 import TypingText from '../components/TypingText.astro';
 import ServiceCard from '../components/ServiceCard.astro';
 import ProjectCard from '../components/ProjectCard.astro';
+import AiServiceCards from '../components/AiServiceCards.astro';
 import { getCollection } from 'astro:content';
 
 const services = [
@@ -58,7 +59,11 @@ const latestProjects = featuredProjects.map(project => ({
 }));
 ---
 
-<BaseLayout title="Home" currentPath="/">
+<BaseLayout
+  title="Oracle APEX, EBS and Fusion Consulting with AI"
+  description="Oracle consultants who add AI assistants to APEX apps, clean up ERP data with Claude, and build on E-Business Suite and Fusion Cloud. US-based delivery."
+  currentPath="/"
+>
   <!-- Hero Section -->
   <section class="hero">
     <div class="container">
@@ -99,6 +104,23 @@ const latestProjects = featuredProjects.map(project => ({
           <p class="home-cred-value">100%</p>
           <p class="home-cred-label">US-based delivery</p>
         </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- AI Services Section -->
+  <section class="home-ai">
+    <div class="container">
+      <h2 class="section-title">What We Do with AI</h2>
+      <AiServiceCards />
+      <p class="home-ai-assistant">
+        See one working: <a href="/assistant">describe your project to our AI Project Assistant</a>,
+        built on Oracle Cloud.
+      </p>
+      <div class="posts-footer">
+        <a href="/ai-for-oracle" class="view-all-link">
+          AI for Oracle <span aria-hidden="true">→</span>
+        </a>
       </div>
     </div>
   </section>
@@ -286,6 +308,16 @@ const latestProjects = featuredProjects.map(project => ({
   .home-cred-label {
     font-size: var(--text-sm);
     color: var(--text-secondary);
+  }
+
+  /* AI Services Section */
+  .home-ai {
+    padding: 0 0 var(--space-16);
+  }
+
+  .home-ai-assistant {
+    margin: var(--space-8) 0;
+    text-align: center;
   }
 
   /* Services Section */

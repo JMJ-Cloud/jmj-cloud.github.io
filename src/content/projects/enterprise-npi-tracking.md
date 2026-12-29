@@ -4,6 +4,7 @@ status: "Active"
 date: 2024-10-15
 year: 2024
 summary: "Comprehensive Oracle APEX application streamlining new product development workflows from concept through launch, managing cross-functional teams across R&D, regulatory, marketing, and manufacturing departments."
+description: "An Oracle APEX application that tracks new products from concept to launch across R&D, regulatory, marketing and manufacturing teams."
 technologies:
   - "Oracle APEX"
   - "Oracle E-Business Suite"

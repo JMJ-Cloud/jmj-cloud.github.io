@@ -4,6 +4,7 @@ status: "Active"
 date: 2025-01-15
 year: 2025
 summary: "Delivered automated Oracle Fusion to BirchStreet integration using BI Publisher bursting, enabling real-time code combination validation for procurement invoice coding at a luxury hospitality resort."
+description: "Automated Oracle Fusion to BirchStreet budget integration using BI Publisher bursting, with daily code combination files for a hospitality resort."
 technologies:
   - "Oracle Fusion Cloud Financials"
   - "Oracle BI Publisher"

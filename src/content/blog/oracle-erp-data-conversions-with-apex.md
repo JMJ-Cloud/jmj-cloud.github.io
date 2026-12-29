@@ -3,6 +3,7 @@ title: "Oracle ERP Data Conversions with APEX: The 2026 Guide"
 date: 2026-11-12
 author: "JMJ Cloud"
 summary: "Spreadsheet-driven conversions into Oracle E-Business Suite and Fusion Cloud ERP fail for the same reasons they did in 2020, and the fix is still a repeatable load, validate, transform, submit and reconcile loop built in Oracle APEX. This guide brings our three-part series up to date with the toolset we use today, the real-world examples that proved the pattern, and what AI coding agents change."
+description: "A 2026 guide to Oracle EBS and Fusion data conversions with APEX: load, validate, transform, submit and reconcile, and where AI coding agents help."
 tags: ["Oracle APEX", "Data Conversion", "Oracle E-Business Suite", "Oracle Fusion Cloud ERP", "FBDI", "AI-Assisted Development"]
 ---
 

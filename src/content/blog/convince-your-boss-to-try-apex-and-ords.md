@@ -4,6 +4,7 @@ date: 2026-11-12
 author: "JMJ Cloud"
 tags: ["Oracle APEX", "ORDS", "APEX 26.1", "APEXlang", "AI-Assisted Development", "Build vs. Buy"]
 summary: "The case for asking your manager to approve a trial of Oracle APEX and ORDS, rewritten for 2026: applications that live in Git as readable text, AI coding agents working under senior review, a managed home on Autonomous Database, and build versus buy economics that now favor building."
+description: "The 2026 case for an Oracle APEX and ORDS trial: apps kept in Git, AI coding agents under senior review, and build vs. buy costs that favor building."
 ---
 
 *Originally published in 2019 by Jon Dixon. Rewritten in November 2026 for APEX 26 and AI-assisted delivery.*

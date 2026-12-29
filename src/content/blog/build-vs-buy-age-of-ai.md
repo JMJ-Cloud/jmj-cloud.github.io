@@ -3,6 +3,7 @@ title: "Build vs. Buy in the Age of AI"
 date: 2026-02-08
 author: "JMJ Cloud"
 summary: "AI-assisted development has collapsed the cost and timeline of custom software. For enterprise IT leaders, the build vs. buy equation has fundamentally shifted, and the case for owning your technology stack grows stronger every quarter."
+description: "AI-assisted development has cut the cost and time of custom software. What that means for the build vs. buy decision in enterprise IT."
 tags:
   - "Build vs. Buy"
   - "AI-Assisted Development"

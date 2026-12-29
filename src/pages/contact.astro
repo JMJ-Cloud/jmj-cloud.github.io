@@ -12,8 +12,8 @@ const CONTACT_API =
 ---
 
 <BaseLayout
-  title="Contact Us"
-  description="Get in touch with JMJ Cloud for Oracle solutions and consulting."
+  title="Contact Our Oracle Consultants"
+  description="Tell us about your Oracle APEX, E-Business Suite, Fusion or AI project. A senior engineer replies within one business day."
   currentPath="/contact"
 >
   <section class="contact-hero">
@@ -298,6 +298,8 @@ const CONTACT_API =
 </style>
 
 <script>
+  import { trackLead } from '../lib/analytics';
+
   const form = document.getElementById('contact-form') as HTMLFormElement | null;
   const statusEl = document.getElementById('cf-status');
   const successEl = document.getElementById('cf-success');
@@ -340,6 +342,7 @@ const CONTACT_API =
       });
       const body = await res.json().catch(() => ({}));
       if (res.ok && body.status === 'ok') {
+        trackLead('contact_form');
         form.hidden = true;
         if (successEl) {
           successEl.hidden = false;

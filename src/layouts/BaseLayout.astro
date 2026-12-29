@@ -8,24 +8,37 @@ import GridBackground from '../components/GridBackground.astro';
 import Clarity from '../components/Clarity.astro';
 import GoogleAnalytics from '../components/GoogleAnalytics.astro';
 import CookieConsent from '../components/CookieConsent.astro';
+import { organizationSchema, websiteSchema } from '../lib/schema';
+import { metaDescription } from '../lib/seo';
 import '../styles/global.css';
 
 interface Props {
   title: string;
   description?: string;
   currentPath?: string;
+  ogType?: 'website' | 'article';
+  // Page-specific structured data, added to the company and website entries
+  schema?: Record<string, unknown>[];
 }
 
 const {
   title,
   description = 'JMJ Cloud - Oracle Technology Delivered. We build and extend Oracle solutions (ERP Cloud, APEX, E-Business Suite) with modern architecture and clean code.',
   currentPath = Astro.url.pathname,
+  ogType = 'website',
+  schema = [],
 } = Astro.props;
 
 const canonicalUrl = new URL(Astro.url.pathname, Astro.site).href;
 const ogImage = new URL('/images/og-default.png', Astro.site).href;
 
-const siteTitle = title === 'Home' ? 'JMJ Cloud | Oracle Technology Delivered' : `${title} | JMJ Cloud`;
+const siteTitle = title.includes('JMJ Cloud') ? title : `${title} | JMJ Cloud`;
+const shortDescription = metaDescription(description);
+
+const structuredData = JSON.stringify({
+  '@context': 'https://schema.org',
+  '@graph': [organizationSchema(), websiteSchema(), ...schema],
+}).replace(/</g, '\\u003c');
 ---
 
 <!DOCTYPE html>
@@ -33,7 +46,7 @@ const siteTitle = title === 'Home' ? 'JMJ Cloud | Oracle Technology Delivered' :
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content={description} />
+    <meta name="description" content={shortDescription} />
     <title>{siteTitle}</title>
     <link rel="canonical" href={canonicalUrl} />
 
@@ -55,8 +68,8 @@ const siteTitle = title === 'Home' ? 'JMJ Cloud | Oracle Technology Delivered' :
 
     <!-- Open Graph -->
     <meta property="og:title" content={siteTitle} />
-    <meta property="og:description" content={description} />
-    <meta property="og:type" content="website" />
+    <meta property="og:description" content={shortDescription} />
+    <meta property="og:type" content={ogType} />
     <meta property="og:site_name" content="JMJ Cloud" />
     <meta property="og:url" content={canonicalUrl} />
     <meta property="og:image" content={ogImage} />
@@ -66,8 +79,11 @@ const siteTitle = title === 'Home' ? 'JMJ Cloud | Oracle Technology Delivered' :
     <!-- Twitter Card -->
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={siteTitle} />
-    <meta name="twitter:description" content={description} />
+    <meta name="twitter:description" content={shortDescription} />
     <meta name="twitter:image" content={ogImage} />
+
+    <!-- Structured data -->
+    <script is:inline type="application/ld+json" set:html={structuredData} />
 
     <!-- Theme Color -->
     <meta name="theme-color" content="#0a0a0f" />

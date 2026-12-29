@@ -4,6 +4,7 @@ status: "Active"
 date: 2024-08-01
 year: 2024
 summary: "Built an intelligent document processing solution using Azure Content Understanding API and Oracle EBS integration to automatically extract tax exemption data from thousands of PDFs, eliminating manual data entry and reducing processing time from hours to seconds."
+description: "AI document extraction for 5,700+ tax certificates, integrated with Oracle E-Business Suite. Average processing time of 15 seconds per document."
 technologies:
   - "Azure Content Understanding API"
   - "Oracle E-Business Suite R12.2"

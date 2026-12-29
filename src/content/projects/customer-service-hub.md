@@ -4,6 +4,7 @@ status: "Active"
 date: 2024-09-01
 year: 2024
 summary: "Replaced expensive Salesforce SaaS subscription with a custom Oracle APEX platform, delivering superior EBS integration, Google Maps visualization, and enterprise-wide CRM capabilities at a fraction of the cost."
+description: "A custom Oracle APEX CRM that replaced Salesforce for a manufacturer, with live E-Business Suite data and Google Maps views across all plants."
 technologies:
   - "Oracle APEX"
   - "Oracle E-Business Suite"

@@ -2,6 +2,11 @@
 // BlogPost.astro
 // Blog post layout with article styling
 import BaseLayout from './BaseLayout.astro';
+import AuthorBio from '../components/AuthorBio.astro';
+import ContactPrompt from '../components/ContactPrompt.astro';
+import { getContactPrompt } from '../lib/contactPrompt';
+import { articleSchema } from '../lib/schema';
+import { metaDescription } from '../lib/seo';
 import '../styles/syntax.css';
 
 interface Props {
@@ -10,19 +15,36 @@ interface Props {
   author: string;
   tags: string[];
   summary: string;
+  description?: string;
+  updated?: Date;
   archived?: boolean;
 }
 
-const { title, date, author, tags, summary, archived = false } = Astro.props;
+const { title, date, author, tags, summary, description, updated, archived = false } = Astro.props;
 
-const formattedDate = date.toLocaleDateString('en-US', {
-  year: 'numeric',
-  month: 'long',
-  day: 'numeric',
-});
+const formatDate = (value: Date) =>
+  value.toLocaleDateString('en-US', {
+    year: 'numeric',
+    month: 'long',
+    day: 'numeric',
+    timeZone: 'UTC',
+  });
+
+const pageDescription = metaDescription(description ?? summary);
+const schema = [
+  articleSchema({
+    type: 'BlogPosting',
+    headline: title,
+    description: pageDescription,
+    url: new URL(Astro.url.pathname, Astro.site).href,
+    published: date,
+    modified: updated,
+    author,
+  }),
+];
 ---
 
-<BaseLayout title={title} description={summary} currentPath="/blog">
+<BaseLayout title={title} description={pageDescription} currentPath="/blog" ogType="article" schema={schema}>
   <article class="blog-post">
     <div class="container">
       <header class="post-header">
@@ -33,7 +55,10 @@ const formattedDate = date.toLocaleDateString('en-US', {
         <h1 class="post-title">{title}</h1>
 
         <div class="post-meta">
-          <time datetime={date.toISOString()}>{formattedDate}</time>
+          <time datetime={date.toISOString()}>{formatDate(date)}</time>
+          {updated && (
+            <span>(updated <time datetime={updated.toISOString()}>{formatDate(updated)}</time>)</span>
+          )}
           <span class="meta-separator">•</span>
           <span class="post-author">{author}</span>
           {tags.length > 0 && (
@@ -59,6 +84,9 @@ const formattedDate = date.toLocaleDateString('en-US', {
       <div class="post-content prose">
         <slot />
       </div>
+
+      <AuthorBio author={author} />
+      <ContactPrompt {...getContactPrompt(tags)} />
 
       <footer class="post-footer">
         <a href="/blog" class="back-link">

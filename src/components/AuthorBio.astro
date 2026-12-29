@@ -1,0 +1,62 @@
+---
+// AuthorBio.astro
+// Who wrote the article, with a link to their profile
+import { findAuthors } from '../lib/site';
+
+interface Props {
+  author: string;
+}
+
+const people = findAuthors(Astro.props.author);
+---
+
+{people.length > 0 && (
+  <section class="author-bios" aria-label="About the author" data-pagefind-ignore>
+    {people.map((person) => (
+      <div class="author-bio">
+        <img src={person.image} alt="" width="64" height="64" loading="lazy" class="author-photo" />
+        <div>
+          <p class="author-name"><a href={`/about#${person.slug}`}>{person.name}</a></p>
+          <p class="author-title">{person.jobTitle}</p>
+          <p class="author-text">{person.bio}</p>
+        </div>
+      </div>
+    ))}
+  </section>
+)}
+
+<style>
+  .author-bios {
+    max-width: 700px;
+    margin: var(--space-12) auto 0;
+    padding-top: var(--space-8);
+    border-top: 1px solid var(--border-subtle);
+    display: grid;
+    gap: var(--space-6);
+  }
+
+  .author-bio {
+    display: flex;
+    gap: var(--space-4);
+    align-items: flex-start;
+  }
+
+  .author-photo {
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    object-fit: cover;
+    flex-shrink: 0;
+  }
+
+  .author-name {
+    font-family: var(--font-display);
+  }
+
+  .author-bio .author-title,
+  .author-bio .author-text {
+    margin-top: var(--space-1);
+    font-size: var(--text-sm);
+    color: var(--text-secondary);
+  }
+</style>

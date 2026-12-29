@@ -1,0 +1,53 @@
+---
+// ContactPrompt.astro
+// Contact prompt shown at the end of articles, case studies and service pages
+import type { Prompt } from '../lib/contactPrompt';
+
+type Props = Prompt;
+
+const { heading, text, service } = Astro.props;
+---
+
+<aside class="contact-prompt glow-border" aria-label="Contact JMJ Cloud" data-pagefind-ignore>
+  <h2>{heading}</h2>
+  <p>{text}</p>
+  <div class="prompt-actions">
+    <a href="/contact" class="btn btn-primary">Talk to Us</a>
+    {service && <a href={service.href} class="btn btn-secondary">{service.label}</a>}
+  </div>
+  <p class="prompt-assistant">
+    Or describe your project to our <a href="/assistant">AI Project Assistant</a>.
+  </p>
+</aside>
+
+<style>
+  .contact-prompt {
+    max-width: 700px;
+    margin: var(--space-16) auto 0;
+    padding: var(--space-8);
+    background-color: var(--bg-secondary);
+    border-radius: var(--radius-lg);
+    text-align: center;
+  }
+
+  .contact-prompt h2 {
+    font-size: var(--text-2xl);
+    margin-bottom: var(--space-3);
+  }
+
+  .contact-prompt p {
+    color: var(--text-secondary);
+  }
+
+  .prompt-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: var(--space-4);
+    margin: var(--space-6) 0;
+  }
+
+  .contact-prompt .prompt-assistant {
+    font-size: var(--text-sm);
+  }
+</style>

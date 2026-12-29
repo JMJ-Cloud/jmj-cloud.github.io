@@ -1,0 +1,52 @@
+---
+// AiServiceCards.astro
+// Cards linking to the four AI service pages (home page and AI for Oracle page)
+import { getCollection } from 'astro:content';
+
+const services = (await getCollection('services')).sort((a, b) => a.data.order - b.data.order);
+---
+
+<div class="ai-grid">
+  {services.map((service) => (
+    <article class="ai-card glow-border">
+      <h3><a href={`/ai-for-oracle/${service.slug}`}>{service.data.name}</a></h3>
+      <p>{service.data.cardText}</p>
+    </article>
+  ))}
+</div>
+
+<style>
+  .ai-grid {
+    display: grid;
+    gap: var(--space-6);
+  }
+
+  .ai-card {
+    position: relative;
+    padding: var(--space-6);
+    background-color: var(--bg-secondary);
+    border-radius: var(--radius-lg);
+  }
+
+  .ai-card h3 {
+    font-size: var(--text-lg);
+    margin-bottom: var(--space-3);
+  }
+
+  .ai-card a {
+    text-decoration: none;
+  }
+
+  /* Make the whole card clickable */
+  .ai-card a::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+  }
+
+  @media (min-width: 768px) {
+    .ai-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+</style>

@@ -175,7 +175,7 @@ select * from user_ords_clients;
 
 In this post, I demonstrated how to use roles and privileges to provide fine grained access to your ORDS web services. This is important when ensuring OAuth clients only have access to the web services they are supposed to. Unless your web service has to be public (e.g. if it is a Web-hook) then you should seriously consider adding OAuth security.
 
-Click [here](/blog/ords-securing-services-using-oauth2-2-legged) for more on OAuth security in ORDS.
+Click [here](/blog/ords-securing-services-using-oauth2-client-credentials) for more on OAuth security in ORDS.
 
 ---
 
