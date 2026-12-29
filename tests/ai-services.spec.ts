@@ -85,14 +85,20 @@ test('sending the contact form records a lead without personal details', async (
   await page.route('**/ords/jmjweb/contact/inquiries', (route) =>
     route.fulfill({ status: 201, contentType: 'application/json', body: '{"status":"ok"}' })
   );
+  // The form appears only when the assistant is unavailable
+  await page.route('**/ords/jmjweb/chat/status', (route) =>
+    route.fulfill({ contentType: 'application/json', body: '{"enabled":"N"}' })
+  );
   await page.goto('/contact');
+  await expect(page.locator('#contact-form')).toBeVisible();
   await page.evaluate(() => {
     (window as any).events = [];
     (window as any).gtag = (...args: unknown[]) => (window as any).events.push(args);
   });
-  await page.getByLabel('Name').fill('Pat Test');
-  await page.getByLabel('Work email').fill('pat@example.com');
-  await page.getByLabel('How can we help?').fill('Test message');
+  const form = page.locator('#contact-form');
+  await form.getByLabel('Name').fill('Pat Test');
+  await form.getByLabel('Work email').fill('pat@example.com');
+  await form.getByLabel('How can we help?').fill('Test message');
   await page.getByRole('button', { name: 'Send Message' }).click();
   await expect(page.locator('#cf-success')).toBeVisible();
   expect(await page.evaluate(() => (window as any).events)).toEqual([

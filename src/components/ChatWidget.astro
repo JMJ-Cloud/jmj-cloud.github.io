@@ -1,6 +1,6 @@
 ---
 // ChatWidget.astro
-// The whole /assistant chat state machine: email -> code -> chat -> done, plus an
+// The Project Assistant chat, used on /contact and /assistant: email -> code -> chat -> done, plus an
 // offline state driven by GET /chat/status. All LLM/visitor content is rendered
 // via textContent (never innerHTML): the chat log is not an HTML injection surface.
 interface Props { endpoint: string }
@@ -167,6 +167,15 @@ const { endpoint } = Astro.props;
     $('aw-log').appendChild(div);
     $('aw-log').scrollTop = $('aw-log').scrollHeight;
   }
+  // Lets the contact page show its form when the assistant cannot take the inquiry
+  function reportUnavailable(stage: 'offline' | 'start' | 'chat') {
+    root.dispatchEvent(new CustomEvent('assistant:unavailable', {
+      bubbles: true, detail: { stage, email: state.email },
+    }));
+  }
+  // Errors the visitor can fix; any other failure before a chat starts is ours
+  const FIXABLE = ['invalid_email', 'invalid_code', 'code_expired', 'too_many_attempts'];
+  const CANNOT_CONTINUE = ['rate_limited', 'at_capacity', 'chat_disabled'];
   function renderChat() {
     $('aw-log').replaceChildren();
     state.log.forEach((m) => addBubble(m.role, m.text));
@@ -188,8 +197,8 @@ const { endpoint } = Astro.props;
     try {
       const res = await fetch(`${api}/status`);
       const body = await res.json();
-      if (body.enabled !== 'Y') { show('aw-offline'); return; }
-    } catch { show('aw-offline'); return; }
+      if (body.enabled !== 'Y') { show('aw-offline'); reportUnavailable('offline'); return; }
+    } catch { show('aw-offline'); reportUnavailable('offline'); return; }
     const saved = load();
     if (saved?.token) { state = saved; renderChat(); show('aw-chat'); }
   })();
@@ -206,8 +215,14 @@ const { endpoint } = Astro.props;
         email, website: ($('aw-website') as HTMLInputElement).value ?? '',
       });
       if (ok && body.status === 'ok') { state.email = email; show('aw-code'); $('aw-code-input').focus(); }
-      else $('aw-email-status').textContent = msg(body.detail);
-    } catch { $('aw-email-status').textContent = MESSAGES.default; }
+      else {
+        $('aw-email-status').textContent = msg(body.detail);
+        if (!FIXABLE.includes(body.detail)) { state.email = email; reportUnavailable('start'); }
+      }
+    } catch {
+      $('aw-email-status').textContent = MESSAGES.default;
+      state.email = email; reportUnavailable('start');
+    }
     busy('aw-email-submit', false);
   });
 
@@ -238,8 +253,11 @@ const { endpoint } = Astro.props;
         state = { token: body.token, email: state.email, remaining: body.remaining,
                   log: [{ role: 'assistant', text: body.greeting }] };
         save(state); renderChat(); show('aw-chat'); $('aw-input').focus();
-      } else $('aw-code-status').textContent = msg(body.detail);
-    } catch { $('aw-code-status').textContent = MESSAGES.default; }
+      } else {
+        $('aw-code-status').textContent = msg(body.detail);
+        if (!FIXABLE.includes(body.detail)) reportUnavailable('start');
+      }
+    } catch { $('aw-code-status').textContent = MESSAGES.default; reportUnavailable('start'); }
     busy('aw-code-submit', false);
   });
 
@@ -262,7 +280,10 @@ const { endpoint } = Astro.props;
       } else if (body.detail === 'session_expired') {
         sessionStorage.removeItem(STORE);
         $('aw-chat-status').textContent = msg(body.detail);
-      } else $('aw-chat-status').textContent = msg(body.detail);
+      } else {
+        $('aw-chat-status').textContent = msg(body.detail);
+        if (CANNOT_CONTINUE.includes(body.detail)) reportUnavailable('chat');
+      }
     } catch { $('aw-chat-status').textContent = MESSAGES.default; }
     busy('aw-send', false); $('aw-typing').hidden = true;
     input.focus();
@@ -292,7 +313,10 @@ const { endpoint } = Astro.props;
         try { summary = JSON.parse(body.brief)?.summary_text ?? ''; } catch { /* fallback brief */ }
         $('aw-done-summary').textContent = summary;
         show('aw-done'); $('aw-done').focus();
-      } else $('aw-chat-status').textContent = msg(body.detail);
+      } else {
+        $('aw-chat-status').textContent = msg(body.detail);
+        if (CANNOT_CONTINUE.includes(body.detail)) reportUnavailable('chat');
+      }
     } catch { $('aw-chat-status').textContent = MESSAGES.default; }
     busy('aw-wrapup', false); busy('aw-send', false); $('aw-typing').hidden = true;
   });
