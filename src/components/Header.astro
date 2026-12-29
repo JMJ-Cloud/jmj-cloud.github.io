@@ -1,23 +1,13 @@
 ---
 // Header.astro
 // Sticky site header with navigation
+import { NAV_ACTION, NAV_ITEMS, isGroup } from '../lib/navigation';
+
 interface Props {
   currentPath?: string;
 }
 
 const { currentPath = '/' } = Astro.props;
-
-const navLinks = [
-  { href: '/', label: 'Home' },
-  { href: '/ai-for-oracle', label: 'AI for Oracle' },
-  { href: '/software-factory', label: 'Software Factory' },
-  { href: '/products', label: 'Products' },
-  { href: '/portfolio', label: 'Portfolio' },
-  { href: '/expertise', label: 'Expertise' },
-  { href: '/blog', label: 'Blog' },
-  { href: '/about', label: 'About' },
-  { href: '/contact', label: 'Contact' },
-];
 ---
 
 <header class="header" id="site-header">
@@ -28,16 +18,47 @@ const navLinks = [
 
     <nav class="nav-desktop" aria-label="Main navigation">
       <ul class="nav-list">
-        {navLinks.map((link) => (
+        {NAV_ITEMS.map((item) => (
           <li>
-            <a
-              href={link.href}
-              class:list={['nav-link', { active: currentPath === link.href }]}
-            >
-              {link.label}
-            </a>
+            {isGroup(item) ? (
+              <details class="nav-group">
+                <summary
+                  class:list={['nav-link', { active: item.links.some((link) => link.href === currentPath) }]}
+                >
+                  {item.label}
+                  <svg class="nav-chevron" width="10" height="6" viewBox="0 0 10 6" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                    <path d="M1 1l4 4 4-4" />
+                  </svg>
+                </summary>
+                <ul class="nav-panel">
+                  {item.links.map((link) => (
+                    <li>
+                      <a
+                        href={link.href}
+                        class:list={['nav-panel-link', { active: currentPath === link.href }]}
+                        aria-current={currentPath === link.href ? 'page' : undefined}
+                      >
+                        <span class="nav-panel-label">{link.label}</span>
+                        <span class="nav-panel-text">{link.description}</span>
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </details>
+            ) : (
+              <a
+                href={item.href}
+                class:list={['nav-link', { active: currentPath === item.href }]}
+                aria-current={currentPath === item.href ? 'page' : undefined}
+              >
+                {item.label}
+              </a>
+            )}
           </li>
         ))}
+        <li>
+          <a href={NAV_ACTION.href} class="btn btn-primary nav-action">{NAV_ACTION.label}</a>
+        </li>
       </ul>
     </nav>
 
@@ -98,13 +119,17 @@ const navLinks = [
 
   .nav-list {
     display: flex;
-    gap: var(--space-4);
+    align-items: center;
+    gap: var(--space-5);
     list-style: none;
     padding: 0;
     margin: 0;
   }
 
   .nav-link {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
     font-family: var(--font-display);
     font-size: var(--text-sm);
     color: var(--text-secondary);
@@ -134,6 +159,80 @@ const navLinks = [
   .nav-link:hover::after,
   .nav-link.active::after {
     width: 100%;
+  }
+
+  .nav-list li {
+    margin-bottom: 0;
+  }
+
+  .nav-action {
+    padding: var(--space-2) var(--space-4);
+    white-space: nowrap;
+  }
+
+  .nav-group {
+    position: relative;
+  }
+
+  .nav-group summary {
+    cursor: pointer;
+    list-style: none;
+  }
+
+  .nav-group summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .nav-chevron {
+    flex-shrink: 0;
+    transition: transform var(--transition-fast);
+  }
+
+  .nav-group[open] .nav-chevron {
+    transform: rotate(180deg);
+  }
+
+  .nav-panel {
+    position: absolute;
+    top: calc(100% + var(--space-3));
+    left: 50%;
+    transform: translateX(-50%);
+    width: max-content;
+    list-style: none;
+    margin: 0;
+    padding: var(--space-2);
+    background-color: var(--bg-secondary);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-lg);
+  }
+
+  .nav-panel-link {
+    display: block;
+    padding: var(--space-3) var(--space-4);
+    border-radius: var(--radius-md);
+    text-decoration: none;
+    transition: background-color var(--transition-fast);
+  }
+
+  .nav-panel-link:hover,
+  .nav-panel-link:focus-visible {
+    background-color: var(--accent-glow);
+  }
+
+  .nav-panel-label {
+    display: block;
+    font-family: var(--font-display);
+    font-size: var(--text-sm);
+    color: var(--text-primary);
+  }
+
+  .nav-panel-link.active .nav-panel-label {
+    color: var(--accent-primary);
+  }
+
+  .nav-panel-text {
+    font-size: var(--text-sm);
+    color: var(--text-secondary);
   }
 
   .menu-toggle {
@@ -180,9 +279,7 @@ const navLinks = [
     .logo img {
       height: 40px;
     }
-  }
 
-  @media (min-width: 1024px) {
     .nav-desktop {
       display: block;
     }
@@ -192,7 +289,7 @@ const navLinks = [
     }
   }
 
-  @media (min-width: 1280px) {
+  @media (min-width: 1024px) {
     .nav-list {
       gap: var(--space-8);
     }
@@ -212,6 +309,24 @@ const navLinks = [
   }
 
   window.addEventListener('scroll', handleScroll, { passive: true });
+
+  // Services menu: close on Escape, on an outside click, or when focus leaves it
+  const navGroup = document.querySelector<HTMLDetailsElement>('.nav-group');
+
+  document.addEventListener('click', (event) => {
+    if (navGroup && !navGroup.contains(event.target as Node)) navGroup.open = false;
+  });
+
+  navGroup?.addEventListener('focusout', (event) => {
+    const next = event.relatedTarget as Node | null;
+    if (next && !navGroup.contains(next)) navGroup.open = false;
+  });
+
+  document.addEventListener('keydown', (event) => {
+    if (event.key !== 'Escape' || !navGroup?.open) return;
+    navGroup.open = false;
+    navGroup.querySelector('summary')?.focus();
+  });
 
   // Mobile menu toggle
   const menuToggle = document.querySelector('.menu-toggle');

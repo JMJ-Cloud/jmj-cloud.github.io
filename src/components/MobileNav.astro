@@ -1,38 +1,49 @@
 ---
 // MobileNav.astro
 // Mobile navigation drawer
+import { NAV_ACTION, NAV_ITEMS, isGroup } from '../lib/navigation';
+
 interface Props {
   currentPath?: string;
 }
 
 const { currentPath = '/' } = Astro.props;
-
-const navLinks = [
-  { href: '/', label: 'Home' },
-  { href: '/ai-for-oracle', label: 'AI for Oracle' },
-  { href: '/software-factory', label: 'Software Factory' },
-  { href: '/products', label: 'Products' },
-  { href: '/portfolio', label: 'Portfolio' },
-  { href: '/expertise', label: 'Expertise' },
-  { href: '/blog', label: 'Blog' },
-  { href: '/about', label: 'About' },
-  { href: '/contact', label: 'Contact' },
-];
 ---
 
 <nav class="mobile-nav" id="mobile-nav" aria-label="Mobile navigation">
   <div class="mobile-nav-inner">
     <ul class="mobile-nav-list">
-      {navLinks.map((link, index) => (
+      {NAV_ITEMS.map((item, index) => (
         <li style={`--delay: ${index * 0.05}s`}>
-          <a
-            href={link.href}
-            class:list={['mobile-nav-link', { active: currentPath === link.href }]}
-          >
-            {link.label}
-          </a>
+          {isGroup(item) ? (
+            <>
+              <p class="mobile-nav-group">{item.label}</p>
+              <ul class="mobile-nav-sublist">
+                {item.links.map((link) => (
+                  <li>
+                    <a
+                      href={link.href}
+                      class:list={['mobile-nav-sublink', { active: currentPath === link.href }]}
+                    >
+                      {link.label}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </>
+          ) : (
+            <a
+              href={item.href}
+              class:list={['mobile-nav-link', { active: currentPath === item.href }]}
+            >
+              {item.label}
+            </a>
+          )}
         </li>
       ))}
+      <li style={`--delay: ${NAV_ITEMS.length * 0.05}s`}>
+        <a href={NAV_ACTION.href} class="btn btn-primary mobile-nav-action">{NAV_ACTION.label}</a>
+      </li>
     </ul>
 
     <div class="mobile-nav-footer">
@@ -109,6 +120,36 @@ const navLinks = [
     transition: color var(--transition-fast);
   }
 
+  .mobile-nav-group {
+    font-family: var(--font-display);
+    font-size: var(--text-sm);
+    color: var(--text-muted);
+    padding-top: var(--space-4);
+  }
+
+  .mobile-nav-sublist {
+    list-style: none;
+    padding: 0 0 var(--space-2) var(--space-4);
+    border-bottom: 1px solid var(--border-subtle);
+  }
+
+  .mobile-nav-sublink {
+    display: block;
+    font-family: var(--font-display);
+    font-size: var(--text-lg);
+    color: var(--text-secondary);
+    padding: var(--space-3) 0;
+    text-decoration: none;
+    transition: color var(--transition-fast);
+  }
+
+  .mobile-nav-action {
+    width: 100%;
+    margin-top: var(--space-6);
+  }
+
+  .mobile-nav-sublink:hover,
+  .mobile-nav-sublink.active,
   .mobile-nav-link:hover,
   .mobile-nav-link.active {
     color: var(--accent-primary);
@@ -142,7 +183,7 @@ const navLinks = [
     color: var(--accent-primary);
   }
 
-  @media (min-width: 1024px) {
+  @media (min-width: 768px) {
     .mobile-nav {
       display: none;
     }
