@@ -2,19 +2,36 @@
 // ProjectPost.astro
 // Project detail page layout
 import BaseLayout from './BaseLayout.astro';
+import ContactPrompt from '../components/ContactPrompt.astro';
+import { getContactPrompt } from '../lib/contactPrompt';
+import { articleSchema } from '../lib/schema';
+import { metaDescription } from '../lib/seo';
 
 interface Props {
   title: string;
   summary: string;
+  description?: string;
+  date: Date;
   technologies: string[];
   industry: string;
   metrics: string[];
 }
 
-const { title, summary, technologies, industry, metrics } = Astro.props;
+const { title, summary, description, date, technologies, industry, metrics } = Astro.props;
+
+const pageDescription = metaDescription(description ?? summary);
+const schema = [
+  articleSchema({
+    type: 'Article',
+    headline: title,
+    description: pageDescription,
+    url: new URL(Astro.url.pathname, Astro.site).href,
+    published: date,
+  }),
+];
 ---
 
-<BaseLayout title={title} description={summary} currentPath="/portfolio">
+<BaseLayout title={title} description={pageDescription} currentPath="/portfolio" ogType="article" schema={schema}>
   <article class="project-post">
     <div class="container">
       <header class="post-header">
@@ -45,6 +62,8 @@ const { title, summary, technologies, industry, metrics } = Astro.props;
       <div class="post-content prose">
         <slot />
       </div>
+
+      <ContactPrompt {...getContactPrompt(technologies)} />
 
       <footer class="post-footer">
         <a href="/portfolio" class="back-link">

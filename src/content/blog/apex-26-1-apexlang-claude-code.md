@@ -4,6 +4,7 @@ date: 2026-05-25
 author: "JMJ Cloud"
 tags: ["Oracle APEX", "APEX 26.1", "APEXlang", "Claude Code", "AI-Assisted Development", "Low-Code"]
 summary: "We built a real, AI-powered Oracle APEX application on the brand-new 26.1 release, authored entirely as APEXlang source and developed with Claude Code. Here is our honest first-impressions report."
+description: "First impressions of Oracle APEX 26.1 and APEXlang from a real AI-powered app, written entirely as source code and developed with Claude Code."
 draft: false
 ---
 

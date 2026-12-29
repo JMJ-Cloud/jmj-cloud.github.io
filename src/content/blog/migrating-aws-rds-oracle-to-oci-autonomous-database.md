@@ -4,6 +4,7 @@ date: 2026-11-12
 author: "JMJ Cloud"
 tags: ["Oracle APEX", "OCI", "Autonomous Database", "AWS RDS", "Data Pump", "Migration", "AI-Assisted Development"]
 summary: "We moved our own internal portal, an Oracle 19c database with 18 APEX applications, from AWS RDS for Oracle to an OCI Autonomous Database, with an AI coding agent doing much of the hands-on work. The data move was the easy part, so this post covers the problems that actually cost us time and how we fixed each one."
+description: "What went wrong when we moved an Oracle 19c database with 18 APEX apps from AWS RDS to OCI Autonomous Database, and how we fixed each problem."
 ---
 
 *We migrated our own internal portal from AWS RDS for Oracle to an OCI Autonomous Database. The data moved in minutes. Almost everything that cost us time was something else.*

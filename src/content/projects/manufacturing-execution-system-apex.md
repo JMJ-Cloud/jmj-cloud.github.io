@@ -4,6 +4,7 @@ status: "Active"
 date: 2026-10-15
 year: 2026
 summary: "Built a manufacturing execution system for a steel processing manufacturer on Oracle APEX and Autonomous Database, integrated with Oracle Fusion Cloud, source-controlled as readable APEXlang in the client's own repository, and delivered with AI coding agents under engineer approval."
+description: "A manufacturing execution system on Oracle APEX and Autonomous Database, integrated with Fusion Cloud and built with AI agents under engineer approval."
 technologies:
   - "Oracle APEX"
   - "Oracle Autonomous Database"

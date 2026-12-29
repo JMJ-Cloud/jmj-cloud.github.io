@@ -4,6 +4,7 @@ date: 2026-11-12
 author: "JMJ Cloud"
 tags: ["Oracle APEX", "Oracle EBS", "Modernization", "ORDS", "APEXlang", "AI-Assisted Development"]
 summary: "Oracle APEX is still the most practical way to give Oracle E-Business Suite users modern screens without replacing the ERP or adding a large new cost. Here is the 2026 version of that case: the same three use cases, plus source control, AI coding agents, mobile and REST, document extraction, and what carries forward to Fusion Cloud."
+description: "How to modernize Oracle E-Business Suite with APEX in 2026: three use cases, plus source control, AI coding agents, mobile, REST and the path to Fusion."
 ---
 
 *Originally published in 2018 by Jon Dixon. Rewritten in November 2026 for APEX 26 and AI-assisted delivery.*

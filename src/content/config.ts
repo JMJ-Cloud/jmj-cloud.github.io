@@ -8,6 +8,9 @@ const blogCollection = defineCollection({
     author: z.string().default('JMJ Cloud'),
     tags: z.array(z.string()).default([]),
     summary: z.string(),
+    // Search result description, up to 160 characters. Falls back to a shortened summary.
+    description: z.string().max(160).optional(),
+    updated: z.date().optional(),
     draft: z.boolean().default(false),
     // Overrides the date-based archive rule in src/lib/blog.ts
     archived: z.boolean().optional(),
@@ -22,6 +25,8 @@ const projectsCollection = defineCollection({
     date: z.date(),
     year: z.number().optional(),
     summary: z.string(),
+    // Search result description, up to 160 characters. Falls back to a shortened summary.
+    description: z.string().max(160).optional(),
     technologies: z.array(z.string()).default([]),
     industry: z.string(),
     metrics: z.array(z.string()).default([]),
@@ -43,8 +48,28 @@ const solutionsCollection = defineCollection({
   }),
 });
 
+// AI service pages: each one opens with a buyer's question and a direct answer
+const servicesCollection = defineCollection({
+  type: 'content',
+  schema: z.object({
+    title: z.string(),
+    name: z.string(),
+    metaTitle: z.string(),
+    description: z.string().max(160),
+    cardText: z.string(),
+    answer: z.string(),
+    updated: z.date(),
+    // Every figure must link to a published page that supports it
+    proof: z.array(z.object({ value: z.string(), label: z.string(), href: z.string() })),
+    promptHeading: z.string(),
+    promptText: z.string(),
+    order: z.number(),
+  }),
+});
+
 export const collections = {
   blog: blogCollection,
   projects: projectsCollection,
   solutions: solutionsCollection,
+  services: servicesCollection,
 };

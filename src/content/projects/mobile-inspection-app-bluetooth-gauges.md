@@ -4,6 +4,7 @@ status: "Active"
 date: 2026-10-22
 year: 2026
 summary: "Rebuilding a plant-floor inspection iPad app for a multi-plant metals manufacturer in SwiftUI, with live coating thickness readings from Bluetooth gauges, a Swift package wrapping the gauge vendor's SDK, and Oracle ORDS REST services behind it."
+description: "A native iPad inspection app rebuilt in SwiftUI, with live Bluetooth coating gauge readings and Oracle ORDS REST services behind it."
 technologies:
   - "Swift"
   - "SwiftUI"

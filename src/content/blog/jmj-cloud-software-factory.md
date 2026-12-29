@@ -3,6 +3,7 @@ title: "The JMJ Cloud Software Factory"
 date: 2026-07-03
 author: "JMJ Cloud"
 summary: "AI coding agents did not just make developers faster. They broke the economics of the 40-hours-a-week staffing model that most Oracle EBS and Fusion ERP customers still pay for. Here is how our software factory delivers in weeks what hourly teams deliver in months, and why we can afford to bill in 30-minute increments with no minimum commitment."
+description: "How senior Oracle engineers and AI coding agents deliver EBS and Fusion work together, and why we bill in 30-minute increments with no minimum."
 tags:
   - "AI-Assisted Development"
   - "Oracle EBS"

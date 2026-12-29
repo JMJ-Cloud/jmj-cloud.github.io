@@ -4,6 +4,7 @@ status: "Active"
 date: 2024-11-15
 year: 2024
 summary: "Built seamless REST API integration between Oracle APEX and SurveyMonkey to automate customer satisfaction tracking, NPS scoring, and feedback collection across 40+ galvanizing plants."
+description: "Oracle APEX and SurveyMonkey integration that sends surveys after each completed job and tracks NPS in real time across 40+ plants."
 technologies:
   - "Oracle APEX"
   - "SurveyMonkey API"

@@ -124,6 +124,8 @@ const { endpoint } = Astro.props;
 </style>
 
 <script>
+  import { trackLead } from '../lib/analytics';
+
   type Detail = string | undefined;
   const root = document.getElementById('aw-root') as HTMLElement;
   const api = root.dataset.endpoint as string;
@@ -284,6 +286,7 @@ const { endpoint } = Astro.props;
     try {
       const { ok, body } = await post('complete', { token: state.token });
       if (ok && body.status === 'ok') {
+        trackLead('project_assistant');
         sessionStorage.removeItem(STORE);
         let summary = '';
         try { summary = JSON.parse(body.brief)?.summary_text ?? ''; } catch { /* fallback brief */ }

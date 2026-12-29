@@ -1,0 +1,21 @@
+---
+// ai-for-oracle/[...slug].astro
+// Individual AI service pages
+import { getCollection } from 'astro:content';
+import ServicePost from '../../layouts/ServicePost.astro';
+
+export async function getStaticPaths() {
+  const services = await getCollection('services');
+  return services.map((service) => ({
+    params: { slug: service.slug },
+    props: { service },
+  }));
+}
+
+const { service } = Astro.props;
+const { Content } = await service.render();
+---
+
+<ServicePost service={service}>
+  <Content />
+</ServicePost>

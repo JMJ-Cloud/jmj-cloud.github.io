@@ -41,6 +41,7 @@ title: string
 status: "Active" | "Completed"
 year: number (optional)
 summary: string
+description: string (optional)  # Search result description, max 160 characters
 technologies: string[]
 industry: string
 metrics: string[]
@@ -55,8 +56,17 @@ date: date
 author: string (default: "JMJ Cloud")
 tags: string[]
 summary: string
+description: string (optional)  # Search result description, max 160 characters
+updated: date (optional)        # Set when the content changes; shown to readers and in the sitemap
 draft: boolean (default: false)
 ```
+
+Use a person's name as `author` when you can. Names listed in `src/lib/site.ts` get a bio and
+author details in structured data; "JMJ Cloud" does not.
+
+**AI Services** (`src/content/services/`): pages under `/ai-for-oracle/`. The title is a buyer's
+question, `answer` replies to it in 40 to 60 words, and every `proof` figure links to a published
+page that supports it. See `src/content/config.ts` for the fields.
 
 ### Important Conventions
 
@@ -83,6 +93,12 @@ draft: boolean (default: false)
    - `concept — list` → `concept:` (colon before lists)
    - `thought — new idea` → `thought. New idea` (period for separate thoughts)
    - `term — definition` → `term (definition)` (parentheses for asides)
+
+### Search and AI Answers
+
+- `src/lib/site.ts` holds the company description. Keep it identical on LinkedIn, Clutch, G2 and other profiles.
+- `src/lib/schema.ts` builds the structured data. Only describe what the page shows.
+- `src/lib/contactPrompt.ts` picks the contact prompt at the end of articles and case studies from their tags or technologies.
 
 ### Common Tasks
 

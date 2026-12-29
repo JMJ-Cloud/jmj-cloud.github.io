@@ -4,6 +4,7 @@ status: "Active"
 date: 2026-11-10
 year: 2026
 summary: "Rebuilt a multi-plant manufacturer's daily statistics engine and reporting app on Oracle APEX 26.1 with a Claude-powered assistant, AI search on its reports and APEXlang source control. The first working version took one weekend with Claude Code, and it went live 39 days after the first commit."
+description: "How we rebuilt plant statistics on Oracle APEX 26.1 with a Claude assistant, AI report search and Claude Code. First working version in one weekend."
 technologies:
   - "Oracle APEX 26.1"
   - "APEXlang"

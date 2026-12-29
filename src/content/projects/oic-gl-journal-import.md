@@ -4,6 +4,7 @@ status: "Active"
 date: 2024-12-01
 year: 2026
 summary: "Built Oracle Integration Cloud solution to automate GL journal imports during bank acquisition, mapping legacy chart of accounts to Oracle Fusion GL with intelligent suspense handling and real-time validation."
+description: "Daily GL journal imports into Oracle Fusion during a bank acquisition, built on Oracle Integration Cloud with 100+ chart of accounts mappings."
 technologies:
   - "Oracle Integration Cloud (OIC)"
   - "Oracle Fusion General Ledger"

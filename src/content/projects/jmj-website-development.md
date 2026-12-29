@@ -4,6 +4,7 @@ status: "Active"
 date: 2024-08-15
 year: 2025
 summary: "Building and evolving our company website using modern web technologies and parallel AI-assisted development. Two team members simultaneously develop features using Claude Code, demonstrating collaborative AI workflows."
+description: "How two JMJ Cloud team members build and run this website in parallel with Claude Code, Astro and GitHub Pages."
 technologies:
   - "Astro 5.16.6"
   - "TypeScript"

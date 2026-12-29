@@ -4,6 +4,7 @@ status: "Completed"
 date: 2024-12-15
 year: 2025
 summary: "Automated employee data synchronization between Workday and Oracle ERP Cloud using Oracle Integration Cloud, processing 2,000+ workers daily with comprehensive scenario handling and fault-tolerant design."
+description: "Daily synchronization of 2,000+ employees from Workday to Oracle ERP Cloud on Oracle Integration Cloud, covering seven integration scenarios."
 technologies:
   - "Oracle Integration Cloud (OIC)"
   - "Oracle ERP Cloud"

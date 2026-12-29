@@ -2,11 +2,14 @@
 // about.astro
 // About us page
 import BaseLayout from '../layouts/BaseLayout.astro';
+import { personSchema } from '../lib/schema';
+import { COMPANY, PEOPLE } from '../lib/site';
 ---
 
 <BaseLayout
-  title="About"
-  description="Learn about JMJ Cloud, our mission, and the team behind Oracle technology solutions."
+  title="About JMJ Cloud: Senior Oracle Consultants"
+  description="Meet JMJ Cloud: senior Oracle engineers who build, extend and integrate E-Business Suite, Fusion Cloud and APEX, with AI coding agents under their direction."
+  schema={PEOPLE.map(personSchema)}
   currentPath="/about"
 >
   <section class="about-hero">
@@ -21,7 +24,8 @@ import BaseLayout from '../layouts/BaseLayout.astro';
   <section class="mission-section">
     <div class="container">
       <div class="mission-content">
-        <h2 class="section-title fade-in fade-in-3">Our Mission</h2>
+        <h2 class="section-title fade-in fade-in-3">Who We Are</h2>
+        <p class="mission-text fade-in fade-in-4">{COMPANY.description}</p>
         <p class="mission-text fade-in fade-in-4">
           JMJ Cloud builds, extends, and integrates Oracle ERP: Fusion Cloud, E-Business Suite,
           APEX, and Oracle Integration Cloud. We have spent more than 25 years inside these
@@ -47,7 +51,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
     <div class="container">
       <h2 class="section-title fade-in fade-in-2">Our Team</h2>
       <div class="team-grid">
-        <div class="team-member fade-in fade-in-3">
+        <div id="jamie-stokes" class="team-member fade-in fade-in-3">
           <img
             src="/images/jstokes_linkedin.jpeg"
             alt="Jamie Stokes"
@@ -65,7 +69,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
           </div>
         </div>
 
-        <div class="team-member fade-in fade-in-4">
+        <div id="matt-paine" class="team-member fade-in fade-in-4">
           <img
             src="/images/mpaine_linkedin.jpeg"
             alt="Matt Paine"
@@ -86,7 +90,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
           </div>
         </div>
 
-        <div class="team-member fade-in fade-in-5">
+        <div id="jon-dixon" class="team-member fade-in fade-in-5">
           <img
             src="/images/jdixon_linkedin.jpeg"
             alt="Jon Dixon"
@@ -176,6 +180,11 @@ import BaseLayout from '../layouts/BaseLayout.astro';
     color: var(--text-secondary);
     line-height: 1.8;
     margin-bottom: var(--space-6);
+  }
+
+  /* Keep the name clear of the fixed header when linked from an article */
+  .team-member {
+    scroll-margin-top: calc(var(--header-height) + var(--space-4));
   }
 
   .team-section {
