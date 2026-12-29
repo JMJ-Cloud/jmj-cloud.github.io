@@ -28,7 +28,7 @@ export const PEOPLE: Person[] = [
     name: 'Jamie Stokes',
     jobTitle: 'Co-Founder, JMJ Cloud',
     bio: 'Jamie works with clients on modernizing and extending their Oracle ERP systems.',
-    image: '/images/jstokes_linkedin.jpeg',
+    image: '/images/jstokes-profile.jpeg',
     linkedin: 'https://www.linkedin.com/in/jamiestokes/',
   },
   {
