@@ -47,6 +47,9 @@ test('happy path: email, code, chat turn, wrap-up summary', async ({ page }) => 
   await page.getByTestId('aw-input').fill('I am Pat from Test Corp.');
   await page.getByTestId('aw-send').click();
   await expect(page.getByTestId('aw-log')).toContainText('What company are you with?');
+  await expect(page.locator('.aw-msg.user .aw-speaker')).toHaveText(['You']);
+  await expect(page.locator('.aw-msg.user')).toHaveCSS('background-color', 'rgb(0, 212, 255)'); // bubble styles apply
+  await expect(page.locator('.aw-msg.assistant .aw-speaker')).toHaveText(['JMJ AI Assistant', 'JMJ AI Assistant']);
   await page.getByTestId('aw-wrapup').click();
   await expect(page.getByTestId('aw-done')).toBeVisible();
   await expect(page.getByTestId('aw-done')).toContainText('Test Corp needs an APEX app.');
