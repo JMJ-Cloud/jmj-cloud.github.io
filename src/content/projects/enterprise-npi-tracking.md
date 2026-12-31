@@ -21,6 +21,17 @@ metrics:
   - "Real-time sales order impact analysis"
 featured: false
 order: 1
+area: "Operations"
+brief:
+  problem: "A cosmetics manufacturer tracked new product launches by hand across R&D, regulatory, marketing, purchasing and manufacturing, which caused delays and compliance risk."
+  change: "One application that runs each launch from concept to manufacturing, assigns tasks to each department and connects to Oracle E-Business Suite."
+  result: "In daily use, with 54 feature releases delivered over 25 sprints."
+flow:
+  - "Product concept"
+  - "Formula and regulatory work"
+  - "Packaging and suppliers"
+  - "Manufacturing readiness"
+  - "Launch"
 ---
 
 ## Project Overview

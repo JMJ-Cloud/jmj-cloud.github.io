@@ -27,6 +27,16 @@ metrics:
   - "Client-owned GitHub repository with automated tests, lint and secret scanning"
 featured: false
 order: 20
+area: "Operations"
+brief:
+  problem: "A steel processor moving to Oracle Fusion Cloud was retiring its shop floor system. Operators needed screens to schedule work, record quality results and trace material."
+  change: "We are building the new shop floor system on Oracle APEX. It takes its master data from Fusion and sends each operator action back, and all the code lives in a repository the client owns."
+  result: "Three applications and more than 400 database tables under version control, with an engineer approving every deployment."
+flow:
+  - "Items and work orders from Fusion"
+  - "Operators schedule and run jobs"
+  - "Quality results and lot tracing"
+  - "Actions posted back to Fusion"
 ---
 
 ## Project Overview

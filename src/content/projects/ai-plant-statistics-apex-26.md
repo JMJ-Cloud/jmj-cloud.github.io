@@ -26,6 +26,16 @@ metrics:
   - "AI assistant answers in a median of 4.8 seconds from nine read-only data tools"
 featured: true
 order: 1
+area: "Operations"
+brief:
+  problem: "Daily statistics for more than 40 plants were rebuilt once a night by a 48-minute batch, so managers always saw yesterday's numbers."
+  change: "We rebuilt the statistics and reports on Oracle APEX beside the existing system, with an AI assistant that answers questions about the figures in plain English."
+  result: "Figures refresh every 15 minutes, the nightly run takes about 1.5 minutes, and all 121,905 stored values matched the old system on the first run."
+flow:
+  - "Plant data in E-Business Suite"
+  - "Statistics refreshed every 15 minutes"
+  - "Reports with a definition beside each number"
+  - "AI assistant answers questions"
 ---
 
 ## Project Overview

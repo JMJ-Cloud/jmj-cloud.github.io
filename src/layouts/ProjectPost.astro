@@ -2,6 +2,7 @@
 // ProjectPost.astro
 // Project detail page layout
 import BaseLayout from './BaseLayout.astro';
+import ProjectBrief from '../components/ProjectBrief.astro';
 import ContactPrompt from '../components/ContactPrompt.astro';
 import { getContactPrompt } from '../lib/contactPrompt';
 import { articleSchema } from '../lib/schema';
@@ -16,9 +17,12 @@ interface Props {
   technologies: string[];
   industry: string;
   metrics: string[];
+  area?: string;
+  brief?: { problem: string; change: string; result: string };
+  flow?: string[];
 }
 
-const { title, metaTitle, summary, description, date, technologies, industry, metrics } = Astro.props;
+const { title, metaTitle, summary, description, date, technologies, industry, metrics, area, brief, flow } = Astro.props;
 
 const pageDescription = metaDescription(description ?? summary);
 const schema = [
@@ -42,14 +46,12 @@ const schema = [
 
         <h1 class="post-title">{title}</h1>
 
-        <div class="post-meta">
-          <div class="meta-tags">
-            {technologies.map((tech) => (
-              <span class="tag tech">{tech}</span>
-            ))}
-            <span class="tag industry">{industry}</span>
-          </div>
-        </div>
+        <p class="post-kind">
+          <span class="tag industry">{industry}</span>
+          {area && <span class="tag area">{area}</span>}
+        </p>
+
+        {brief && <ProjectBrief brief={brief} flow={flow} />}
 
         {metrics.length > 0 && (
           <div class="post-metrics">
@@ -58,6 +60,15 @@ const schema = [
             ))}
           </div>
         )}
+
+        <div class="post-meta">
+          <p class="meta-label">Built with</p>
+          <div class="meta-tags">
+            {technologies.map((tech) => (
+              <span class="tag tech">{tech}</span>
+            ))}
+          </div>
+        </div>
       </header>
 
       <div class="post-content prose">
@@ -107,8 +118,29 @@ const schema = [
     margin-bottom: var(--space-4);
   }
 
+  .post-kind {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+    margin-bottom: var(--space-6);
+  }
+
   .post-meta {
-    margin-bottom: var(--space-4);
+    margin-top: var(--space-6);
+  }
+
+  .meta-label {
+    font-family: var(--font-display);
+    font-size: var(--text-xs);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--text-secondary);
+    margin-bottom: var(--space-2);
+  }
+
+  .tag.area {
+    color: var(--text-primary);
+    background-color: var(--bg-elevated);
   }
 
   .meta-tags {

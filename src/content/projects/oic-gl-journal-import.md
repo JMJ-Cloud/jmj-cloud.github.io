@@ -23,6 +23,17 @@ metrics:
   - "Real-time status notifications for success, warning, and error conditions"
 featured: false
 order: 6
+area: "Finance"
+brief:
+  problem: "During a bank acquisition, daily journal entries from the acquired bank's legacy system had to reach the buyer's Oracle Fusion ledger, and the two charts of accounts did not match."
+  change: "An integration collects each day's file, maps the old accounts to the new ones, sends anything unmapped to a suspense account and imports the journals."
+  result: "Daily journals load without manual work, and finance maintains the mapping tables without IT."
+flow:
+  - "Daily file from the legacy banking system"
+  - "Accounts mapped to the Fusion chart"
+  - "Unmapped items to suspense"
+  - "Journals imported into Fusion"
+  - "Status notice to finance"
 ---
 
 ## Project Overview

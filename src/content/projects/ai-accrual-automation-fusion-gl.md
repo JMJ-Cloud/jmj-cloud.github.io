@@ -24,6 +24,17 @@ metrics:
   - "Every step, decision and AI answer kept in an append-only log"
 featured: false
 order: 21
+area: "Finance"
+brief:
+  problem: "A monthly expense accrual was worked out by hand in a spreadsheet, during the tightest days of the month-end close."
+  change: "The analyst drops the billing file onto a page. Fixed rules propose the journal, an AI assistant explains each figure, and nothing reaches Oracle Fusion until the analyst confirms."
+  result: "Built and tested on synthetic data, with 103 automated checks passing. Connecting it to the firm's Fusion environment is the next step."
+flow:
+  - "Billing file dropped on the page"
+  - "Fixed rules work out each accrual"
+  - "AI assistant explains the figures"
+  - "Analyst confirms"
+  - "Journal loads into Fusion"
 ---
 
 ## Project Overview

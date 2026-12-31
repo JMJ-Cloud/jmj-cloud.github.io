@@ -27,6 +27,16 @@ metrics:
   - "No concurrency escape hatches in app or package source under strict concurrency checking"
 featured: false
 order: 22
+area: "Operations"
+brief:
+  problem: "Inspectors in galvanizing plants relied on an aging iPad app to work their job queue and take coating thickness readings with Bluetooth gauges."
+  change: "We are rebuilding the app from the ground up, one module at a time. The Oracle services behind it stay unchanged, and it supports two families of gauge."
+  result: "Onboarding, the job dashboard and live gauge readings are built, backed by more than 200 automated tests."
+flow:
+  - "Oracle REST services"
+  - "Job dashboard on iPad"
+  - "Bluetooth gauge connects"
+  - "Live thickness readings"
 ---
 
 ## Project Overview

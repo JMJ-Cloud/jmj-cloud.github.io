@@ -21,6 +21,16 @@ metrics:
   - "Eliminated manual code combination creation"
 featured: false
 order: 6
+area: "Finance"
+brief:
+  problem: "When cost centers or accounts were added, the account combinations had to be created by hand in Oracle Fusion before the procurement system could use them. That caused errors and delayed invoices."
+  change: "An integration works out which combinations are needed and creates them in Fusion automatically before each daily extract."
+  result: "Up to 255,000 combinations created automatically, and no validation errors in the procurement integration."
+flow:
+  - "New cost center or account"
+  - "Required combinations identified"
+  - "Created in Fusion in batches"
+  - "Daily extract to the procurement system"
 ---
 
 ## Project Overview

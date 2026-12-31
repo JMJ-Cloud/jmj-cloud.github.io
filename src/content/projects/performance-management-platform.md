@@ -21,6 +21,17 @@ metrics:
   - "Comprehensive objective and competency assessment"
 featured: false
 order: 5
+area: "People"
+brief:
+  problem: "A global manufacturer ran performance reviews across spreadsheets, email and shared drives, with no consistent process and no overall view."
+  change: "One application for objectives, ongoing feedback, competency assessment and multi-level approvals, connected to Oracle E-Business Suite HR."
+  result: "Managers, HR and employees follow the whole review cycle in one place."
+flow:
+  - "Objectives set"
+  - "Ongoing feedback"
+  - "Competency assessment"
+  - "Multi-level approval"
+  - "Final review discussion"
 ---
 
 ## Project Overview

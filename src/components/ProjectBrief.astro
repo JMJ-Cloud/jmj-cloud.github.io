@@ -1,0 +1,156 @@
+---
+// ProjectBrief.astro
+// Plain-language summary at the top of a case study: the problem, what changed, the result,
+// and an optional diagram of the steps.
+interface Props {
+  brief: { problem: string; change: string; result: string };
+  flow?: string[];
+}
+
+const { brief, flow = [] } = Astro.props;
+const rows = [
+  { label: 'The problem', text: brief.problem },
+  { label: 'What changed', text: brief.change },
+  { label: 'The result', text: brief.result },
+];
+---
+
+<section class="brief" aria-label="Summary">
+  <dl class="brief-rows">
+    {rows.map((row) => (
+      <div class="brief-row">
+        <dt>{row.label}</dt>
+        <dd>{row.text}</dd>
+      </div>
+    ))}
+  </dl>
+
+  {flow.length > 0 && (
+    <figure class="flow">
+      <figcaption>How it works</figcaption>
+      <ol class="flow-steps">
+        {flow.map((step, index) => (
+          <li class="flow-step">
+            <span class="flow-num">{index + 1}</span>
+            <span class="flow-text">{step}</span>
+          </li>
+        ))}
+      </ol>
+    </figure>
+  )}
+</section>
+
+<style>
+  .brief {
+    margin-bottom: var(--space-6);
+    background-color: var(--bg-secondary);
+    border: 1px solid var(--border-subtle);
+    border-left: 3px solid var(--accent-primary);
+    border-radius: var(--radius-md);
+    padding: var(--space-6);
+  }
+
+  .brief-rows {
+    display: grid;
+    gap: var(--space-4);
+    margin: 0;
+  }
+
+  .brief-row dt {
+    font-family: var(--font-display);
+    font-size: var(--text-xs);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--accent-primary);
+    margin-bottom: var(--space-1);
+  }
+
+  .brief-row dd {
+    margin: 0;
+    color: var(--text-primary);
+    line-height: 1.6;
+  }
+
+  .flow {
+    margin: var(--space-6) 0 0;
+    padding-top: var(--space-6);
+    border-top: 1px solid var(--border-subtle);
+  }
+
+  .flow figcaption {
+    font-family: var(--font-display);
+    font-size: var(--text-xs);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--text-secondary);
+    margin-bottom: var(--space-4);
+  }
+
+  .flow-steps {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: var(--space-6);
+  }
+
+  .flow-step {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    padding: var(--space-3) var(--space-4);
+    background-color: var(--bg-elevated);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-md);
+  }
+
+  /* Arrow to the next step: down on narrow screens, right on wide ones */
+  .flow-step:not(:last-child)::after {
+    content: '\2193';
+    position: absolute;
+    left: 50%;
+    bottom: calc(-1 * var(--space-6));
+    width: var(--space-6);
+    margin-left: calc(-1 * var(--space-3));
+    line-height: var(--space-6);
+    text-align: center;
+    color: var(--accent-primary);
+  }
+
+  .flow-num {
+    flex-shrink: 0;
+    font-family: var(--font-display);
+    font-size: var(--text-sm);
+    color: var(--accent-primary);
+  }
+
+  .flow-text {
+    font-size: var(--text-sm);
+    line-height: 1.4;
+    color: var(--text-primary);
+  }
+
+  @media (min-width: 768px) {
+    .flow-steps {
+      grid-auto-flow: column;
+      grid-auto-columns: 1fr;
+    }
+
+    .flow-step {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: var(--space-1);
+    }
+
+    .flow-step:not(:last-child)::after {
+      content: '\2192';
+      left: auto;
+      right: calc(-1 * var(--space-6));
+      bottom: auto;
+      top: 50%;
+      margin-left: 0;
+      margin-top: calc(-1 * var(--space-3));
+    }
+  }
+</style>
