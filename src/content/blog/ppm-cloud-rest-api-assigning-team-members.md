@@ -8,8 +8,6 @@ summary: "This article demonstrates using the PPM Cloud REST API to automate wor
 
 This article demonstrates using the PPM Cloud REST API to automate worker assignments to projects, addressing a common challenge in Oracle PPM systems where manual assignment maintenance becomes burdensome as organizations scale.
 
-![PPM Cloud REST API](/images/blog/ppm-cloud-rest-api/ppm-cloud-rest-api-min.png)
-
 ## The Challenge
 
 Managing project team assignments manually in Oracle PPM Cloud works fine for small organizations, but becomes increasingly difficult as the number of projects and workers grows. Automating these assignments via the REST API provides a scalable solution.
@@ -41,8 +39,6 @@ FROM pjf_projects_all_v
 WHERE segment1 = 'YOUR_PROJECT_NUMBER';
 ```
 
-![Project ID Query](/images/blog/ppm-cloud-rest-api/ppm-bi-query_orig.png)
-
 ### Option 2: REST API Call
 
 Use cURL with a GET request to the projects endpoint:
@@ -50,10 +46,10 @@ Use cURL with a GET request to the projects endpoint:
 ```bash
 curl -u username:password \
   -H "Content-Type: application/json" \
-  "https://pod.prj.region.oraclecloud.com/ppmProjectPlanningV2/ProjectListResource?q=ProjectNumber=YOUR_PROJECT_NUMBER"
+  "https://pod.prj.region.oraclecloud.com/projectsFinancialsApi/resources/latest/projects?fields=ProjectId,ProjectNumber&onlyData=true&limit=50&q=ProjectNumber=YOUR_PROJECT_NUMBER"
 ```
 
-![REST API Query](/images/blog/ppm-cloud-rest-api/ppm-rest-query_orig.png)
+![REST handler and parameters for finding a project ID by project number](/images/blog/ppm-cloud-rest-api/snip20170606-25.png)
 
 ## Assigning Workers to Projects
 
@@ -70,11 +66,11 @@ curl -u username:password \
   -X POST \
   -H "Content-Type: application/vnd.oracle.adf.resourceitem+json" \
   -d '{
-    "PersonEmail": "[email protected]",
+    "PersonEmail": "worker@example.com",
     "ProjectRole": "Team Member",
     "StartDate": "2017-06-01"
   }' \
-  "https://pod.prj.region.oraclecloud.com/ppmProjectPlanningV2/ProjectResource/PROJECT_ID/child/TeamMembersResource"
+  "https://pod.prj.region.oraclecloud.com/projectsFinancialsApi/resources/latest/projects/PROJECT_ID/child/ProjectTeamMembers"
 ```
 
 Important: The unique identifier of the worker is the email address. Each worker must have one unique email in the system.
@@ -88,7 +84,7 @@ Retrieve current team assignments via GET request:
 ```bash
 curl -u username:password \
   -H "Content-Type: application/json" \
-  "https://pod.prj.region.oraclecloud.com/ppmProjectPlanningV2/ProjectResource/PROJECT_ID/child/TeamMembersResource"
+  "https://pod.prj.region.oraclecloud.com/projectsFinancialsApi/resources/latest/projects/PROJECT_ID/child/ProjectTeamMembers"
 ```
 
 ### Remove Workers
@@ -102,7 +98,7 @@ curl -u username:password \
   -d '{
     "FinishDate": "2017-06-30"
   }' \
-  "https://pod.prj.region.oraclecloud.com/ppmProjectPlanningV2/ProjectResource/PROJECT_ID/child/TeamMembersResource/TEAM_MEMBER_ID"
+  "https://pod.prj.region.oraclecloud.com/projectsFinancialsApi/resources/latest/projects/PROJECT_ID/child/ProjectTeamMembers/TEAM_MEMBER_ID"
 ```
 
 ### Update Dates

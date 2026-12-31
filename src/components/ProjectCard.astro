@@ -15,7 +15,7 @@ const { title, summary, slug, technologies = [], industry, metrics = [] } = Astr
 
 <article class="project-card glow-border">
   <h3 class="project-title">
-    <a href={`/projects/${slug}`}>{title}</a>
+    <a href={`/projects/${slug}/`}>{title}</a>
   </h3>
   <p class="project-summary">{summary}</p>
   {metrics.length > 0 && (
@@ -31,7 +31,7 @@ const { title, summary, slug, technologies = [], industry, metrics = [] } = Astr
     ))}
     <span class="tag industry">{industry}</span>
   </div>
-  <a href={`/projects/${slug}`} class="project-link">
+  <a href={`/projects/${slug}/`} class="project-link">
     Read more <span aria-hidden="true">→</span>
   </a>
 </article>

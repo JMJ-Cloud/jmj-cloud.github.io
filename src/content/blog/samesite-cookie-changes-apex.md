@@ -1,5 +1,6 @@
 ---
 title: "Upcoming SameSite Cookie Changes and the Impact for APEX Apps Running in an iframe"
+metaTitle: "SameSite Cookie Changes for APEX in an iframe"
 date: 2020-04-12
 author: "Jon Dixon and Matt Paine"
 tags: ["APEX", "Security", "Cookies", "Chrome", "Browser", "iframe"]

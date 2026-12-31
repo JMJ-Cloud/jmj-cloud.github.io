@@ -1,5 +1,6 @@
 ---
 title: "Customer Service Hub - Breaking Free from Salesforce Licensing"
+metaTitle: "Oracle APEX CRM That Replaced Salesforce"
 status: "Active"
 date: 2024-09-01
 year: 2024

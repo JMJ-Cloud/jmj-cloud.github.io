@@ -14,7 +14,7 @@ tags:
 draft: false
 ---
 
-*A follow-up to [Build vs. Buy in the Age of AI](/blog/build-vs-buy-age-of-ai), for IT leaders who already build and are wondering why it still costs so much.*
+*A follow-up to [Build vs. Buy in the Age of AI](/blog/build-vs-buy-age-of-ai/), for IT leaders who already build and are wondering why it still costs so much.*
 
 ---
 
@@ -46,7 +46,7 @@ That era is over.
 
 ## What Changed
 
-In [Build vs. Buy in the Age of AI](/blog/build-vs-buy-age-of-ai) I wrote about how AI-assisted development collapsed the cost of building custom software. Since then the tools have moved again. Claude Code and Codex are not autocomplete. They are coding agents: they read an entire codebase, plan a change, write the code, run the tests, and document what they did. One senior engineer can direct several of them in parallel.
+In [Build vs. Buy in the Age of AI](/blog/build-vs-buy-age-of-ai/) I wrote about how AI-assisted development collapsed the cost of building custom software. Since then the tools have moved again. Claude Code and Codex are not autocomplete. They are coding agents: they read an entire codebase, plan a change, write the code, run the tests, and document what they did. One senior engineer can direct several of them in parallel.
 
 But here is what the hype coverage misses: a raw coding agent, pointed at an Oracle ERP environment with no preparation, produces generic code that ignores your standards and your instance realities. The agent is an engine. The value is in the factory built around it.
 
@@ -137,4 +137,4 @@ When you evaluate any development partner, look at their billing model before th
 
 If you are paying for 40 hours a week, every week, here is a low-risk experiment: pick one real item from your backlog. A report, an interface, an extension that has been "in progress" for a while. Give it to us with no commitment beyond that item, and compare the outcome, the timeline, and the invoice against your current arrangement.
 
-That comparison is the entire pitch. [Get in touch](/contact) and we will scope it in days, not weeks.
+That comparison is the entire pitch. [Get in touch](/contact/) and we will scope it in days, not weeks.

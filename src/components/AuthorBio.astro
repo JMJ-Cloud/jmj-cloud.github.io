@@ -16,7 +16,7 @@ const people = findAuthors(Astro.props.author);
       <div class="author-bio">
         <img src={person.image} alt="" width="64" height="64" loading="lazy" class="author-photo" />
         <div>
-          <p class="author-name"><a href={`/about#${person.slug}`}>{person.name}</a></p>
+          <p class="author-name"><a href={`/about/#${person.slug}`}>{person.name}</a></p>
           <p class="author-title">{person.jobTitle}</p>
           <p class="author-text">{person.bio}</p>
         </div>

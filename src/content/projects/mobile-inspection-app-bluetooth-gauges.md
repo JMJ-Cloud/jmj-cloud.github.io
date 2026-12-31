@@ -1,5 +1,6 @@
 ---
 title: "Mobile Inspection App with Bluetooth Gauges - Native iPad Rebuild on Oracle REST Services"
+metaTitle: "iPad Inspection App with Bluetooth Gauges"
 status: "Active"
 date: 2026-10-22
 year: 2026

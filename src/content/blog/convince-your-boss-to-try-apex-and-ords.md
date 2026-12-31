@@ -45,7 +45,7 @@ This is the biggest change since the original post, and it removes a long-standi
 
 APEX 26.1 introduced APEXlang, an open, human-readable specification language. An application becomes a tree of plain-text files, one per page, region and shared component. You can version it, diff it, validate it with SQLcl before anything is imported, and review a change in a pull request. Oracle's own 26.1 sample applications ship this way.
 
-For a boss, that means the same change control, audit trail and code review discipline you expect from any other software. We wrote up our hands-on experience in [First Impressions: APEX 26.1, APEXlang, and Building from Scratch with Claude Code](/blog/apex-26-1-apexlang-claude-code).
+For a boss, that means the same change control, audit trail and code review discipline you expect from any other software. We wrote up our hands-on experience in [First Impressions: APEX 26.1, APEXlang, and Building from Scratch with Claude Code](/blog/apex-26-1-apexlang-claude-code/).
 
 ## AI Agents Build, Senior Engineers Review
 
@@ -53,7 +53,7 @@ For a boss, that means the same change control, audit trail and code review disc
 
 APEX has always been known for letting developers build useful, scalable applications in a short period of time. Once an application is text, an AI coding agent can read it and write it too. When we tested this on 26.1, the agent edited the source, ran the validator, read the errors and fixed them in a tight loop, and took us from a blank slate to a deployed, working application in a single focused effort.
 
-Your boss should hear the caveat as clearly as the promise. A raw agent with no preparation produces generic code that ignores your standards. The value comes from the process around it: a precise written specification, a repository that carries your conventions, automated checks, a second agent reviewing the first, and a senior engineer as the final gate before anything ships. The agents multiply experienced people. They do not replace their judgment. We describe that process in detail on our [Software Factory](/software-factory) page.
+Your boss should hear the caveat as clearly as the promise. A raw agent with no preparation produces generic code that ignores your standards. The value comes from the process around it: a precise written specification, a repository that carries your conventions, automated checks, a second agent reviewing the first, and a senior engineer as the final gate before anything ships. The agents multiply experienced people. They do not replace their judgment. We describe that process in detail on our [Software Factory](/software-factory/) page.
 
 ## An Integration Hub
 
@@ -97,9 +97,9 @@ Many of our customers run Oracle E-Business Suite and have PL/SQL developers on 
 
 We left cost until last in 2019 because APEX and ORDS stand on their own against any enterprise development platform. That is still true. But the cost argument has changed shape. It used to be "the tooling is free". Now it is about the whole build versus buy decision.
 
-The usual answer to a gap in your ERP has been to buy another product, pay to configure it until it approximates your process, integrate it, and then pay per user every year. The alternative is to extend the platform you already own, with a small senior team using AI tools, and to keep everything you build. We made that argument at length in [Build vs. Buy in the Age of AI](/blog/build-vs-buy-age-of-ai).
+The usual answer to a gap in your ERP has been to buy another product, pay to configure it until it approximates your process, integrate it, and then pay per user every year. The alternative is to extend the platform you already own, with a small senior team using AI tools, and to keep everything you build. We made that argument at length in [Build vs. Buy in the Age of AI](/blog/build-vs-buy-age-of-ai/).
 
-Two of our case studies show what it looks like in practice: a [galvanizing operations platform](/projects/galvanizing-operations-platform) and a [performance management platform](/projects/performance-management-platform), both built on APEX and integrated directly with Oracle E-Business Suite.
+Two of our case studies show what it looks like in practice: a [galvanizing operations platform](/projects/galvanizing-operations-platform/) and a [performance management platform](/projects/performance-management-platform/), both built on APEX and integrated directly with Oracle E-Business Suite.
 
 ## What to Ask For
 
@@ -113,4 +113,4 @@ If the trial goes well, the next conversation will be about what to build second
 
 ---
 
-**Want help making the case, or running the trial?** JMJ Cloud builds and modernizes Oracle APEX applications for organizations running Oracle ERP. [Get in touch](/contact) and we will help you pick the right first project.
+**Want help making the case, or running the trial?** JMJ Cloud builds and modernizes Oracle APEX applications for organizations running Oracle ERP. [Get in touch](/contact/) and we will help you pick the right first project.

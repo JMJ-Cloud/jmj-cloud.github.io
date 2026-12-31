@@ -45,11 +45,11 @@ const {
 } = Astro.props;
 ---
 
-<BaseLayout title={name} description={description} currentPath="/products">
+<BaseLayout title={name} description={description} currentPath="/products/">
   <article class="product-page">
     <div class="container">
       <header class="product-hero">
-        <a href="/products" class="back-link">
+        <a href="/products/" class="back-link">
           <span aria-hidden="true">←</span> Back to Products
         </a>
         <h1 class="product-name">{name}</h1>
@@ -113,7 +113,7 @@ const {
         <h2>Want {name} in your team's hands?</h2>
         <p>Talk to us about licensing, a walkthrough, or how it fits your Oracle Fusion estate.</p>
         <div class="cta-actions">
-          <a href="/contact" class="btn btn-primary">Talk to Us</a>
+          <a href="/contact/" class="btn btn-primary">Talk to Us</a>
           {betaHref && (
             <a href={betaHref} class="btn btn-secondary" target="_blank" rel="noopener">
               {betaLabel}

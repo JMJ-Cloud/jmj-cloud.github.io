@@ -8,7 +8,7 @@ summary: "This post describes a technique for implementing single-click actions 
 
 This post describes a technique for implementing single-click actions on Oracle APEX 5.X interactive reports. Users can now take an action on a report via a popup and still maintain the context of the report in the underlying window.
 
-![Interactive Report One Click](/images/blog/ir-one-click-wonder/ir-one-click-min.png)
+![Hand clicking a button labeled Click](/images/blog/ir-one-click-wonder/oneclickwonder-min.png)
 
 ## The Use Case
 
@@ -16,7 +16,7 @@ We recently completed a replacement for a Microsoft-based dashboarding solution.
 
 The solution involves displaying a trash icon on report rows that triggers immediate deletion without modal popups.
 
-![One Click Example](/images/blog/ir-one-click-wonder/oneclick-1_orig.png)
+![Animation of a user deleting a report row with one click on the trash icon](/images/blog/ir-one-click-wonder/apex-action-blog_orig.gif)
 
 ## Technical Implementation
 
@@ -52,8 +52,6 @@ FROM XX_APXDB_SECURITY_AUTH
 ORDER BY USER_NAME
 ```
 
-![Report Query Setup](/images/blog/ir-one-click-wonder/oneclick-3_orig.png)
-
 The DELETE_AUTH column displays a Font Awesome trash icon that calls our JavaScript function when clicked.
 
 ### 4. Column Configuration
@@ -64,8 +62,6 @@ Configure the DELETE_AUTH column:
 - **Escape Special Characters**: No (to allow HTML rendering)
 - **Column Alignment**: Center
 
-![Column Settings](/images/blog/ir-one-click-wonder/oneclick-4_orig.png)
-
 ### 5. Dynamic Action
 
 Create a Dynamic Action to process the deletion:
@@ -74,7 +70,7 @@ Create a Dynamic Action to process the deletion:
 **Selection Type**: Item(s)
 **Item(s)**: P65_AUTH_ID_TO_DELETE
 
-![Dynamic Action Setup](/images/blog/ir-one-click-wonder/oneclick-5_orig.png)
+![Dynamic action definition: fires on change of P65_AUTH_ID_TO_DELETE when the item is not null](/images/blog/ir-one-click-wonder/da-2-definition-min.png)
 
 **True Action 1**: Execute PL/SQL Code
 
@@ -85,11 +81,11 @@ WHERE AUTH_ID = :P65_AUTH_ID_TO_DELETE;
 
 **Items to Submit**: P65_AUTH_ID_TO_DELETE
 
-![PL/SQL Action](/images/blog/ir-one-click-wonder/oneclick-6_orig.png)
+![True action that runs the PL/SQL delete and submits P65_AUTH_ID_TO_DELETE](/images/blog/ir-one-click-wonder/da-3-plsql-min.png)
 
 **True Action 2**: Refresh Region (your Interactive Report region)
 
-![Refresh Region](/images/blog/ir-one-click-wonder/oneclick-7_orig.png)
+![True action that refreshes the User Authorization region](/images/blog/ir-one-click-wonder/da-4-refresh-min.png)
 
 ## Important Technical Notes
 
@@ -110,8 +106,6 @@ This technique isn't limited to deletions. Similar approaches could facilitate:
 - Closing service requests
 - Toggling status flags
 - Any workflow requiring repetitive single-action decisions across multiple records
-
-![Final Result](/images/blog/ir-one-click-wonder/oneclick-8_orig.png)
 
 ## Conclusion
 

@@ -1,5 +1,6 @@
 ---
 title: "First Impressions: APEX 26.1, APEXlang, and Building from Scratch with Claude Code"
+metaTitle: "APEX 26.1, APEXlang and Claude Code: First Look"
 date: 2026-05-25
 author: "JMJ Cloud"
 tags: ["Oracle APEX", "APEX 26.1", "APEXlang", "Claude Code", "AI-Assisted Development", "Low-Code"]
@@ -101,4 +102,4 @@ This is the part we're most excited about. For the organizations we work with, t
 
 ---
 
-**Curious what this could do for your team?** JMJ Cloud helps organizations build and modernize on Oracle APEX, now with AI woven in. If a Claude-powered APEX application sounds useful for your business, [let's talk](/contact).
+**Curious what this could do for your team?** JMJ Cloud helps organizations build and modernize on Oracle APEX, now with AI woven in. If a Claude-powered APEX application sounds useful for your business, [let's talk](/contact/).

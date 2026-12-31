@@ -9,13 +9,13 @@ updated: 2026-12-29
 proof:
   - value: "144"
     label: "EBS extension projects organized in one repository"
-    href: "/blog/oracle-ebs-monorepo"
+    href: "/blog/oracle-ebs-monorepo/"
   - value: "~5 min"
     label: "to write a new conversion package that took about 2 hours by hand"
-    href: "/blog/oracle-ebs-monorepo"
+    href: "/blog/oracle-ebs-monorepo/"
   - value: "1 weekend"
     label: "to a first working version of a new APEX app"
-    href: "/projects/ai-plant-statistics-apex-26"
+    href: "/projects/ai-plant-statistics-apex-26/"
 promptHeading: "Want your Oracle team working this way?"
 promptText: "Tell us how your custom code is managed today, and we will suggest a first project to set up."
 order: 3
@@ -25,7 +25,7 @@ order: 3
 
 It cannot see how your team works. Custom packages sit in the database, on laptops and on shared drives, and the standards live in people's heads. Without that context, any coding assistant writes generic PL/SQL that ignores your naming, logging and deployment rules.
 
-The fix is to put the code and the rules in one place. Our article on the [Oracle EBS monorepo](/blog/oracle-ebs-monorepo) explains the structure in detail.
+The fix is to put the code and the rules in one place. Our article on the [Oracle EBS monorepo](/blog/oracle-ebs-monorepo/) explains the structure in detail.
 
 ## What do you set up?
 
@@ -42,11 +42,11 @@ The fix is to put the code and the rules in one place. Our article on the [Oracl
 | New EBS table with its four deployment scripts | About 20 minutes | About 2 minutes |
 | New conversion package with logging and error handling | About 2 hours | About 5 minutes |
 
-These are writing times from our own [EBS repository](/blog/oracle-ebs-monorepo). Review and testing still take the time they need. The other gains last longer: every change has a history, new developers can ask questions about the code, and standards are applied as the code is written.
+These are writing times from our own [EBS repository](/blog/oracle-ebs-monorepo/). Review and testing still take the time they need. The other gains last longer: every change has a history, new developers can ask questions about the code, and standards are applied as the code is written.
 
 ## How do you keep it out of production?
 
-A person approves every deployment. On a [manufacturing system](/projects/manufacturing-execution-system-apex) we are building with Claude Code and Codex, the rules are enforced by the tools as well as written down:
+A person approves every deployment. On a [manufacturing system](/projects/manufacturing-execution-system-apex/) we are building with Claude Code and Codex, the rules are enforced by the tools as well as written down:
 
 - Database connections are read-only by default, and the wrapper refuses to deploy without explicit approval.
 - Agents explain what would be deployed, then ask.

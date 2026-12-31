@@ -1,5 +1,6 @@
 ---
 title: "Manufacturing Execution System on Oracle APEX - Shop Floor Execution Built with AI Agents"
+metaTitle: "Manufacturing Execution System on Oracle APEX"
 status: "Active"
 date: 2026-10-15
 year: 2026

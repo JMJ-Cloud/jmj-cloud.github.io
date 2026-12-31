@@ -4,11 +4,12 @@ date: 2017-01-15
 author: "Jon Dixon"
 tags: ["APEX", "ORDS", "Tomcat", "Performance", "Production"]
 summary: "This post addresses configuring Apache Tomcat for production use with Oracle APEX and ORDS. Out of the box, Tomcat comes configured for use in a development environment with several limitations."
+description: "How to configure Apache Tomcat for Oracle APEX and ORDS in production, with settings for logging, JVM memory and the Tomcat connector."
 ---
 
 This post addresses configuring Apache Tomcat for production use with Oracle APEX and ORDS. Out of the box, Tomcat comes configured for use in a development environment with several limitations including development mode overhead, single-CPU utilization, limited RAM allocation (512MB default), verbose logging, and file upload timeout risks.
 
-![Tuning Tomcat for APEX/ORDS](/images/blog/tuning-tomcat-apex-ords/tuning-tomcat-ords-apex-min.png)
+![Apache Tomcat logo](/images/blog/tuning-tomcat-apex-ords/tomcat-logo-min_orig.png)
 
 ## Scenario
 

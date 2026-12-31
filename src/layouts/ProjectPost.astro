@@ -9,6 +9,7 @@ import { metaDescription } from '../lib/seo';
 
 interface Props {
   title: string;
+  metaTitle?: string;
   summary: string;
   description?: string;
   date: Date;
@@ -17,7 +18,7 @@ interface Props {
   metrics: string[];
 }
 
-const { title, summary, description, date, technologies, industry, metrics } = Astro.props;
+const { title, metaTitle, summary, description, date, technologies, industry, metrics } = Astro.props;
 
 const pageDescription = metaDescription(description ?? summary);
 const schema = [
@@ -31,11 +32,11 @@ const schema = [
 ];
 ---
 
-<BaseLayout title={title} description={pageDescription} currentPath="/portfolio" ogType="article" schema={schema}>
+<BaseLayout title={metaTitle ?? title} description={pageDescription} currentPath="/portfolio/" ogType="article" schema={schema}>
   <article class="project-post">
     <div class="container">
       <header class="post-header">
-        <a href="/portfolio" class="back-link">
+        <a href="/portfolio/" class="back-link">
           <span aria-hidden="true">←</span> Back to Portfolio
         </a>
 
@@ -66,7 +67,7 @@ const schema = [
       <ContactPrompt {...getContactPrompt(technologies)} />
 
       <footer class="post-footer">
-        <a href="/portfolio" class="back-link">
+        <a href="/portfolio/" class="back-link">
           <span aria-hidden="true">←</span> Back to Portfolio
         </a>
       </footer>

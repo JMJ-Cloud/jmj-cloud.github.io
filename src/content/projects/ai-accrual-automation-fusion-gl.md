@@ -1,5 +1,6 @@
 ---
 title: "AI-Assisted Accrual Automation for Oracle Fusion General Ledger"
+metaTitle: "AI Accrual Automation for Oracle Fusion GL"
 status: "Active"
 date: 2026-11-01
 year: 2026

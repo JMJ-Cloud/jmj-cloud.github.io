@@ -1,5 +1,6 @@
 ---
 title: "Comparing Oracle REST Data Services (ORDS) and REST Enabled SQL to GraphQL"
+metaTitle: "ORDS and REST Enabled SQL vs GraphQL"
 date: 2019-01-10
 author: "Jon Dixon"
 tags: ["ORDS", "REST", "GraphQL", "Oracle", "SQL"]

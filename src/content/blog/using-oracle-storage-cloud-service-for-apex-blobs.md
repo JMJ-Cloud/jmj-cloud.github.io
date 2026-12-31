@@ -8,7 +8,7 @@ summary: "This post addresses storing Binary Large Objects (BLOBs) in Oracle's S
 
 This post addresses storing Binary Large Objects (BLOBs) in Oracle's Storage Cloud Service rather than database columns, offering a practical alternative to traditional database storage.
 
-![Oracle Storage Cloud for APEX](/images/blog/oracle-storage-cloud-apex/storagecloudimage-min.png)
+![Oracle Database Cloud icon](/images/blog/oracle-storage-cloud-apex/oracle-database-cloud-min.png)
 
 ## Problems with Database BLOBs
 
@@ -24,7 +24,7 @@ Storing BLOBs directly in Oracle database columns has several disadvantages:
 
 Instead of storing files in the database, we can store them in Oracle Storage Cloud Service (or other cloud storage services like AWS S3 or Google Drive) and keep only metadata and references in the database.
 
-![Storage Cloud Architecture](/images/blog/oracle-storage-cloud-apex/storagecloudarchitecture-min_orig.png)
+![How files move between APEX, the database and Oracle Storage Cloud over REST](/images/blog/oracle-storage-cloud-apex/apex-document-storage-approach-min_orig.png)
 
 ## Implementation Overview
 
@@ -139,11 +139,11 @@ BEGIN
 END;
 ```
 
+![Sample APEX app listing the files held in an Oracle Storage Cloud container](/images/blog/oracle-storage-cloud-apex/cloud-storage-sample-app-min_orig.png)
+
 ### Certificate Management
 
 For HTTPS calls, you'll need to import SSL certificates into database wallets. This is a one-time setup task for each cloud service endpoint.
-
-![Certificate Setup](/images/blog/oracle-storage-cloud-apex/storagecloudcertificate_orig.png)
 
 ## Practical Considerations
 

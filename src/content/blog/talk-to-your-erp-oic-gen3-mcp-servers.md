@@ -1,5 +1,6 @@
 ---
 title: "From Screens to Conversations: OIC Gen 3 MCP Servers for Oracle ERP"
+metaTitle: "OIC Gen 3 MCP Servers for Oracle ERP"
 date: 2026-02-10
 author: "Matt Paine"
 tags: ["Oracle", "OIC", "AI", "MCP", "ERP", "Integration", "OCI", "Fusion", "Automation"]

@@ -10,8 +10,6 @@ Oracle ERP Cloud is a powerful solution, but organizations often need functional
 
 This post explores how APEX serves as an excellent PaaS option for extending ERP Cloud.
 
-![ERP Cloud PaaS Extensions](/images/blog/erp-cloud-paas-apex/erp-cloud-paas-apex-min.png)
-
 ## Architecture Options
 
 When building PaaS extensions, you have two primary approaches:
@@ -20,11 +18,13 @@ When building PaaS extensions, you have two primary approaches:
 
 Use Java Cloud Service (JCS) alongside APEX, where JCS handles specific compute needs and APEX provides the user interface and data storage.
 
+![Architecture using Java Cloud Service for the user interface and APEX for data inside ERP Cloud](/images/blog/erp-cloud-paas-apex/erp-cloud-paas-diagram_orig.png)
+
 ### Option 2: APEX-Centric
 
 Consolidate development entirely within APEX, avoiding JCS patching downtime in production environments. APEX can handle scheduled jobs, REST integrations, and all UI requirements.
 
-![Architecture Diagram](/images/blog/erp-cloud-paas-apex/architecture-diagram_orig.png)
+![Architecture using only APEX for both data and user interface inside ERP Cloud](/images/blog/erp-cloud-paas-apex/erp-cloud-paas-diagram-just-apex_orig.png)
 
 We typically recommend the APEX-centric approach for simpler deployment and maintenance.
 
@@ -32,7 +32,7 @@ We typically recommend the APEX-centric approach for simpler deployment and main
 
 Pages integrate with ERP Cloud via the Page Integration functionality using JSON Web Tokens (JWT) for security. This allows custom APEX pages to appear seamlessly within the ERP Cloud interface.
 
-![Page Integration](/images/blog/erp-cloud-paas-apex/page-integration_orig.png)
+![APEX report and chart displayed as a page inside ERP Cloud](/images/blog/erp-cloud-paas-apex/screen-shot-springboard_orig.png)
 
 Users navigate to the integrated page from within ERP Cloud, and the APEX page displays within the ERP Cloud frame, maintaining a consistent user experience.
 
@@ -46,7 +46,7 @@ Streamlining File Based Data Import (FBDi) processes is a common requirement. St
 4. Check for errors
 5. Repeat as needed
 
-![Integration Portal](/images/blog/erp-cloud-paas-apex/integration-portal_orig.png)
+![APEX integration portal inside ERP Cloud, listing imported files and their status](/images/blog/erp-cloud-paas-apex/integration-portal-embedded_orig.png)
 
 An APEX Integration Portal can consolidate these steps:
 
@@ -65,7 +65,7 @@ Managing PPM project team assignments through the standard UI can be cumbersome 
 - Bulk operations in a single transaction
 - Visual feedback on current assignments
 
-![Team Management](/images/blog/erp-cloud-paas-apex/team-management_orig.png)
+![APEX page inside ERP Cloud for adding workers to a project team](/images/blog/erp-cloud-paas-apex/team-management-embedded_orig.png)
 
 The APEX page calls PPM REST APIs (as discussed in our PPM Cloud REST API post) to manage assignments programmatically.
 
@@ -79,7 +79,7 @@ Security analysis in ERP Cloud often requires extracting reports and manually re
 - Provide filtering and export capabilities
 - Track changes over time
 
-![Security Analysis](/images/blog/erp-cloud-paas-apex/security-analysis_orig.png)
+![APEX page inside ERP Cloud listing users who hold two chosen privileges](/images/blog/erp-cloud-paas-apex/privileges-embedded_orig.png)
 
 This gives security administrators better visibility than the standard ERP Cloud reports provide.
 
@@ -92,7 +92,7 @@ Displaying data from external cloud applications within ERP Cloud demonstrates t
 - Show pipeline and forecast data
 - Link to Salesforce records for details
 
-![Salesforce Integration](/images/blog/erp-cloud-paas-apex/salesforce-integration_orig.png)
+![Salesforce opportunities and pipeline totals shown inside ERP Cloud, with sample data](/images/blog/erp-cloud-paas-apex/salesforce-opportunities_orig.png)
 
 Users see a unified view without switching between applications.
 

@@ -1,9 +1,11 @@
 ---
 title: "When is an Email Template more than an Email Template? When it's an APEX Email Template"
+metaTitle: "APEX Email Templates: More Than Just Email"
 date: 2019-04-01
 author: "Jon Dixon"
 tags: ["APEX", "Email", "Templates", "Notifications", "Twilio", "Mailgun"]
 summary: "APEX Email Templates, introduced in APEX 18.1, provide real value to developers and end users. In this post, I describe how we used them for much more than email templates when building a notification framework for a customer."
+description: "How we used Oracle APEX Email Templates to build a notification framework for a customer, covering email, SMS through Twilio and language support."
 ---
 
 One of the features I most appreciate the APEX development team for are those that save me significant amounts of code. APEX Email Templates, introduced in APEX 18.1, are one of those features. In this post, I will describe how we used them for much more than email templates when building a notification framework for a customer.

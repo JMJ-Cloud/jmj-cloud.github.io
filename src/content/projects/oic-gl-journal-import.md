@@ -1,5 +1,6 @@
 ---
 title: "Automated GL Journal Integration for Banking M&A Transition"
+metaTitle: "GL Journal Integration for a Bank Acquisition"
 status: "Active"
 date: 2024-12-01
 year: 2026

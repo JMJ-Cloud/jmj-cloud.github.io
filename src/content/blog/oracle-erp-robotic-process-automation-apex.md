@@ -1,5 +1,6 @@
 ---
 title: "From RPA Bots to AI Agents: Why Oracle ERP Transactions Still Belong in APEX"
+metaTitle: "RPA Bots, AI Agents or APEX for Oracle ERP?"
 date: 2026-11-12
 author: "JMJ Cloud"
 tags: ["APEX", "Oracle ERP", "AI Agents", "RPA", "Automation", "E-Business Suite", "Integration"]
@@ -83,7 +84,7 @@ There are two quite different things people mean by this question.
 
 The first is an agent that operates the screens for you. Agentic tools can now drive a web browser, and unlike a recorded script they can read a page and adapt when a label moves. That softens the changing UI objection. It does nothing for the other two. The agent still works at the speed of the UI, one item and one form at a time, and it adds a new concern: a language model does not promise the same output for the same input. For a process that creates master data hundreds of times a week, we want the opposite. We want the same input to produce the same result every time, and a specific response from each API call that code can act on.
 
-The second is an agent that calls tools. This is the direction the Oracle platform itself is taking. Oracle Integration 3 projects can be configured as MCP servers, so integrations become tools an agent can discover and call, which we covered in [From Screens to Conversations](/blog/talk-to-your-erp-oic-gen3-mcp-servers). APEX 26.1 added AI Agents and AI Tools, where an agent can act only through the tools the application approves.
+The second is an agent that calls tools. This is the direction the Oracle platform itself is taking. Oracle Integration 3 projects can be configured as MCP servers, so integrations become tools an agent can discover and call, which we covered in [From Screens to Conversations](/blog/talk-to-your-erp-oic-gen3-mcp-servers/). APEX 26.1 added AI Agents and AI Tools, where an agent can act only through the tools the application approves.
 
 Look closely at that second model and you find our 2020 argument sitting underneath it. The tool an agent calls is a small, deterministic piece of automation built on the ERP's own APIs. The PL/SQL package in the item example is exactly that kind of tool. The agent is only as good as what it is allowed to call, so the API-based automation is not replaced by the agent. It is the part that has to be built well first.
 
@@ -91,9 +92,9 @@ Look closely at that second model and you find our 2020 argument sitting underne
 
 Our position is that deterministic, API-based automation in the database stays in charge of the transaction, and AI adds value at the edges. We see four places where it does.
 
-**Reading unstructured input.** For a manufacturing company, we used an AI document service to [extract data from tax exemption certificates](/projects/azure-tax-certificate-extraction) held as PDFs. More than 5,700 certificates are being processed at about 15 seconds each, with extraction confidence of 95 to 99%, and low-confidence results are flagged for a person to review. A bot could never read those documents. The AI reads them, and PL/SQL validates and stores the result.
+**Reading unstructured input.** For a manufacturing company, we used an AI document service to [extract data from tax exemption certificates](/projects/azure-tax-certificate-extraction/) held as PDFs. More than 5,700 certificates are being processed at about 15 seconds each, with extraction confidence of 95 to 99%, and low-confidence results are flagged for a person to review. A bot could never read those documents. The AI reads them, and PL/SQL validates and stores the result.
 
-**Explaining results.** In our [AI-assisted accrual automation for Oracle Fusion General Ledger](/projects/ai-accrual-automation-fusion-gl), fixed rules written in PL/SQL calculate every amount, so the same file always gives the same answer. An AI assistant sits beside the proposed journal and explains any line in plain words, naming the invoice or file behind each figure. That project is still in progress and has been tested on synthetic data so far.
+**Explaining results.** In our [AI-assisted accrual automation for Oracle Fusion General Ledger](/projects/ai-accrual-automation-fusion-gl/), fixed rules written in PL/SQL calculate every amount, so the same file always gives the same answer. An AI assistant sits beside the proposed journal and explains any line in plain words, naming the invoice or file behind each figure. That project is still in progress and has been tested on synthetic data so far.
 
 **Answering questions.** Read-only questions are the safest place to start with an agent: what failed today, which records are waiting, what the status of a period is. APEX 26.1 applies the same thinking to reports, turning a plain-language request into visible, editable report settings.
 
@@ -103,7 +104,7 @@ Applied to the item copy page, this suggests where we would add AI today, althou
 
 ## AI Also Changes the Cost of Building
 
-In 2020, a fair objection to the APEX approach was that someone had to write the page and the PL/SQL behind it. AI coding agents have changed that. Our [software factory](/software-factory) uses them to build and review this kind of extension, with a senior Oracle engineer as the final gate before anything ships, so the deterministic automation we recommend is now much quicker to deliver.
+In 2020, a fair objection to the APEX approach was that someone had to write the page and the PL/SQL behind it. AI coding agents have changed that. Our [software factory](/software-factory/) uses them to build and review this kind of extension, with a senior Oracle engineer as the final gate before anything ships, so the deterministic automation we recommend is now much quicker to deliver.
 
 ## Conclusion
 
@@ -111,4 +112,4 @@ There is still a place for automating a UI: simple screens that rarely change, m
 
 Our advice in 2026 is to build the transaction once, on the ERP's own APIs, where it is fast, testable and repeatable. Then put AI where judgement about language helps: reading what arrives, explaining what happened, answering questions, and drafting changes for a person to confirm.
 
-**Have a manual ERP process you are thinking of handing to a bot or an agent?** We can help you work out which parts belong in an API and which parts suit AI. [Let's talk](/contact).
+**Have a manual ERP process you are thinking of handing to a bot or an agent?** We can help you work out which parts belong in an API and which parts suit AI. [Let's talk](/contact/).

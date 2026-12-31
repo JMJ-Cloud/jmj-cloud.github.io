@@ -4,6 +4,8 @@ const blogCollection = defineCollection({
   type: 'content',
   schema: z.object({
     title: z.string(),
+    // Browser tab and search result title, up to 48 characters. Falls back to the title.
+    metaTitle: z.string().max(48).optional(),
     date: z.date(),
     author: z.string().default('JMJ Cloud'),
     tags: z.array(z.string()).default([]),
@@ -21,6 +23,8 @@ const projectsCollection = defineCollection({
   type: 'content',
   schema: z.object({
     title: z.string(),
+    // Browser tab and search result title, up to 48 characters. Falls back to the title.
+    metaTitle: z.string().max(48).optional(),
     status: z.enum(['Active', 'Completed']),
     date: z.date(),
     year: z.number().optional(),
@@ -43,6 +47,8 @@ const solutionsCollection = defineCollection({
     category: z.string(),
     technologies: z.array(z.string()).default([]),
     summary: z.string(),
+    // Search result description, up to 160 characters. Falls back to a shortened summary.
+    description: z.string().max(160).optional(),
     benefits: z.array(z.string()).default([]),
     order: z.number().default(0),
   }),
