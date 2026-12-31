@@ -75,7 +75,7 @@ The deactivation flag flows to BirchStreet as a data element in the supplier fee
 
 ### Multi-Organization Mapping
 
-The solution leverages Oracle Flex Value Sets to map procurement business units to BirchStreet organization identifiers. A configuration lookup (WMI_BIRCHSTREET_ORG_MAP) defines the mapping between Oracle business unit names and corresponding BirchStreet "inn codes"—numeric identifiers that BirchStreet uses to segregate suppliers by operating entity. This externalized configuration enables the integration to support multiple business units without code changes as the organization structure evolves.
+The solution leverages Oracle Flex Value Sets to map procurement business units to BirchStreet organization identifiers. A configuration lookup (BIRCHSTREET_ORG_MAP) defines the mapping between Oracle business unit names and corresponding BirchStreet "inn codes"—numeric identifiers that BirchStreet uses to segregate suppliers by operating entity. This externalized configuration enables the integration to support multiple business units without code changes as the organization structure evolves.
 
 Each supplier site record includes the appropriate inn code based on its procurement business unit assignment, ensuring BirchStreet associates suppliers with the correct organizational contexts. This mapping maintains proper approval workflows and reporting segregation in BirchStreet while leveraging Oracle's native multi-org architecture.
 
@@ -95,7 +95,7 @@ Separate SFTP accounts for development, test, and production environments ensure
 
 **Data Quality Enforcement:** The integration implements validation rules directly in SQL WHERE clauses rather than attempting to filter or transform bad data in output processing. Required field checks (country IS NOT NULL, address1 IS NOT NULL) combine with conditional validations (state IS NOT NULL OR country NOT IN ('CA','US')) to express context-dependent requirements. This approach ensures only clean, complete records reach BirchStreet while maintaining query performance through early filtering.
 
-**Dynamic Organization Mapping:** The solution uses a subquery against FND_FLEX_VALUES_VL and FND_FLEX_VALUE_SETS to dynamically map business units to inn codes, pulling from the WMI_BIRCHSTREET_ORG_MAP flex value set. This externalized configuration pattern allows business users with appropriate security to update org mappings through Oracle's standard value set maintenance screens without requiring developer intervention or code deployment.
+**Dynamic Organization Mapping:** The solution uses a subquery against FND_FLEX_VALUES_VL and FND_FLEX_VALUE_SETS to dynamically map business units to inn codes, pulling from the BIRCHSTREET_ORG_MAP flex value set. This externalized configuration pattern allows business users with appropriate security to update org mappings through Oracle's standard value set maintenance screens without requiring developer intervention or code deployment.
 
 **Text Template Generation:** The BI Publisher layout uses an RTF template with embedded eText formatting to generate the pipe-delimited text output that BirchStreet requires. The template references data model fields directly, performing string concatenation and null handling to produce properly formatted records. This declarative approach to file generation eliminates the need for custom PL/SQL formatting logic while leveraging BI Publisher's robust text output capabilities.
 
@@ -121,10 +121,10 @@ Separate SFTP accounts for development, test, and production environments ensure
 
 ## Deliverables
 
-- **BI Publisher Report and Data Model**: Complete supplier extract report (WMI BirchStreet Supplier with Curr Extract) with underlying data model (WMI BirchStreet Supplier with Curr DM) implementing complex SQL queries and validation logic
-- **RTF Layout Template**: Text generation template (WMI Text Rows UTF8 V1.0.rtf) producing pipe-delimited output conforming to BirchStreet file format specifications
+- **BI Publisher Report and Data Model**: Complete supplier extract report (BirchStreet Supplier with Curr Extract) with underlying data model (BirchStreet Supplier with Curr DM) implementing complex SQL queries and validation logic
+- **RTF Layout Template**: Text generation template (Text Rows UTF8 V1.0.rtf) producing pipe-delimited output conforming to BirchStreet file format specifications
 - **Bursting Configuration**: SFTP delivery configuration with dual-directory deployment (outbound for BirchStreet consumption, archive for audit history) and timestamped file naming
-- **Flex Value Set Mapping**: Organization mapping configuration (WMI_BIRCHSTREET_ORG_MAP) enabling business-maintained mappings between Oracle procurement business units and BirchStreet inn codes
+- **Flex Value Set Mapping**: Organization mapping configuration (BIRCHSTREET_ORG_MAP) enabling business-maintained mappings between Oracle procurement business units and BirchStreet inn codes
 - **Schedule Configuration**: Hourly automated execution schedule with appropriate security settings and error notification handling
 - **Technical Documentation**: Integration design document specifying file formats, data mappings, validation rules, SFTP directories, and operational procedures
 - **Data Quality Standards**: Documented requirements for supplier site completeness ensuring Oracle records meet BirchStreet operational needs before synchronization
