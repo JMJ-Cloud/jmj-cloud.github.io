@@ -22,6 +22,16 @@ metrics:
   - "40+ plants unified on single feedback platform"
 featured: false
 order: 4
+area: "Sales and service"
+brief:
+  problem: "A galvanizing company with more than 40 plants learned what customers thought only through occasional phone calls, with nothing it could measure."
+  change: "A survey goes to the customer automatically when a job is completed, and the answers flow back into the plant operations system."
+  result: "Net Promoter Scores tracked by plant and over time, with no manual survey work."
+flow:
+  - "Job completed"
+  - "Survey sent automatically"
+  - "Customer responds"
+  - "Scores by plant and customer"
 ---
 
 ## Project Overview

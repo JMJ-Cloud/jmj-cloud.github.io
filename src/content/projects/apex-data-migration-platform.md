@@ -16,6 +16,16 @@ metrics:
   - "Real-time conversion progress tracking"
 featured: false
 order: 1
+area: "Data and integration"
+brief:
+  problem: "A large manufacturer had to move decades of data from legacy IBM systems into Oracle E-Business Suite without disrupting the business."
+  change: "One application where teams load files, check them against Oracle's rules, see the errors and track the progress of each conversion, with a full audit trail."
+  result: "Several conversion modules are in user acceptance testing."
+flow:
+  - "Extract files from legacy systems"
+  - "Loaded and validated"
+  - "Errors flagged for correction"
+  - "Loaded into E-Business Suite"
 ---
 
 ## Project Overview

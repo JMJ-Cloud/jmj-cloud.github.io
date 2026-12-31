@@ -20,6 +20,16 @@ metrics:
   - "Zero manual intervention required"
 featured: false
 order: 6
+area: "Finance"
+brief:
+  problem: "Staff coding invoices in the procurement system could pick account values that were each valid but formed combinations Oracle rejected."
+  change: "Every valid account combination is extracted from Oracle Fusion each day and sent to the procurement system, so staff can only choose combinations Oracle accepts."
+  result: "A daily file covering 12 months of budget periods, delivered with no manual steps."
+flow:
+  - "Valid account combinations in Fusion"
+  - "Daily extract"
+  - "Secure file transfer"
+  - "Procurement system offers only valid codes"
 ---
 
 ## Project Overview

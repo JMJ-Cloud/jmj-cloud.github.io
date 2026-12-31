@@ -26,6 +26,17 @@ metrics:
   - "Mobile workforce enabled with iOS applications"
 featured: true
 order: 3
+area: "Operations"
+brief:
+  problem: "About 40 galvanizing plants ran on paper tickets and spreadsheets. Nobody could see job status, customers called for updates and billing lagged behind shipments."
+  change: "Operators use iPads to receive material, track each job and record coating thickness. Invoices are created in Oracle E-Business Suite, and customers get status updates with photos."
+  result: "More than 40 plants on one system, with paper almost eliminated and live visibility of every job."
+flow:
+  - "Material received on iPad"
+  - "Job tracked through each stage"
+  - "Coating measured by Bluetooth gauge"
+  - "Invoice created in E-Business Suite"
+  - "Customer notified with photos"
 ---
 
 ## Project Overview

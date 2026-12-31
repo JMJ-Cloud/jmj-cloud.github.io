@@ -1,4 +1,5 @@
 import { defineCollection, z } from 'astro:content';
+import { PROJECT_AREAS } from '../lib/projects';
 
 const blogCollection = defineCollection({
   type: 'content',
@@ -36,6 +37,13 @@ const projectsCollection = defineCollection({
     metrics: z.array(z.string()).default([]),
     featured: z.boolean().default(false),
     order: z.number().default(0),
+    // Business area, used by the Portfolio filter
+    area: z.enum(PROJECT_AREAS).optional(),
+    // Three plain sentences shown at the top of the case study, written for a non-technical reader.
+    // Only state what the case study itself supports.
+    brief: z.object({ problem: z.string(), change: z.string(), result: z.string() }).optional(),
+    // Three to five short steps, drawn as a diagram under the brief
+    flow: z.array(z.string()).min(3).max(5).optional(),
   }),
 });
 

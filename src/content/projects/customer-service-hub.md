@@ -22,6 +22,16 @@ metrics:
   - "Real-time sync with E-Business Suite"
 featured: false
 order: 1
+area: "Sales and service"
+brief:
+  problem: "A multi-plant manufacturer paid for Salesforce, but it did not connect well to Oracle E-Business Suite, so sales staff entered data twice and worked across two systems."
+  change: "A custom customer management application on Oracle APEX that reads customer, receivables and credit data live from E-Business Suite and shows customers on a map."
+  result: "Salesforce licensing ended, and sales teams see every customer across all plants with no duplicate data."
+flow:
+  - "Customer and receivables data in E-Business Suite"
+  - "Customer service hub on APEX"
+  - "Map and plant views"
+  - "Sales teams"
 ---
 
 ## Project Overview

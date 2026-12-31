@@ -22,6 +22,10 @@ metrics:
   - "Parallel AI-assisted development workflow"
 featured: false
 order: 2
+brief:
+  problem: "We wanted our own website to show how we work, not only describe it."
+  change: "Two of us build it in parallel with Claude Code, on a modern static site framework with automated publishing."
+  result: "A fast site with more than 15 case studies, updated continuously."
 ---
 
 ## Project Overview

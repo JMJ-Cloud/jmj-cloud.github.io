@@ -22,6 +22,17 @@ metrics:
   - "Real-time error reporting and fault tolerance"
 featured: true
 order: 6
+area: "People"
+brief:
+  problem: "A financial services company with about 2,000 employees set up each new hire by hand in Oracle ERP Cloud after entering them in Workday."
+  change: "A daily integration carries hires, changes, terminations, rehires and supervisor assignments from Workday into Oracle ERP Cloud."
+  result: "More than 2,000 employee records synchronized each day with no manual provisioning, and a report of anything that needs attention."
+flow:
+  - "Workday HR"
+  - "Daily employee changes"
+  - "Mapped and checked"
+  - "Accounts and supervisors updated in Oracle ERP Cloud"
+  - "Exception report"
 ---
 
 ## Project Overview

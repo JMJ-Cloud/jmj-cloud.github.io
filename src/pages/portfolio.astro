@@ -1,44 +1,21 @@
 ---
 // portfolio.astro
-// Portfolio page - Company project showcase
+// Portfolio page - Company project showcase, with filters by industry and business area
 import BaseLayout from '../layouts/BaseLayout.astro';
 import ProjectCard from '../components/ProjectCard.astro';
 import { getCollection } from 'astro:content';
+import { PROJECT_AREAS } from '../lib/projects';
 
-// Get all projects and sort by date (newest first)
-const allProjects = await getCollection('projects');
-const sortedProjects = allProjects.sort((a, b) => b.data.date.getTime() - a.data.date.getTime());
+// Newest first
+const projects = (await getCollection('projects')).sort((a, b) => b.data.date.getTime() - a.data.date.getTime());
 
-// Helper function to check if a project is E-Business Suite related
-function isEBSProject(technologies: string[]): boolean {
-  const ebsKeywords = [
-    'Oracle E-Business Suite',
-    'Oracle EBS',
-    'EBS R12',
-    'E-Business Suite'
-  ];
-  return technologies.some(tech =>
-    ebsKeywords.some(keyword => tech.toLowerCase().includes(keyword.toLowerCase()))
-  );
-}
-
-// Separate projects into EBS and non-EBS (Cloud/Fusion)
-let ebsProjects = sortedProjects.filter(p => isEBSProject(p.data.technologies));
-const cloudProjects = sortedProjects.filter(p => !isEBSProject(p.data.technologies));
-
-// Move Tax Certificate project to first position in EBS column
-const taxCertIndex = ebsProjects.findIndex(p => p.slug === 'azure-tax-certificate-extraction');
-if (taxCertIndex > 0) {
-  const [taxCertProject] = ebsProjects.splice(taxCertIndex, 1);
-  ebsProjects.unshift(taxCertProject);
-}
-
-// Create paired rows for aligned grid layout
-const maxRows = Math.max(ebsProjects.length, cloudProjects.length);
-const rows = Array.from({ length: maxRows }, (_, i) => ({
-  ebs: ebsProjects[i] || null,
-  cloud: cloudProjects[i] || null,
-}));
+// Filter options: only the values that at least one case study uses, most used first
+const count = (values: (string | undefined)[]) =>
+  values.reduce<Record<string, number>>((acc, v) => (v ? { ...acc, [v]: (acc[v] ?? 0) + 1 } : acc), {});
+const industryCounts = count(projects.map((p) => p.data.industry));
+const industries = Object.keys(industryCounts).sort((a, b) => industryCounts[b] - industryCounts[a]);
+const areaCounts = count(projects.map((p) => p.data.area));
+const areas = PROJECT_AREAS.filter((area) => areaCounts[area]);
 ---
 
 <BaseLayout
@@ -51,44 +28,85 @@ const rows = Array.from({ length: maxRows }, (_, i) => ({
       <header class="portfolio-header">
         <h1 class="portfolio-title">Our Portfolio</h1>
         <p class="portfolio-description">
-          Oracle expertise delivering enterprise solutions across industries
+          {projects.length} Oracle projects. Each one opens with the problem, what changed and the result.
         </p>
       </header>
 
-      <div class="projects-grid">
-        {rows.map((row) => (
-          <>
-            {row.ebs ? (
-              <ProjectCard
-                title={row.ebs.data.title}
-                summary={row.ebs.data.summary}
-                slug={row.ebs.slug}
-                technologies={row.ebs.data.technologies}
-                industry={row.ebs.data.industry}
-                metrics={row.ebs.data.metrics}
-              />
-            ) : (
-              <div class="empty-cell" />
-            )}
-            {row.cloud ? (
-              <ProjectCard
-                title={row.cloud.data.title}
-                summary={row.cloud.data.summary}
-                slug={row.cloud.slug}
-                technologies={row.cloud.data.technologies}
-                industry={row.cloud.data.industry}
-                metrics={row.cloud.data.metrics}
-              />
-            ) : (
-              <div class="empty-cell" />
-            )}
-          </>
-        ))}
+      <!-- Hidden until the script runs, so visitors without JavaScript see the full list and no dead buttons -->
+      <div class="filters" id="portfolio-filters" hidden>
+        <div class="filter-group" role="group" aria-label="Filter by business area" data-filter="area">
+          <span class="filter-label">Business area</span>
+          <button type="button" class="filter-btn" data-value="" aria-pressed="true">All</button>
+          {areas.map((area) => (
+            <button type="button" class="filter-btn" data-value={area} aria-pressed="false">{area}</button>
+          ))}
+        </div>
+        <div class="filter-group" role="group" aria-label="Filter by industry" data-filter="industry">
+          <span class="filter-label">Industry</span>
+          <button type="button" class="filter-btn" data-value="" aria-pressed="true">All</button>
+          {industries.map((industry) => (
+            <button type="button" class="filter-btn" data-value={industry} aria-pressed="false">{industry}</button>
+          ))}
+        </div>
+        <p class="filter-count" id="portfolio-count" aria-live="polite"></p>
       </div>
 
+      <div class="projects-grid" id="portfolio-grid">
+        {projects.map((project) => (
+          <ProjectCard
+            title={project.data.title}
+            summary={project.data.summary}
+            slug={project.slug}
+            industry={project.data.industry}
+            metrics={project.data.metrics}
+            area={project.data.area}
+            brief={project.data.brief}
+          />
+        ))}
+      </div>
     </div>
   </section>
 </BaseLayout>
+
+<script>
+  const filters = document.getElementById('portfolio-filters');
+  const cards = Array.from(document.querySelectorAll<HTMLElement>('#portfolio-grid .project-card'));
+  const countLabel = document.getElementById('portfolio-count');
+  const selected: Record<string, string> = { area: '', industry: '' };
+
+  function apply() {
+    let shown = 0;
+    for (const card of cards) {
+      const match =
+        (!selected.area || card.dataset.area === selected.area) &&
+        (!selected.industry || card.dataset.industry === selected.industry);
+      card.hidden = !match;
+      if (match) shown += 1;
+    }
+    if (countLabel) {
+      countLabel.textContent =
+        shown === 0
+          ? 'No case study matches both filters yet. Try one of them on its own.'
+          : shown === cards.length
+            ? ''
+            : `Showing ${shown} of ${cards.length} case studies`;
+    }
+  }
+
+  if (filters) {
+    filters.hidden = false;
+    filters.addEventListener('click', (event) => {
+      const button = (event.target as HTMLElement).closest<HTMLButtonElement>('.filter-btn');
+      const group = button?.closest<HTMLElement>('.filter-group');
+      if (!button || !group?.dataset.filter) return;
+      selected[group.dataset.filter] = button.dataset.value ?? '';
+      for (const other of group.querySelectorAll('.filter-btn')) {
+        other.setAttribute('aria-pressed', String(other === button));
+      }
+      apply();
+    });
+  }
+</script>
 
 <style>
   .portfolio-listing {
@@ -97,7 +115,62 @@ const rows = Array.from({ length: maxRows }, (_, i) => ({
 
   .portfolio-header {
     text-align: center;
-    margin-bottom: var(--space-16);
+    margin-bottom: var(--space-12);
+  }
+
+  .filters {
+    display: grid;
+    gap: var(--space-4);
+    margin-bottom: var(--space-8);
+  }
+
+  .filter-group {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-2);
+  }
+
+  .filter-label {
+    font-family: var(--font-display);
+    font-size: var(--text-xs);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--text-secondary);
+    min-width: 8.5rem;
+  }
+
+  .filter-btn {
+    font-family: var(--font-display);
+    font-size: var(--text-sm);
+    color: var(--text-secondary);
+    background-color: var(--bg-secondary);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-md);
+    padding: var(--space-2) var(--space-3);
+    cursor: pointer;
+    transition: color var(--transition-fast), border-color var(--transition-fast);
+  }
+
+  .filter-btn:hover {
+    color: var(--text-primary);
+    border-color: var(--accent-primary);
+  }
+
+  .filter-btn[aria-pressed='true'] {
+    color: var(--bg-primary);
+    background-color: var(--accent-primary);
+    border-color: var(--accent-primary);
+  }
+
+  .filter-count {
+    font-size: var(--text-sm);
+    color: var(--text-secondary);
+    min-height: 1.5em;
+  }
+
+  .projects-grid :global(.project-card[hidden]) {
+    display: none;
   }
 
   .portfolio-title {
@@ -122,16 +195,6 @@ const rows = Array.from({ length: maxRows }, (_, i) => ({
     .projects-grid {
       grid-template-columns: repeat(2, 1fr);
       gap: var(--space-6) var(--space-8);
-    }
-  }
-
-  .empty-cell {
-    display: none;
-  }
-
-  @media (min-width: 1024px) {
-    .empty-cell {
-      display: block;
     }
   }
 </style>

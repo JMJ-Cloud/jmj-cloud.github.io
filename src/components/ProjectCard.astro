@@ -1,38 +1,50 @@
 ---
 // ProjectCard.astro
-// Project preview card for resume page
+// Case study preview card for the Portfolio and the home page.
+// Shows the plain-language brief when a case study has one, and keeps tags to industry and area.
 interface Props {
   title: string;
   summary: string;
   slug: string;
-  technologies?: string[];
   industry: string;
   metrics?: string[];
+  area?: string;
+  brief?: { problem: string; change: string; result: string };
 }
 
-const { title, summary, slug, technologies = [], industry, metrics = [] } = Astro.props;
+const { title, summary, slug, industry, metrics = [], area, brief } = Astro.props;
 ---
 
-<article class="project-card glow-border">
+<article class="project-card glow-border" data-industry={industry} data-area={area ?? ''}>
+  <div class="project-tags">
+    <span class="tag industry">{industry}</span>
+    {area && <span class="tag area">{area}</span>}
+  </div>
   <h3 class="project-title">
     <a href={`/projects/${slug}/`}>{title}</a>
   </h3>
-  <p class="project-summary">{summary}</p>
-  {metrics.length > 0 && (
-    <div class="project-metrics">
-      {metrics.map((metric) => (
-        <span class="metric">✓ {metric}</span>
-      ))}
-    </div>
+  {brief ? (
+    <>
+      <p class="project-summary">{brief.problem}</p>
+      <p class="project-result">
+        <span class="result-label">Result</span>
+        {brief.result}
+      </p>
+    </>
+  ) : (
+    <>
+      <p class="project-summary">{summary}</p>
+      {metrics.length > 0 && (
+        <div class="project-metrics">
+          {metrics.slice(0, 2).map((metric) => (
+            <span class="metric">✓ {metric}</span>
+          ))}
+        </div>
+      )}
+    </>
   )}
-  <div class="project-tags">
-    {technologies.map((tech) => (
-      <span class="tag tech">{tech}</span>
-    ))}
-    <span class="tag industry">{industry}</span>
-  </div>
   <a href={`/projects/${slug}/`} class="project-link">
-    Read more <span aria-hidden="true">→</span>
+    Read the case study <span aria-hidden="true">→</span>
   </a>
 </article>
 
@@ -101,9 +113,27 @@ const { title, summary, slug, technologies = [], industry, metrics = [] } = Astr
     border-radius: var(--radius-sm);
   }
 
-  .tag.tech {
-    color: var(--accent-primary);
-    background-color: var(--accent-glow);
+  .tag.area {
+    color: var(--text-primary);
+    background-color: var(--bg-elevated);
+  }
+
+  .project-result {
+    font-size: var(--text-sm);
+    color: var(--text-primary);
+    line-height: 1.6;
+    margin-bottom: var(--space-4);
+    padding-left: var(--space-3);
+    border-left: 2px solid var(--success);
+  }
+
+  .result-label {
+    display: block;
+    font-family: var(--font-display);
+    font-size: var(--text-xs);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--success);
   }
 
   .tag.industry {

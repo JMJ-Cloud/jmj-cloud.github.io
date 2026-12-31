@@ -21,6 +21,17 @@ metrics:
   - "Developer standards guide delivered"
 featured: false
 order: 8
+area: "Data and integration"
+brief:
+  problem: "A financial services organization needed Oracle Integration Cloud ready for ERP integration work, without spending weeks on setup decisions."
+  change: "We delivered a configured environment with security hardening, backup procedures, reusable building blocks and a developer standards guide."
+  result: "The client's team started building integrations within 48 hours."
+flow:
+  - "New integration environment"
+  - "Security and backup set up"
+  - "Reusable connections and error handling"
+  - "Standards guide"
+  - "Team builds integrations"
 ---
 
 ## Project Overview

@@ -22,6 +22,16 @@ metrics:
   - "Eliminated manual supplier data entry and reconciliation"
 featured: false
 order: 7
+area: "Finance"
+brief:
+  problem: "Supplier records lived in Oracle Fusion, but the procurement and payables system needed the same suppliers, kept current, to pay invoices correctly."
+  change: "Supplier details are checked and sent from Fusion to the procurement system every hour, and suppliers made inactive in Fusion are flagged there too."
+  result: "Hourly updates, with no manual supplier entry or reconciliation."
+flow:
+  - "Supplier records in Fusion"
+  - "Completeness checks"
+  - "Hourly file transfer"
+  - "Current suppliers in the procurement system"
 ---
 
 ## Project Overview

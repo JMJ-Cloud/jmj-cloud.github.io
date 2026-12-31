@@ -25,6 +25,17 @@ metrics:
   - "Comprehensive audit logging for compliance"
 featured: false
 order: 4
+area: "Data and integration"
+brief:
+  problem: "A pharmaceutical research organization's data extracts from Oracle Fusion failed often and needed manual reruns, which delayed reports."
+  change: "We replaced them with Oracle's recommended extract service. It sends changed data every 15 minutes into a reporting database, with a full audit log."
+  result: "Nine sets of Fusion data refresh every 15 minutes, and extract failures fell by 90%."
+flow:
+  - "Oracle Fusion Cloud"
+  - "Changed data extracted every 15 minutes"
+  - "Files held in cloud storage"
+  - "Loaded into the reporting database"
+  - "Analytics and reports"
 ---
 
 ## Project Overview

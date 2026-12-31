@@ -2,8 +2,6 @@
 // index.astro
 // Home page
 import BaseLayout from '../layouts/BaseLayout.astro';
-import TerminalText from '../components/TerminalText.astro';
-import TypingText from '../components/TypingText.astro';
 import ServiceCard from '../components/ServiceCard.astro';
 import ProjectCard from '../components/ProjectCard.astro';
 import AiServiceCards from '../components/AiServiceCards.astro';
@@ -40,6 +38,22 @@ const services = [
   },
 ];
 
+// The benchmark offer, in the same words as the Software Factory page
+const benchmarkSteps = [
+  {
+    title: 'Pick one real item',
+    text: 'A report, an interface or an extension that has been "in progress" for a while.',
+  },
+  {
+    title: 'We scope it and build it',
+    text: 'A senior engineer scopes it with you and delivers it. There is no commitment beyond that item.',
+  },
+  {
+    title: 'Compare the result',
+    text: 'Set the outcome, the timeline and the invoice beside your current arrangement.',
+  },
+];
+
 // Get featured projects from the projects collection (newest first)
 const allProjects = await getCollection('projects');
 const featuredProjects = allProjects
@@ -53,9 +67,10 @@ const latestProjects = featuredProjects.map(project => ({
   summary: project.data.summary,
   status: project.data.status,
   slug: project.slug,
-  technologies: project.data.technologies,
   industry: project.data.industry,
   metrics: project.data.metrics,
+  area: project.data.area,
+  brief: project.data.brief,
 }));
 ---
 
@@ -68,18 +83,17 @@ const latestProjects = featuredProjects.map(project => ({
   <section class="hero">
     <div class="container">
       <div class="hero-content fade-in fade-in-1">
-        <TerminalText text="JMJ Cloud" tag="h1" class="hero-title" showCursor={false} />
-        <TypingText text="Enterprise Oracle. Modern Speed." tag="p" class="hero-tagline" typingSpeed={80} startDelay={400} />
+        <p class="hero-eyebrow">Oracle E-Business Suite and Fusion Cloud</p>
+        <h1 class="hero-title">Clear your Oracle backlog <span class="hero-accent">without hiring.</span></h1>
         <p class="hero-description">
-          We transform Oracle ERP Cloud and E-Business Suite into powerful, production-ready systems using APEX, OIC integrations, mobile experiences, and AI automations. Delivered by our Software Factory: ten times faster than the hourly model, billed in 30-minute increments, with no commitments.
+          Senior US-based Oracle engineers, working with AI coding agents, build and fix what your
+          finance and operations teams are waiting for. Much faster than an hourly contract team,
+          billed in 30-minute increments, with no minimum commitment.
         </p>
         <div class="hero-actions">
-          <a href="/software-factory/" class="btn btn-primary">The Software Factory</a>
-          <a href="/contact/" class="btn btn-secondary">Benchmark Us</a>
+          <a href="#benchmark" class="btn btn-primary">Try us on one backlog item</a>
+          <a href="/portfolio/" class="btn btn-secondary">See our work</a>
         </div>
-        <p class="hero-work-link">
-          or <a href="/portfolio/">view our work</a>
-        </p>
       </div>
     </div>
   </section>
@@ -103,6 +117,33 @@ const latestProjects = featuredProjects.map(project => ({
         <div class="home-cred-stat">
           <p class="home-cred-value">100%</p>
           <p class="home-cred-label">US-based delivery</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Benchmark offer -->
+  <section class="home-benchmark" id="benchmark">
+    <div class="container">
+      <div class="home-benchmark-inner glow-border">
+        <h2 class="section-title">Benchmark us with one backlog item</h2>
+        <p class="home-benchmark-intro">
+          You do not have to take our word for the speed. Test it on real work.
+        </p>
+        <ol class="home-benchmark-steps">
+          {benchmarkSteps.map((step, index) => (
+            <li class="home-benchmark-step">
+              <span class="home-benchmark-num">{index + 1}</span>
+              <h3>{step.title}</h3>
+              <p>{step.text}</p>
+            </li>
+          ))}
+        </ol>
+        <div class="home-benchmark-action">
+          <a href="/contact/" class="btn btn-primary">Start with one item</a>
+          <a href="/software-factory/" class="home-benchmark-link">
+            How we deliver this fast <span aria-hidden="true">→</span>
+          </a>
         </div>
       </div>
     </div>
@@ -228,7 +269,7 @@ const latestProjects = featuredProjects.map(project => ({
 <style>
   /* Hero Section */
   .hero {
-    padding: var(--space-20) 0 var(--space-16);
+    padding: var(--space-8) 0 var(--space-12);
     text-align: center;
   }
 
@@ -237,21 +278,31 @@ const latestProjects = featuredProjects.map(project => ({
     margin: 0 auto;
   }
 
-  .hero-title {
-    font-size: var(--text-4xl);
+  .hero-eyebrow {
+    font-family: var(--font-display);
+    font-size: var(--text-xs);
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--accent-primary);
     margin-bottom: var(--space-4);
   }
 
-  .hero-tagline {
-    font-family: var(--font-display);
+  /* Smaller on phones so the buttons stay on the first screen */
+  .hero-title {
+    font-size: var(--text-3xl);
+    line-height: 1.15;
     margin-bottom: var(--space-6);
   }
 
+  .hero-accent {
+    color: var(--accent-primary);
+  }
+
   .hero-description {
-    font-size: var(--text-lg);
+    font-size: var(--text-base);
     color: var(--text-secondary);
     margin-bottom: var(--space-8);
-    max-width: 600px;
+    max-width: 640px;
     margin-left: auto;
     margin-right: auto;
   }
@@ -264,21 +315,71 @@ const latestProjects = featuredProjects.map(project => ({
     align-items: center;
   }
 
-  .hero-work-link {
+  /* Benchmark offer */
+  .home-benchmark {
+    padding: 0 0 var(--space-16);
+    scroll-margin-top: var(--space-20);
+  }
+
+  .home-benchmark-inner {
+    background-color: var(--bg-secondary);
+    border-radius: var(--radius-lg);
+    padding: var(--space-8) var(--space-6);
+  }
+
+  .home-benchmark .section-title {
+    margin-bottom: var(--space-3);
+  }
+
+  .home-benchmark-intro {
+    text-align: center;
+    color: var(--text-secondary);
+    margin-bottom: var(--space-8);
+  }
+
+  .home-benchmark-steps {
+    list-style: none;
+    margin: 0 0 var(--space-8);
+    padding: 0;
+    display: grid;
+    gap: var(--space-6);
+  }
+
+  .home-benchmark-num {
+    display: block;
+    font-family: var(--font-display);
+    font-size: var(--text-2xl);
+    color: var(--accent-primary);
+    margin-bottom: var(--space-2);
+  }
+
+  .home-benchmark-step h3 {
+    font-size: var(--text-lg);
+    margin-bottom: var(--space-2);
+  }
+
+  .home-benchmark-step p {
+    font-size: var(--text-sm);
+    color: var(--text-secondary);
+    line-height: 1.6;
+  }
+
+  .home-benchmark-action {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-4);
+  }
+
+  .home-benchmark-link {
     font-family: var(--font-display);
     font-size: var(--text-sm);
-    color: var(--text-muted);
-    margin-top: var(--space-5);
-  }
-
-  .hero-work-link a {
-    color: var(--text-secondary);
-    text-decoration: none;
-    transition: color var(--transition-fast);
-  }
-
-  .hero-work-link a:hover {
     color: var(--accent-primary);
+    text-decoration: none;
+  }
+
+  .home-benchmark-link:hover {
+    color: var(--accent-secondary);
   }
 
   /* Credibility Section */
@@ -480,6 +581,28 @@ const latestProjects = featuredProjects.map(project => ({
       padding: var(--space-24) 0 var(--space-20);
     }
 
+    .hero-title {
+      font-size: var(--text-4xl);
+    }
+
+    .hero-description {
+      font-size: var(--text-lg);
+    }
+
+    .home-benchmark-inner {
+      padding: var(--space-12);
+    }
+
+    .home-benchmark-steps {
+      grid-template-columns: repeat(3, 1fr);
+    }
+
+    .home-benchmark-action {
+      flex-direction: row;
+      justify-content: center;
+      gap: var(--space-6);
+    }
+
     .services-grid {
       grid-template-columns: repeat(2, 1fr);
     }
@@ -513,17 +636,5 @@ const latestProjects = featuredProjects.map(project => ({
     .capabilities-grid {
       grid-template-columns: repeat(2, 1fr);
     }
-  }
-</style>
-
-<style is:global>
-  p.hero-tagline {
-    font-size: 2.5rem !important;
-    color: var(--accent-primary) !important;
-  }
-
-  p.hero-tagline .typing-content,
-  p.hero-tagline .typing-cursor {
-    color: var(--accent-primary) !important;
   }
 </style>

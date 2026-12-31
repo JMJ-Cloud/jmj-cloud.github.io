@@ -20,6 +20,16 @@ metrics:
   - "Eliminated hundreds of hours of manual data entry"
 featured: false
 order: 1
+area: "Finance"
+brief:
+  problem: "Thousands of tax exemption certificates sat in PDF files, and finance staff had to type the details of each one into Oracle E-Business Suite."
+  change: "An AI document service reads each certificate. The extracted details are checked and stored in Oracle for the finance systems to use."
+  result: "More than 5,700 certificates processed at about 15 seconds each, with extraction confidence scores of 95 to 99%."
+flow:
+  - "Certificate PDFs"
+  - "AI reads each document"
+  - "Details validated"
+  - "Stored in E-Business Suite"
 ---
 
 ## Project Overview
