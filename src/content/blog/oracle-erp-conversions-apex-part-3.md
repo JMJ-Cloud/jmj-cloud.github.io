@@ -5,7 +5,7 @@ author: "Matt Paine"
 tags: ["APEX", "Oracle ERP", "ERP Cloud", "Data Conversion", "HDL", "FBDi", "Web Services"]
 summary: "In this final part of our blog series, we show you how APEX will make your ERP Cloud conversions simpler, faster and repeatable with real-world examples including employee conversion and PO change orders."
 ---
-*This series has been replaced by our 2026 guide: [Oracle ERP Data Conversions with APEX](/blog/oracle-erp-data-conversions-with-apex).*
+*This series has been replaced by our 2026 guide: [Oracle ERP Data Conversions with APEX](/blog/oracle-erp-data-conversions-with-apex/).*
 
 
 ![APEX to the Rescue](/images/blog/erp-conversions-part3/snip20200610-113_orig.png)

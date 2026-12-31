@@ -38,6 +38,7 @@ live library the site imports from.
 **Projects** (`src/content/projects/`):
 ```yaml
 title: string
+metaTitle: string (optional)    # Search result title, max 48 characters; set it when the title is longer
 status: "Active" | "Completed"
 year: number (optional)
 summary: string
@@ -52,6 +53,7 @@ order: number      # Display order (lower = first)
 **Blog Posts** (`src/content/blog/`):
 ```yaml
 title: string
+metaTitle: string (optional)    # Search result title, max 48 characters; set it when the title is longer
 date: date
 author: string (default: "JMJ Cloud")
 tags: string[]
@@ -85,7 +87,7 @@ page that supports it. See `src/content/config.ts` for the fields.
 
 4. **Status Values**: Projects must use "Active" or "Completed" (enforced by Zod schema).
 
-5. **Images**: Static assets go in `public/` directory (e.g., `public/images/`, `public/favicon.png`).
+5. **Images**: Static assets go in `public/` directory (e.g., `public/images/`, `public/favicon.png`). Everything there is public, so check screenshots for client names first.
 
 6. **No Em Dashes**: Never use em dashes (—) in content. Replace with appropriate punctuation:
    - `**Bold Heading** —` → `**Bold Heading:**` (colon for introductions)
@@ -93,6 +95,8 @@ page that supports it. See `src/content/config.ts` for the fields.
    - `concept — list` → `concept:` (colon before lists)
    - `thought — new idea` → `thought. New idea` (period for separate thoughts)
    - `term — definition` → `term (definition)` (parentheses for asides)
+
+7. **Internal Links**: End them with a slash (`/contact/`, `/blog/my-post/`). Without it, every visit goes through a redirect.
 
 ### Search and AI Answers
 

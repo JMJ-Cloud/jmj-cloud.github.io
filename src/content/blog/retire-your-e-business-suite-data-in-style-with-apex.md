@@ -4,11 +4,12 @@ date: 2017-07-20
 author: "Jon Dixon"
 tags: ["APEX", "EBS", "Oracle", "Data Archiving", "Migration"]
 summary: "This post discusses what to do with years of accumulated EBS data when migrating to newer systems. APEX provides an elegant solution for retiring legacy data while maintaining access."
+description: "How to keep years of Oracle E-Business Suite history available after you move to a new ERP, using a read-only APEX app in place of the full EBS stack."
 ---
 
 I've been implementing Oracle E-Business Suite since 1994. While EBS was and is valuable, organizations eventually need to migrate to newer systems like Oracle ERP Cloud. This post addresses a common challenge: what to do with years of accumulated EBS data?
 
-![Retire EBS Data with APEX](/images/blog/retire-ebs-apex/retire-ebs-apex-min.png)
+![Poster reading: Keep calm and enjoy retirement](/images/blog/retire-ebs-apex/keepcalmandretire-min.png)
 
 ## The Problem
 
@@ -20,13 +21,13 @@ Legal and compliance requirements often mandate retaining ERP data for extended 
 
 The more years of data you have and the more complex the data you are migrating, the bigger the bill. Converting unnecessary historical data into your new ERP significantly increases implementation costs.
 
-![EBS Data Challenge](/images/blog/retire-ebs-apex/ebs-data-challenge_orig.png)
+![Oracle E-Business Suite logo](/images/blog/retire-ebs-apex/oracle-ebs-min.png)
 
 ## The Solution: APEX
 
 JMJ Cloud proposed an alternative approach for a client inheriting an EBS R11.5.10 database: migrate the database to a smaller Linux server and build an APEX frontend for read-only access.
 
-![APEX Solution](/images/blog/retire-ebs-apex/apex-solution_orig.png)
+![Oracle APEX logo](/images/blog/retire-ebs-apex/apex-logo-min.png)
 
 This approach offers significant advantages:
 
@@ -47,8 +48,6 @@ APEX is included with your Oracle Database license at no additional cost. Since 
 
 With ORDS and a lightweight application server, you have everything needed to serve APEX applications. No middleware, no complex deployments.
 
-![Architecture Simplicity](/images/blog/retire-ebs-apex/architecture-simple_orig.png)
-
 ### Cloud Migration Path
 
 The APEX application can easily move to Oracle Cloud when you're ready. Exadata Express, Database Cloud Service, or Autonomous Database all support APEX.
@@ -56,8 +55,6 @@ The APEX application can easily move to Oracle Cloud when you're ready. Exadata 
 ### Powerful Reporting
 
 APEX Interactive Reports provide filtering, sorting, charting, and export capabilities out of the box. Users can create their own saved reports for recurring queries.
-
-![Interactive Reports](/images/blog/retire-ebs-apex/interactive-reports_orig.png)
 
 ### Integrated Security
 
@@ -73,8 +70,6 @@ The implementation follows these steps:
 4. **Build APEX pages** against EBS tables and views
 5. **Implement security** based on client requirements
 
-![Implementation Steps](/images/blog/retire-ebs-apex/implementation-steps_orig.png)
-
 ## Sample Application
 
 The resulting application handles various EBS organizational constructs including:
@@ -84,8 +79,6 @@ The resulting application handles various EBS organizational constructs includin
 - Accounts Receivable transactions
 - Inventory on-hand quantities
 - Purchase orders and receipts
-
-![Sample Application](/images/blog/retire-ebs-apex/sample-app_orig.png)
 
 Each module presents data in clean, searchable Interactive Reports. Users can drill down to document details, export data to Excel, and create custom views.
 

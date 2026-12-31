@@ -8,7 +8,7 @@ summary: "JMJ Cloud documented a solution for implementing HMAC-SHA1 signatures 
 
 JMJ Cloud documented a solution for implementing HMAC-SHA1 signatures in Oracle's Exadata Express, which lacks the `DBMS_CRYPTO` package available in Enterprise editions.
 
-![HMAC-SHA1 PL/SQL](/images/blog/hmac-sha1-plsql/plsql-hmac-sha1-min.png)
+![Exadata Express signing a request with HMAC-SHA1 before calling the QuickBooks Online REST API](/images/blog/hmac-sha1-plsql/oauth-blog-diagram_orig.png)
 
 ## The Problem
 

@@ -96,7 +96,7 @@ apex.item("P160_EMAIL_ADDRESS").setValue(savedEmail);
 
 ```javascript
 console.log(apex.item("P160_EMAIL_ADDRESS").getValue());
-// Output: [email protected], [email protected]
+// Output: first.user@example.com, second.user@example.com
 ```
 
 ## Conclusion

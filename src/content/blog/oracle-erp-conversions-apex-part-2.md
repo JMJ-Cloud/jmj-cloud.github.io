@@ -5,7 +5,7 @@ author: "Matt Paine"
 tags: ["APEX", "Oracle ERP", "ERP Cloud", "Data Conversion", "FBDi", "REST", "SOAP"]
 summary: "Part 2 of our ERP conversions series discusses tools available in ERP Cloud and highlights associated challenges. We review ADFDi, FBDi, SOAP and REST web services, HCM Data Loader, BI Publisher, and BI Cloud Connector."
 ---
-*This series has been replaced by our 2026 guide: [Oracle ERP Data Conversions with APEX](/blog/oracle-erp-data-conversions-with-apex).*
+*This series has been replaced by our 2026 guide: [Oracle ERP Data Conversions with APEX](/blog/oracle-erp-data-conversions-with-apex/).*
 
 
 ![ERP Cloud conversion header](/images/blog/erp-conversions-part2/snip20200513-130.png)

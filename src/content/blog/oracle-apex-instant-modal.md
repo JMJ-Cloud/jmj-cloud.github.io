@@ -8,7 +8,7 @@ summary: "A technical guide explaining how to create an instant modal dialog in 
 
 This post explains how to create an instant modal dialog in Oracle APEX 5 that displays additional information without extra database round trips. Users can now take an action on a report via a popup and still maintain the context of the report in the underlying window.
 
-![APEX Instant Modal](/images/blog/apex-instant-modal/apex-instant-modal-min.png)
+![Cartoon character flying at speed with a jetpack](/images/blog/apex-instant-modal/apex5-instant-modal.jpg)
 
 ## Modal Dialog Options in APEX
 
@@ -20,7 +20,7 @@ The instant modal technique pre-loads the data needed for the modal into the rep
 
 When clicking on a row in the report, a modal instantly appears with details about that record. The modal content comes from JSON data embedded in the report row itself.
 
-![Instant Modal Example](/images/blog/apex-instant-modal/example-instant-modal_orig.png)
+![Report of database tables with an instant modal showing details for the selected table](/images/blog/apex-instant-modal/finished-product-min.png)
 
 ## Page Structure
 

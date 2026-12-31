@@ -10,16 +10,17 @@ interface Props {
   technologies: string[];
   benefits: string[];
   summary: string;
+  description?: string;
 }
 
-const { title, tagline, category, technologies, benefits, summary } = Astro.props;
+const { title, tagline, category, technologies, benefits, summary, description } = Astro.props;
 ---
 
-<BaseLayout title={title} description={summary} currentPath="/products">
+<BaseLayout title={title} description={description ?? summary} currentPath="/products/">
   <article class="solution-post">
     <div class="container">
       <header class="post-header">
-        <a href="/products" class="back-link">
+        <a href="/products/" class="back-link">
           <span aria-hidden="true">←</span> Back to Products
         </a>
 
@@ -54,7 +55,7 @@ const { title, tagline, category, technologies, benefits, summary } = Astro.prop
           This is a proven pattern from real engagements. We set it up in your
           environment, document it, and hand it over to your team.
         </p>
-        <a href="/contact" class="btn btn-primary">Talk to Us</a>
+        <a href="/contact/" class="btn btn-primary">Talk to Us</a>
       </section>
     </div>
   </article>

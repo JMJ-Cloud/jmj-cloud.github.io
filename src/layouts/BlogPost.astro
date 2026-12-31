@@ -11,6 +11,7 @@ import '../styles/syntax.css';
 
 interface Props {
   title: string;
+  metaTitle?: string;
   date: Date;
   author: string;
   tags: string[];
@@ -20,7 +21,7 @@ interface Props {
   archived?: boolean;
 }
 
-const { title, date, author, tags, summary, description, updated, archived = false } = Astro.props;
+const { title, metaTitle, date, author, tags, summary, description, updated, archived = false } = Astro.props;
 
 const formatDate = (value: Date) =>
   value.toLocaleDateString('en-US', {
@@ -44,11 +45,11 @@ const schema = [
 ];
 ---
 
-<BaseLayout title={title} description={pageDescription} currentPath="/blog" ogType="article" schema={schema}>
+<BaseLayout title={metaTitle ?? title} description={pageDescription} currentPath="/blog/" ogType="article" schema={schema}>
   <article class="blog-post">
     <div class="container">
       <header class="post-header">
-        <a href="/blog" class="back-link">
+        <a href="/blog/" class="back-link">
           <span aria-hidden="true">←</span> Back to Blog
         </a>
 
@@ -76,20 +77,23 @@ const schema = [
           <p class="archive-notice">
             From the archive: this post was written in {date.getFullYear()}. The approach
             still applies, but product versions and screens have changed since.
-            See the <a href="/blog">blog</a> for our current work.
+            See the <a href="/blog/">blog</a> for our current work.
           </p>
         )}
       </header>
 
       <div class="post-content prose">
+        <!-- Cloudflare rewrites email addresses into links to a missing page; email_off stops that -->
+        <!--email_off-->
         <slot />
+        <!--/email_off-->
       </div>
 
       <AuthorBio author={author} />
       <ContactPrompt {...getContactPrompt(tags)} />
 
       <footer class="post-footer">
-        <a href="/blog" class="back-link">
+        <a href="/blog/" class="back-link">
           <span aria-hidden="true">←</span> Back to Blog
         </a>
       </footer>

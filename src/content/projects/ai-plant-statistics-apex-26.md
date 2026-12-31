@@ -1,5 +1,6 @@
 ---
 title: "AI Plant Statistics on APEX 26.1: A Weekend Build with Claude Code"
+metaTitle: "AI Plant Statistics App on Oracle APEX 26.1"
 status: "Active"
 date: 2026-11-10
 year: 2026
@@ -109,14 +110,14 @@ The prototype and the first commit both happened on a Friday. By Saturday night 
 
 That speed came from the way the work was run, not from skipping steps:
 
-- **The codebase was ready for agents.** The client's custom code already lived in one Git repository with written standards and a starter application, as described in [our post on the EBS monorepo](/blog/oracle-ebs-monorepo). Claude Code began from those conventions instead of a blank page.
+- **The codebase was ready for agents.** The client's custom code already lived in one Git repository with written standards and a starter application, as described in [our post on the EBS monorepo](/blog/oracle-ebs-monorepo/). Claude Code began from those conventions instead of a blank page.
 - **Agents worked in parallel.** Each stage was split across up to three build branches, merged into an integration branch, and then checked by a separate QA pass that recorded its evidence. Most stages went through that review twice.
 - **Decisions stayed with a person.** Who may see which plants, whether the AI may read the data, which model to use and when to release were each decided and recorded by the engineer leading the work.
 - **Tests were written with the code.** Engine parity, report parity, AI tool behavior, access and performance each have their own test scripts, because writing them no longer threatened the schedule.
 
 The weekend produced a working version, not the finished product. Over the next five weeks, feedback from the people who use the figures added quarterly business review charts, a capacity utilization model, plant records drawn from the general ledger, and a new home page built from a stakeholder's mockup. The application grew to 22 pages before it went live.
 
-This is the [Software Factory](/software-factory) model applied to one work item: a senior engineer who knows the ERP, agents doing the building, and review at every stage.
+This is the [Software Factory](/software-factory/) model applied to one work item: a senior engineer who knows the ERP, agents doing the building, and review at every stage.
 
 ## Key Features
 
@@ -163,7 +164,7 @@ Figures below were measured on a development copy of production during the paral
 - **The AI sits next to the data.** Agents, tools and reports run in the same database as the ERP, so there is no copy of the data and no separate AI platform to secure.
 - **Guardrails are declarative.** An APEX AI Agent can do only what its tools allow, and each tool here is a reviewed PL/SQL function.
 - **The model is a setting.** Claude is reached through an APEX Generative AI service, so changing or adding a model does not change the application.
-- **The application is source code.** With APEXlang the whole app is text in Git, which is what lets an AI coding agent read it, change it and have the change reviewed. We covered that in [our first look at APEX 26.1 and APEXlang](/blog/apex-26-1-apexlang-claude-code).
+- **The application is source code.** With APEXlang the whole app is text in Git, which is what lets an AI coding agent read it, change it and have the change reviewed. We covered that in [our first look at APEX 26.1 and APEXlang](/blog/apex-26-1-apexlang-claude-code/).
 - **It leaves the old system alone.** Building beside the existing application, with nightly proof that the numbers agree, lets the business move across when it is ready.
 
 ## Deliverables

@@ -9,7 +9,7 @@ const services = (await getCollection('services')).sort((a, b) => a.data.order -
 <div class="ai-grid">
   {services.map((service) => (
     <article class="ai-card glow-border">
-      <h3><a href={`/ai-for-oracle/${service.slug}`}>{service.data.name}</a></h3>
+      <h3><a href={`/ai-for-oracle/${service.slug}/`}>{service.data.name}</a></h3>
       <p>{service.data.cardText}</p>
     </article>
   ))}

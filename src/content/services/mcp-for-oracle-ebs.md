@@ -9,10 +9,10 @@ updated: 2026-12-29
 proof:
   - value: "11"
     label: "AI tools in our accrual app, none of which can reach Fusion"
-    href: "/projects/ai-accrual-automation-fusion-gl"
+    href: "/projects/ai-accrual-automation-fusion-gl/"
   - value: "3"
     label: "levels of control we recommend for AI actions in an ERP"
-    href: "/blog/talk-to-your-erp-oic-gen3-mcp-servers"
+    href: "/blog/talk-to-your-erp-oic-gen3-mcp-servers/"
 promptHeading: "Thinking about connecting AI to EBS?"
 promptText: "Tell us which questions you want answered, and we will help you decide what the AI should and should not be able to reach."
 order: 4
@@ -35,7 +35,7 @@ For E-Business Suite, we build the tools as reviewed PL/SQL and publish them thr
 
 ## Should the AI be able to change data?
 
-Not at first. We recommend three levels, described in Matt Paine's article on [MCP servers for Oracle ERP](/blog/talk-to-your-erp-oic-gen3-mcp-servers):
+Not at first. We recommend three levels, described in Matt Paine's article on [MCP servers for Oracle ERP](/blog/talk-to-your-erp-oic-gen3-mcp-servers/):
 
 1. **Read-only questions** run without approval: statuses, balances, holds and errors.
 2. **Low-risk changes** are proposed by the AI and confirmed by a person.
@@ -47,4 +47,4 @@ The principles are the same, but the tools are different. Oracle Integration Clo
 
 ## Do we need MCP, or an assistant inside an app?
 
-Use an [assistant inside your APEX app](/ai-for-oracle/apex-ai-assistant) when people already work in that app. Choose MCP when they already use Claude, ChatGPT or Copilot and want ERP answers there. The same reviewed PL/SQL can serve both.
+Use an [assistant inside your APEX app](/ai-for-oracle/apex-ai-assistant/) when people already work in that app. Choose MCP when they already use Claude, ChatGPT or Copilot and want ERP answers there. The same reviewed PL/SQL can serve both.

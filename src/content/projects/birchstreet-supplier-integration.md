@@ -1,5 +1,6 @@
 ---
 title: "Automated Supplier Master Data Integration with BirchStreet"
+metaTitle: "BirchStreet Supplier Integration for Fusion"
 status: "Active"
 date: 2025-01-15
 year: 2025

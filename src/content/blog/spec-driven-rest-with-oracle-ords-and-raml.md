@@ -4,6 +4,7 @@ date: 2016-12-23
 author: "Jon Dixon"
 tags: ["ORDS", "REST", "RAML", "API Design", "Documentation"]
 summary: "Standard REST endpoints can utilize established documentation tools rather than Word or Excel. This post introduces spec-driven development using RAML with Oracle ORDS."
+description: "Design Oracle ORDS REST APIs from a specification first. Compares Swagger (OpenAPI), RAML and API Blueprint, and shows how RAML fits with ORDS."
 ---
 
 Standard REST endpoints can utilize established documentation tools rather than Word or Excel. This post introduces spec-driven development using REST standards like RAML with Oracle ORDS.

@@ -30,6 +30,6 @@ export default defineConfig({
     }),
   ],
   redirects: {
-    '/projects/digital-galvanizing-system': '/projects/galvanizing-operations-platform',
+    '/projects/digital-galvanizing-system': '/projects/galvanizing-operations-platform/',
   },
 });

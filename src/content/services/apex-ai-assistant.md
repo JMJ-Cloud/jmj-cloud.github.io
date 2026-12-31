@@ -9,13 +9,13 @@ updated: 2026-12-29
 proof:
   - value: "4.8 sec"
     label: "median answer time in a plant statistics app"
-    href: "/projects/ai-plant-statistics-apex-26"
+    href: "/projects/ai-plant-statistics-apex-26/"
   - value: "108"
     label: "questions in that assistant's test set"
-    href: "/projects/ai-plant-statistics-apex-26"
+    href: "/projects/ai-plant-statistics-apex-26/"
   - value: "9"
     label: "read-only data tools, and no free-form database access"
-    href: "/projects/ai-plant-statistics-apex-26"
+    href: "/projects/ai-plant-statistics-apex-26/"
 promptHeading: "What do your users keep asking for?"
 promptText: "Tell us about the app and the questions people ask, and we will show you what an assistant could answer."
 order: 1
@@ -23,7 +23,7 @@ order: 1
 
 ## What can users ask it?
 
-Anything the approved tools cover. In the [plant statistics app](/projects/ai-plant-statistics-apex-26) we built for a manufacturer with more than 40 plants, people ask questions such as:
+Anything the approved tools cover. In the [plant statistics app](/projects/ai-plant-statistics-apex-26/) we built for a manufacturer with more than 40 plants, people ask questions such as:
 
 - What did this plant produce last month?
 - Which plants had the best on-time delivery?
@@ -36,7 +36,7 @@ Each answer names the period and plants it used and ends with a link to the matc
 
 The AI model does not calculate the figures. It calls a reviewed PL/SQL function, and that function returns the number.
 
-- **Fixed calculations:** In our [accrual automation project](/projects/ai-accrual-automation-fusion-gl), agreed rules work out every amount. The assistant explains the result and prepares changes for a person to confirm.
+- **Fixed calculations:** In our [accrual automation project](/projects/ai-accrual-automation-fusion-gl/), agreed rules work out every amount. The assistant explains the result and prepares changes for a person to confirm.
 - **A test set:** We write down the questions users will ask, the right answers, and the questions it should refuse. The plant statistics assistant is scored against 108 of them.
 - **A model chosen by measurement:** On the same numeric questions, one Claude model answered 41 of 41 correctly and a smaller one 33 of 41. We used the first for the assistant.
 - **An honest "I don't know":** When it cannot answer, it says so and offers to log the question for the team.

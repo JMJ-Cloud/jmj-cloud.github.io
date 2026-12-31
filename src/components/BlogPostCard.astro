@@ -21,7 +21,7 @@ const formattedDate = date.toLocaleDateString('en-US', {
 <article class="blog-card glow-border">
   <time class="blog-date" datetime={date.toISOString()}>{formattedDate}</time>
   <h3 class="blog-title">
-    <a href={`/blog/${slug}`}>{title}</a>
+    <a href={`/blog/${slug}/`}>{title}</a>
   </h3>
   <p class="blog-summary">{summary}</p>
   {tags.length > 0 && (
@@ -31,7 +31,7 @@ const formattedDate = date.toLocaleDateString('en-US', {
       ))}
     </div>
   )}
-  <a href={`/blog/${slug}`} class="blog-link">
+  <a href={`/blog/${slug}/`} class="blog-link">
     Read more <span aria-hidden="true">→</span>
   </a>
 </article>

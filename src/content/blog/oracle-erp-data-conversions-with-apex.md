@@ -9,7 +9,7 @@ tags: ["Oracle APEX", "Data Conversion", "Oracle E-Business Suite", "Oracle Fusi
 
 *This guide replaces and updates our three-part 2020 series on ERP conversions with APEX.*
 
-ERP systems are data hungry. They need feeding at go-live, again with every acquisition, and then every week when another system produces a file that has to land in Oracle. Back in 2020 we wrote the original series ([part 1](/blog/oracle-erp-conversions-apex-part-1), [part 2](/blog/oracle-erp-conversions-apex-part-2), [part 3](/blog/oracle-erp-conversions-apex-part-3)) on using Oracle APEX to take the pain out of that work. The pattern has held up well. The tools around it have moved, so here is the single, current version.
+ERP systems are data hungry. They need feeding at go-live, again with every acquisition, and then every week when another system produces a file that has to land in Oracle. Back in 2020 we wrote the original series ([part 1](/blog/oracle-erp-conversions-apex-part-1/), [part 2](/blog/oracle-erp-conversions-apex-part-2/), [part 3](/blog/oracle-erp-conversions-apex-part-3/)) on using Oracle APEX to take the pain out of that work. The pattern has held up well. The tools around it have moved, so here is the single, current version.
 
 > **The short version**
 >
@@ -48,11 +48,11 @@ Fusion offers more tools, and choosing between them is half the job. Where we de
 
 - **ADF Desktop Integration (ADFdi) spreadsheets.** Preconfigured Excel sheets for objects such as GL journals and AP invoices, with pre-validation and built-in lists of values. They suit small, occasional loads by end users. In our experience at the time they struggled with larger volumes, needed a local Excel add-in installed, and covered only certain business objects.
 - **File-Based Data Import (FBDI).** Oracle's templates produce a zip of CSV files, which is loaded to the interface tables and then imported by scheduled (ESS) processes. The templates have many columns, most of them optional and some conditionally required, and there is no live validation as you type. FBDI is still our default for volume. Our current Fusion delivery notes build a GL journal load as a CSV plus a properties file, zipped and submitted through Oracle's bulk import web service in a single call, then poll the scheduled job to completion and report record counts.
-- **Business object web services (SOAP and REST).** These suit targeted creates and updates, and loads where you want an answer per record. If a REST service and a SOAP service both exist for an object, we choose REST, but verify first that it supports the operations and fields you need. When we wrote the original series, many REST resources were read-only. Some jobs still call for SOAP: one of our recent integrations uses a SOAP service to validate and create GL account combinations ahead of a [journal import](/projects/oic-gl-journal-import).
+- **Business object web services (SOAP and REST).** These suit targeted creates and updates, and loads where you want an answer per record. If a REST service and a SOAP service both exist for an object, we choose REST, but verify first that it supports the operations and fields you need. When we wrote the original series, many REST resources were read-only. Some jobs still call for SOAP: one of our recent integrations uses a SOAP service to validate and create GL account combinations ahead of a [journal import](/projects/oic-gl-journal-import/).
 - **HCM Data Loader (HDL).** Pipe-separated files with metadata lines followed by data rows, covering workers, users, roles and setup objects such as jobs and locations. Take care with date-effective records, and set source keys so that records can be updated after the load. Summarizing errors across a large file was awkward in our experience, which is why we extract the results and report on them ourselves.
 - **BI Publisher and BI Cloud Connector.** Not load tools, but essential for conversions: they let you pull setup values, import errors and loaded data back out to verify a run. For large extracts we batched the calls or delivered the output to content storage and downloaded it from there.
 
-One update to the 2020 picture: FBDI is not automatically the answer for people data. On a recent [worker synchronization](/projects/workday-worker-integration) covering 2,000+ employees daily, we used the worker REST services in place of file-based HDL, because an immediate response for each record made error handling and reporting much simpler.
+One update to the 2020 picture: FBDI is not automatically the answer for people data. On a recent [worker synchronization](/projects/workday-worker-integration/) covering 2,000+ employees daily, we used the worker REST services in place of file-based HDL, because an immediate response for each record made error handling and reporting much simpler.
 
 ## The Repeatable APEX Pattern
 
@@ -62,7 +62,7 @@ On EBS, the pattern cut the eight-step dance to four steps and put the whole pro
 
 Generalized to both platforms, it is one loop:
 
-1. **Load.** The user drags a file onto an APEX page. [APEX_DATA_PARSER](/blog/apex-data-parser-data-load-made-easy) (available since APEX 19.1) reads XLSX, CSV, JSON and XML and returns the rows through a SELECT statement, reading the underlying numbers and dates regardless of cell formatting.
+1. **Load.** The user drags a file onto an APEX page. [APEX_DATA_PARSER](/blog/apex-data-parser-data-load-made-easy/) (available since APEX 19.1) reads XLSX, CSV, JSON and XML and returns the rows through a SELECT statement, reading the underlying numbers and dates regardless of cell formatting.
 2. **Validate.** Check the data against the target before Oracle sees it. The aim is to intercept 95% of errors here, because it is much harder to clear and retry records once they are in an interface table. On Fusion this means synchronizing reference data first (legal entities, business units, chart of accounts values) so that the checks run against the real target environment.
 3. **Cleanse.** Automate the dull fixes: trim spaces, change case, apply consistent date formats.
 4. **Transform.** Keep mapping tables in the application, maintained by the people who own the data and held per target environment. Default the fields the user should never have to type.
@@ -84,17 +84,17 @@ A few design notes from the original series still apply. APEX collections are a 
 
 ## What Has Changed Since 2020
 
-**The pattern scales up into a platform.** For a full migration program, session collections give way to standardized staging tables, a common PL/SQL processing framework and shared audit logging. Our [Enterprise Data Migration Platform](/projects/apex-data-migration-platform) case study describes that approach for a manufacturer moving from legacy systems to EBS: purchase orders, receipts, suppliers, inventory and GL, each as a module on one framework, with multi-tier validation and data lineage from source file through to Oracle.
+**The pattern scales up into a platform.** For a full migration program, session collections give way to standardized staging tables, a common PL/SQL processing framework and shared audit logging. Our [Enterprise Data Migration Platform](/projects/apex-data-migration-platform/) case study describes that approach for a manufacturer moving from legacy systems to EBS: purchase orders, receipts, suppliers, inventory and GL, each as a module on one framework, with multi-tier validation and data lineage from source file through to Oracle.
 
 **APEX does more of the loading natively.** Oracle's sample data loading application for APEX 26.1 shows declarative data load definitions that map columns at design time, apply transformation rules and lookup queries, append, merge or replace data with error handling, and push large loads into the background. We still write PL/SQL when the validation is specific to an ERP, but the amount of plumbing we write keeps falling.
 
-**Conversion applications are now source code.** With [APEXlang in APEX 26.1](/blog/apex-26-1-apexlang-claude-code), an APEX application can live as plain-text files in Git beside the PL/SQL packages and conversion scripts, and go through the same review.
+**Conversion applications are now source code.** With [APEXlang in APEX 26.1](/blog/apex-26-1-apexlang-claude-code/), an APEX application can live as plain-text files in Git beside the PL/SQL packages and conversion scripts, and go through the same review.
 
 **Middleware is an option, not a requirement.** Where a client has Oracle Integration Cloud, the same steps (transform, generate the FBDI file, upload, submit the import, handle the callback) can run there for recurring interfaces. For one-off conversions and loads driven by business users, we still reach for APEX first.
 
 ## What AI Coding Agents Change
 
-Conversion work is mostly rules: this field is mandatory, that value must exist in the target, these totals must agree. That makes it a natural fit for our [Software Factory](/software-factory), where coding agents build from a written specification, a second agent reviews the result, and a senior Oracle engineer is the final gate before anything ships.
+Conversion work is mostly rules: this field is mandatory, that value must exist in the target, these totals must agree. That makes it a natural fit for our [Software Factory](/software-factory/), where coding agents build from a written specification, a second agent reviews the result, and a senior Oracle engineer is the final gate before anything ships.
 
 In practice, the agents draft the validation rules, the mapping code and the reconciliation queries, and they do it quickly. What they cannot do is decide what "correct" means for your data. That is why the specification matters more than it used to: when the code is fast to write, building the wrong rule is the main risk left.
 
@@ -111,4 +111,4 @@ The guardrails matter just as much. Our own working rules for agents on Fusion a
 
 ---
 
-**Planning a conversion, or living with a recurring one?** JMJ Cloud builds repeatable, auditable data loads for Oracle E-Business Suite and Fusion Cloud ERP. If you would like to see how the pattern fits your data, [let's talk](/contact).
+**Planning a conversion, or living with a recurring one?** JMJ Cloud builds repeatable, auditable data loads for Oracle E-Business Suite and Fusion Cloud ERP. If you would like to see how the pattern fits your data, [let's talk](/contact/).

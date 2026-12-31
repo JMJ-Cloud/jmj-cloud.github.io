@@ -76,7 +76,7 @@ BEGIN
     p_grant_type      => 'client_credentials',
     p_owner           => 'Example Corp',
     p_description     => 'Client for example integration',
-    p_support_email   => '[email protected]',
+    p_support_email   => 'support@example.com',
     p_privilege_names => 'example_priv'
   );
   COMMIT;

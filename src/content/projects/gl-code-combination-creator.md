@@ -1,5 +1,6 @@
 ---
 title: "Automated GL Code Combination Creator for Third-Party Integration"
+metaTitle: "Automated GL Code Combinations in Fusion"
 status: "Completed"
 date: 2025-01-08
 year: 2026

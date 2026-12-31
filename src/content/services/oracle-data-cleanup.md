@@ -9,10 +9,10 @@ updated: 2026-12-29
 proof:
   - value: "5,700+"
     label: "tax certificates in one document extraction project"
-    href: "/projects/azure-tax-certificate-extraction"
+    href: "/projects/azure-tax-certificate-extraction/"
   - value: "15 sec"
     label: "average processing time per document in that project"
-    href: "/projects/azure-tax-certificate-extraction"
+    href: "/projects/azure-tax-certificate-extraction/"
 promptHeading: "Which data has nobody had time to fix?"
 promptText: "Tell us which records or documents are the problem and roughly how many there are. We will suggest how to check them and who should approve the changes."
 order: 2
@@ -39,8 +39,8 @@ It suits work that is too varied for a simple script and too large to do by hand
 
 It depends on the documents, so we measure it on a sample of yours before you commit to the full set.
 
-In our [tax certificate project](/projects/azure-tax-certificate-extraction), which used Azure's document AI, the extraction service reported confidence scores of 95 to 99%. The score is stored beside each result, so low ones can be sent for review. A confidence score is not proof, which is why the review step stays.
+In our [tax certificate project](/projects/azure-tax-certificate-extraction/), which used Azure's document AI, the extraction service reported confidence scores of 95 to 99%. The score is stored beside each result, so low ones can be sent for review. A confidence score is not proof, which is why the review step stays.
 
 ## Is this only for one-time cleanups?
 
-No. The same checks can run as part of a load or on a schedule, so new errors are caught as they arrive. Our guide to [Oracle ERP data conversions with APEX](/blog/oracle-erp-data-conversions-with-apex) covers how we build loads that business users can run and correct themselves.
+No. The same checks can run as part of a load or on a schedule, so new errors are caught as they arrive. Our guide to [Oracle ERP data conversions with APEX](/blog/oracle-erp-data-conversions-with-apex/) covers how we build loads that business users can run and correct themselves.

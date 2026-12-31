@@ -1,5 +1,6 @@
 ---
 title: "Migrating Oracle and APEX from AWS RDS to OCI Autonomous Database: What Actually Went Wrong"
+metaTitle: "Oracle on AWS RDS to OCI: What Went Wrong"
 date: 2026-11-12
 author: "JMJ Cloud"
 tags: ["Oracle APEX", "OCI", "Autonomous Database", "AWS RDS", "Data Pump", "Migration", "AI-Assisted Development"]
@@ -172,4 +173,4 @@ The agent made the mechanical work fast and kept a far better log than we would 
 
 ---
 
-**Planning a move like this?** Migrating Oracle databases and APEX applications between clouds, and finding the problems before your users do, is the kind of work we do for clients. If you are weighing a move to OCI or an Autonomous Database, [let's talk](/contact).
+**Planning a move like this?** Migrating Oracle databases and APEX applications between clouds, and finding the problems before your users do, is the kind of work we do for clients. If you are weighing a move to OCI or an Autonomous Database, [let's talk](/contact/).

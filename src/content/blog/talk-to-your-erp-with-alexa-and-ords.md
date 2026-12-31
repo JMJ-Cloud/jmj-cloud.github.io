@@ -10,7 +10,7 @@ Oracle REST Data Services (ORDS) is a no-cost Oracle Database option enabling se
 
 This post explores how ORDS can be leveraged for artificial intelligence applications, specifically building Alexa skills based on ERP data such as Oracle e-Business Suite and ERP Cloud.
 
-![Alexa and ORDS](/images/blog/alexa-ords-erp/alexa-ords-erp-min.png)
+![Alexa and ORDS logos](/images/blog/alexa-ords-erp/alexaandords_orig.png)
 
 ## An Alexa Interaction
 
@@ -23,7 +23,7 @@ Understanding the interaction flow is key to building effective Alexa skills:
 5. Your ORDS handler performs PL/SQL logic and returns a JSON response
 6. Amazon converts the response to speech for the user
 
-![Alexa Flow](/images/blog/alexa-ords-erp/alexa-flow_orig.png)
+![How a question travels from the user through Alexa Voice Service to ORDS and the Oracle database, and back](/images/blog/alexa-ords-erp/alexa-skill-flow-min_orig.png)
 
 All of this processing occurs within approximately one second.
 
@@ -85,7 +85,7 @@ getFinancialSummary give me a financial summary
 getFinancialSummary what are today's financials
 ```
 
-![Alexa Configuration](/images/blog/alexa-ords-erp/alexa-config_orig.png)
+![The parts of an Alexa skill: invocation name, intent schema, custom slots and sample utterances](/images/blog/alexa-ords-erp/anatomy-of-an-alexa-skill-min_orig.png)
 
 ## Other Considerations
 
@@ -105,14 +105,14 @@ Two key security considerations:
 1. **Skill ID verification**: Verify the unique Skill ID in JSON payloads to ensure requests come from your skill
 2. **Account Linking**: Use OAuth authentication to connect Alexa users to their ERP identities
 
-![Security Configuration](/images/blog/alexa-ords-erp/alexa-security_orig.png)
-
 ### Publishing
 
 You have two options:
 
 - **Submit for certification**: Make your skill publicly available in the Alexa Skills store
 - **Beta testing mode**: Maintain the skill for corporate users without public publication
+
+![Alexa skill setup checklist, with the option to start beta testing](/images/blog/alexa-ords-erp/custom-skill-steps-min.png)
 
 ### SSL Requirements
 

@@ -4,6 +4,7 @@ date: 2019-10-30
 author: "Jon Dixon"
 tags: ["APEX", "OAuth", "REST", "Web Services", "Integration"]
 summary: "Since APEX 18.1, there is a much better way to call OAuth2 Client Credentials secured web services. This method eliminates the need for developers to manage OAuth2 credentials and token expiration manually."
+description: "Call OAuth2 client credentials web services from Oracle APEX without managing tokens yourself, using web credentials and APEX_WEB_SERVICE (APEX 18.1+)."
 ---
 
 Since APEX 18.1, there is a much better way to call OAuth2 Client Credentials secured web services. This method eliminates the need for developers to manage OAuth2 credentials and token expiration manually.

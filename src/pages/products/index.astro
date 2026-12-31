@@ -14,14 +14,14 @@ const products = [
     tagline: 'A desktop SQL workshop for Oracle Fusion.',
     text: 'Run SQL straight against the Fusion database: a full editor with a results grid, one-click exports, a query library, and optional AI that turns plain English into validated SQL.',
     badges: ['Windows + macOS', 'Your own Fusion sign-on', 'Read-only by default'],
-    href: '/products/compass',
+    href: '/products/compass/',
   },
   {
     name: 'JMJ Relay',
     tagline: 'Move BI Publisher content between Fusion pods with confidence.',
     text: 'Navigate the BI Publisher catalog, pack reports and data models into portable codepacks, compare against the target pod, and deploy with a backup and a full log.',
     badges: ['Windows + macOS', 'Compare before deploy', 'Backup before overwrite'],
-    href: '/products/relay',
+    href: '/products/relay/',
   },
 ];
 ---
@@ -29,7 +29,7 @@ const products = [
 <BaseLayout
   title="Oracle Fusion Tools and Accelerators"
   description="Desktop tools and delivery accelerators from JMJ Cloud: JMJ Compass, JMJ Relay, and proven Oracle Integration solutions implemented in your tenancy."
-  currentPath="/products"
+  currentPath="/products/"
 >
   <section class="products-listing">
     <div class="container">
@@ -71,10 +71,10 @@ const products = [
             <article class="solution-card glow-border">
               <p class="solution-category">{solution.data.category}</p>
               <h3 class="solution-title">
-                <a href={`/products/${solution.slug}`}>{solution.data.title}</a>
+                <a href={`/products/${solution.slug}/`}>{solution.data.title}</a>
               </h3>
               <p class="solution-summary">{solution.data.summary}</p>
-              <a href={`/products/${solution.slug}`} class="solution-link">
+              <a href={`/products/${solution.slug}/`} class="solution-link">
                 Read more <span aria-hidden="true">→</span>
               </a>
             </article>
@@ -88,7 +88,7 @@ const products = [
           Every product and pattern here came out of real Oracle delivery. Talk to
           us about licensing, a walkthrough, or an implementation.
         </p>
-        <a href="/contact" class="btn btn-primary">Talk to Us</a>
+        <a href="/contact/" class="btn btn-primary">Talk to Us</a>
       </section>
     </div>
   </section>

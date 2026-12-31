@@ -4,6 +4,7 @@ date: 2016-09-22
 author: "Jon Dixon"
 tags: ["ORDS", "REST", "Oracle", "Integration", "Architecture"]
 summary: "ORDS allows you to capture or expose data in an Oracle Database using the ubiquitous REST protocol. This post covers the fundamentals of ORDS and best practices for implementation."
+description: "What Oracle REST Data Services (ORDS) is, four ways to use it with Oracle databases and E-Business Suite, and best practices for building REST APIs."
 ---
 
 ORDS allows you to capture or expose data in an Oracle Database (relational or NoSQL) using the ubiquitous REST protocol. It runs as a Java application and works with APEX, offering features like OAuth2 authentication and automatic JSON parsing.

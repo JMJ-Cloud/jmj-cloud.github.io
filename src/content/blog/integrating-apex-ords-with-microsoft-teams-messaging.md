@@ -30,7 +30,7 @@ The diagram below shows the flow of information from the point the user sends a 
 
 ![Outbound Webhook Flowchart](/images/blog/outbound-webhook-flowchart.png)
 
-In our case we are using ORDS to create an endpoint by creating a [Module, Template and POST Handler](https://www.jmjcloud.com/blog/how-oracle-ords-restful-services-are-structured). The PL/SQL code in the POST handler is responsible for parsing the JSON sent by Teams, running PL/SQL code to perform the action requested by the user, and then responding with a reply in the REST service response. Teams calls your endpoint synchronously and gives you 5 seconds to complete your response. Teams then takes your response and displays it to the user in the Teams client application.
+In our case we are using ORDS to create an endpoint by creating a [Module, Template and POST Handler](/blog/how-oracle-ords-restful-services-are-structured/). The PL/SQL code in the POST handler is responsible for parsing the JSON sent by Teams, running PL/SQL code to perform the action requested by the user, and then responding with a reply in the REST service response. Teams calls your endpoint synchronously and gives you 5 seconds to complete your response. Teams then takes your response and displays it to the user in the Teams client application.
 
 Here is a screen shot of an example interaction. The User @mentioned an outbound Webhook called 'JMJ ServReq' and sent the message 'Hello SR Chatbot'.
 

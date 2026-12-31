@@ -4,6 +4,7 @@ tagline: "Cross-region backups for your Oracle Integration instance."
 category: "Backup & DR"
 technologies: ["OIC", "OCI Object Storage", "OCI IAM"]
 summary: "On-demand exports of your entire OIC environment to private, cross-region OCI Object Storage. Integrations, connections, and lookups ready to restore, with the full setup documented and handed over."
+description: "On-demand exports of your whole Oracle Integration environment to private, cross-region OCI Object Storage, documented and ready to restore."
 benefits:
   - "Full-instance archives: integrations, connections, lookups, packages, libraries"
   - "Cross-region by design, so one regional outage cannot take out both"

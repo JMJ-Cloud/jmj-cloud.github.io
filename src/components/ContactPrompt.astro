@@ -12,11 +12,11 @@ const { heading, text, service } = Astro.props;
   <h2>{heading}</h2>
   <p>{text}</p>
   <div class="prompt-actions">
-    <a href="/contact" class="btn btn-primary">Talk to Us</a>
+    <a href="/contact/" class="btn btn-primary">Talk to Us</a>
     {service && <a href={service.href} class="btn btn-secondary">{service.label}</a>}
   </div>
   <p class="prompt-assistant">
-    Or describe your project to our <a href="/assistant">AI Project Assistant</a>.
+    Or describe your project to our <a href="/assistant/">AI Project Assistant</a>.
   </p>
 </aside>
 

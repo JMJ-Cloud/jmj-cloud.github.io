@@ -1,5 +1,6 @@
 ---
 title: "APEX Office Print: Is it the APEX printing solution we have all been waiting for?"
+metaTitle: "APEX Office Print: Is It the Printing Solution?"
 date: 2018-11-16
 author: "Jon Dixon"
 tags: ["APEX", "Printing", "AOP", "Documents", "Integration"]
