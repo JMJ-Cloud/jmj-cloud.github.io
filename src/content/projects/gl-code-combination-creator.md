@@ -68,7 +68,7 @@ The integration maintains running counters: TotalCount tracking all combinations
 
 After processing all batches, the integration transforms the results collection into XML format and generates a comprehensive execution report using a second BI Publisher template. The results report contains three columns: CODE_COMBINATION showing the full concatenated account string, RESULT indicating Success or Failure, and MESSAGE providing either the newly created CCID or the specific error message returned by Oracle's validation logic.
 
-The report is zipped with descriptive naming including execution timestamp and summary statistics, then emailed to designated recipients from the WMI_BSS_CONFIG lookup. Success emails go to business users (SUCCESS_EMAIL) with complete results for review and audit purposes, while technical errors trigger separate notifications to IT support (SUPPORT_EMAIL) with stack traces and connectivity details.
+The report is zipped with descriptive naming including execution timestamp and summary statistics, then emailed to designated recipients from the BSS_CONFIG lookup. Success emails go to business users (SUCCESS_EMAIL) with complete results for review and audit purposes, while technical errors trigger separate notifications to IT support (SUPPORT_EMAIL) with stack traces and connectivity details.
 
 Email notifications include summary statistics in the subject line (total combinations processed, successful creations, and failures), enabling recipients to quickly assess execution outcomes without opening attachments. The zipped results file provides detailed audit trails for compliance, troubleshooting, and reconciliation with chart of accounts maintenance activities.
 
@@ -82,7 +82,7 @@ Email notifications include summary statistics in the subject line (total combin
 
 **Batch Size Optimization:** The 1,000 combinations per batch size balances several competing factors: Oracle's AccountCombinationService performs well with batch sizes up to 1,000 but degrades with larger batches due to transaction overhead, network payload sizes remain manageable (typically 100-200KB per request), and processing time per batch stays under 30 seconds enabling reasonable end-to-end execution times even for maximum 10,000 combination runs. The integration's Read File in Segments configuration with proper delimiter handling ensures clean batch boundaries without splitting records mid-combination.
 
-**Lookup-Driven Configuration:** The WMI_BSS_CONFIG lookup externalizes all configurable parameters: BATCH_SIZE for tuning performance, PROCESS_LIMIT for controlling execution scope, COMPANY_CODE and CODE_COMBINATION for targeted runs, report paths for both driving and execution reports, and email addresses for success and error notifications. This design enables operational adjustments without code deployment cycles, supports environment-specific configurations across DEV/TEST/PROD, and allows business users to modify execution parameters through OIC's lookup management interface.
+**Lookup-Driven Configuration:** The BSS_CONFIG lookup externalizes all configurable parameters: BATCH_SIZE for tuning performance, PROCESS_LIMIT for controlling execution scope, COMPANY_CODE and CODE_COMBINATION for targeted runs, report paths for both driving and execution reports, and email addresses for success and error notifications. This design enables operational adjustments without code deployment cycles, supports environment-specific configurations across DEV/TEST/PROD, and allows business users to modify execution parameters through OIC's lookup management interface.
 
 **Error Handling Strategy:** The integration distinguishes between technical errors (connectivity failures, authentication issues, service timeouts) and business errors (invalid segment values, disabled accounts, cross-validation rule violations). Technical errors trigger retries with exponential backoff up to three attempts before sending detailed stack traces to SUPPORT_EMAIL and halting execution. Business errors for individual combinations don't stop batch processing: the integration collects failure details, includes them in the results report sent to SUCCESS_EMAIL, and continues processing remaining combinations. This dual error handling approach maximizes throughput while providing appropriate notification for different failure types.
 
@@ -106,12 +106,12 @@ Email notifications include summary statistics in the subject line (total combin
 
 ## Deliverables
 
-- **Oracle Integration Cloud Integration**: Complete orchestration integration (WMI BSS Create Code Combinations) with batch processing, web service invocation, results aggregation, and email notification capabilities
-- **BI Publisher Data Model**: Custom SQL-based data model (WMI BirchStreet Code Combination Creator DM) implementing entity-specific business rules and NOT EXISTS logic for efficient combination discovery
-- **Driving Report Template**: BI Publisher report (WMI BirchStreet Code Combination Creator) with parameterized execution supporting flexible filtering by entity, specific combinations, and processing limits
-- **Results Report Template**: BI Publisher execution report (WMI BirchStreet Code Combination Results) with formatted output showing combinations, status, and detailed messages for audit trails
+- **Oracle Integration Cloud Integration**: Complete orchestration integration (BSS Create Code Combinations) with batch processing, web service invocation, results aggregation, and email notification capabilities
+- **BI Publisher Data Model**: Custom SQL-based data model (BirchStreet Code Combination Creator DM) implementing entity-specific business rules and NOT EXISTS logic for efficient combination discovery
+- **Driving Report Template**: BI Publisher report (BirchStreet Code Combination Creator) with parameterized execution supporting flexible filtering by entity, specific combinations, and processing limits
+- **Results Report Template**: BI Publisher execution report (BirchStreet Code Combination Results) with formatted output showing combinations, status, and detailed messages for audit trails
 - **OIC Connections**: SOAP and REST adapter configurations for AccountCombinationService API and BI Publisher report execution with proper authentication and endpoint configuration
-- **Configuration Lookup**: WMI_BSS_CONFIG lookup table containing batch sizes, process limits, report paths, email addresses, and filter parameters supporting environment-specific configuration without code changes
+- **Configuration Lookup**: BSS_CONFIG lookup table containing batch sizes, process limits, report paths, email addresses, and filter parameters supporting environment-specific configuration without code changes
 - **Scheduling Configuration**: OIC scheduled orchestration running daily at 3:00 PM PST coordinated with downstream chart of accounts and budget extracts at 4:00 PM
 - **Technical Documentation**: Complete design document covering functional requirements, business rules, SQL logic, SOAP request/response formats, batch processing approach, error handling strategies, and operational procedures
 
