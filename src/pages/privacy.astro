@@ -13,7 +13,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
     <div class="container">
       <h1 class="page-title fade-in fade-in-1">Privacy Policy</h1>
       <p class="page-subtitle fade-in fade-in-2">
-        Last updated: January 2025
+        Last updated: December 2026
       </p>
     </div>
   </section>
@@ -49,19 +49,52 @@ import BaseLayout from '../layouts/BaseLayout.astro';
           </li>
         </ul>
 
+        <h3>JMJ AI Assistant</h3>
+        <p>
+          Our <a href="/contact/">Get in Touch</a> page uses an AI assistant to take your inquiry. It asks
+          about your project so that one of our engineers can follow up with the right context. When you
+          use it, we collect:
+        </p>
+        <ul>
+          <li>Your email address, which we verify by sending you a 6-digit code</li>
+          <li>What you type in the conversation, which may include your name, company, role and project details</li>
+          <li>The assistant's replies and a short summary of the conversation</li>
+          <li>Your IP address when you request a code, which we use to prevent abuse</li>
+        </ul>
+        <p>
+          The assistant's replies are written by Claude, an AI model made by Anthropic. To produce each
+          reply and the closing summary, the text of the conversation is sent to Anthropic. Your email
+          address is not included unless you type it into the conversation. Under Anthropic's commercial
+          terms, this text is not used to train its models.
+          <a href="https://www.anthropic.com/legal/privacy" target="_blank" rel="noopener noreferrer">View Anthropic's Privacy Policy</a>
+        </p>
+        <p>
+          The assistant only needs a general description of your project. Please leave out passwords,
+          personal information about other people and anything you consider confidential.
+        </p>
+        <p>
+          The summary and the conversation are emailed to our team. When you finish by sending the
+          summary, a copy is emailed to you as well. If you enter your email address but do not finish the conversation, we keep
+          the address and may contact you about your inquiry. While a conversation is in progress, a copy
+          is held in your browser so that it survives a page refresh. It is cleared when you finish or
+          close the tab.
+        </p>
+
         <h3>Contact Form Data</h3>
         <p>
-          When you submit our contact form, we collect:
+          If the assistant is unavailable, the page shows a contact form instead. When you submit it,
+          we collect:
         </p>
         <ul>
           <li>Your name</li>
           <li>Email address</li>
           <li>Company name (optional)</li>
           <li>Message content</li>
+          <li>Your IP address and browser type, which we use to prevent abuse</li>
         </ul>
         <p>
-          This information is used solely to respond to your inquiry and is not shared with third parties
-          or used for marketing purposes without your explicit consent.
+          We use the information from the assistant and the contact form to respond to your inquiry.
+          We do not use it for marketing without your explicit consent.
         </p>
 
         <h2>Cookies</h2>
@@ -89,15 +122,24 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 
         <h2>Data Sharing</h2>
         <p>
-          We do not sell, trade, or rent your personal information to third parties. Analytics data
-          is processed by Microsoft (Clarity) and Google (Analytics) according to their respective
-          privacy policies. We do not combine analytics data with personally identifiable information.
+          We do not sell, trade, or rent your personal information to third parties. We share it only
+          with the service providers that run this website for us:
+        </p>
+        <ul>
+          <li><strong>Anthropic:</strong> Generates the AI assistant's replies and summary from the text of the conversation.</li>
+          <li><strong>Oracle Cloud:</strong> Hosts the database where inquiries and conversations are stored, and delivers our emails to you.</li>
+          <li><strong>Microsoft (Clarity) and Google (Analytics):</strong> Process analytics data according to their respective privacy policies.</li>
+        </ul>
+        <p>
+          We do not combine analytics data with personally identifiable information. The content of
+          assistant conversations is masked from session replays.
         </p>
 
         <h2>Data Retention</h2>
         <p>
-          Contact form submissions are retained only as long as necessary to respond to your inquiry
-          and for reasonable follow-up. Analytics data is retained according to the default retention
+          Inquiries and assistant conversations are retained as a record of your inquiry, for as long
+          as we need them to respond and follow up. You can ask us to delete yours at any time.
+          Verification codes are stored in scrambled form and deleted within 7 days. Analytics data is retained according to the default retention
           periods of Microsoft Clarity and Google Analytics.
         </p>
 
@@ -113,7 +155,8 @@ import BaseLayout from '../layouts/BaseLayout.astro';
         <h2>Security</h2>
         <p>
           Our website is served over HTTPS, ensuring all data transmitted between your browser and
-          our servers is encrypted. We do not store sensitive personal information on our servers.
+          our servers is encrypted. Inquiries and assistant conversations are stored in our
+          database, hosted on Oracle Cloud.
         </p>
 
         <h2>Third-Party Links</h2>

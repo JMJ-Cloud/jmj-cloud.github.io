@@ -7,7 +7,7 @@ interface Props { endpoint: string }
 const { endpoint } = Astro.props;
 ---
 
-<div class="chat-card" id="aw-root" data-endpoint={endpoint}>
+<div class="chat-card" id="aw-root" data-endpoint={endpoint} data-clarity-mask="true">
   <!-- 1: email -->
   <form id="aw-email" novalidate>
     <h2 class="aw-step-title">Start with your email</h2>
@@ -23,6 +23,7 @@ const { endpoint } = Astro.props;
       <input id="aw-website" name="website" type="text" tabindex="-1" autocomplete="off" />
     </div>
     <p class="aw-status" id="aw-email-status" data-testid="aw-email-status" role="status" aria-live="polite"></p>
+    <p class="aw-privacy">See how we handle your details in our <a href="/privacy/">privacy policy</a>.</p>
   </form>
 
   <!-- 2: code -->
@@ -78,6 +79,8 @@ const { endpoint } = Astro.props;
   }
   .aw-step-title { font-size: var(--text-2xl); margin-bottom: var(--space-3); }
   .aw-step-sub { color: var(--text-secondary); margin-bottom: var(--space-4); }
+  .aw-privacy { color: var(--text-muted); font-size: var(--text-sm); margin-top: var(--space-4); }
+  .aw-privacy a { color: var(--text-secondary); text-decoration: underline; text-underline-offset: 2px; }
   .aw-row { display: flex; gap: var(--space-3); flex-wrap: wrap; }
   .aw-row input {
     flex: 1 1 220px;
