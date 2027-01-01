@@ -94,7 +94,7 @@ A few design notes from the original series still apply. APEX collections are a 
 
 ## What AI Coding Agents Change
 
-Conversion work is mostly rules: this field is mandatory, that value must exist in the target, these totals must agree. That makes it a natural fit for our [Software Factory](/software-factory/), where coding agents build from a written specification, a second agent reviews the result, and a senior Oracle engineer is the final gate before anything ships.
+Conversion work is mostly rules: this field is mandatory, that value must exist in the target, these totals must agree. That makes it a natural fit for our [Software Factory](/software-factory/), where coding agents build from a written specification, the result is tested and fixed until every test passes, and a senior Oracle engineer is the final gate before anything ships.
 
 In practice, the agents draft the validation rules, the mapping code and the reconciliation queries, and they do it quickly. What they cannot do is decide what "correct" means for your data. That is why the specification matters more than it used to: when the code is fast to write, building the wrong rule is the main risk left.
 
