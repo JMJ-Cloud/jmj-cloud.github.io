@@ -2,7 +2,7 @@
 title: "The JMJ Cloud Software Factory"
 date: 2026-07-03
 author: "JMJ Cloud"
-summary: "AI coding agents did not just make developers faster. They broke the economics of the 40-hours-a-week staffing model that most Oracle EBS and Fusion ERP customers still pay for. Here is how our software factory delivers in weeks what hourly teams deliver in months, and why we can afford to bill in 30-minute increments with no minimum commitment."
+summary: "AI coding agents did not just make developers faster. They broke the economics of the 40-hours-a-week staffing model that most Oracle EBS and Fusion ERP customers still pay for. Here is how our software factory delivers much faster than hourly teams, and why we can afford to bill in 30-minute increments with no minimum commitment."
 description: "How senior Oracle engineers and AI coding agents deliver EBS and Fusion work together, and why we bill in 30-minute increments with no minimum."
 tags:
   - "AI-Assisted Development"
@@ -11,6 +11,7 @@ tags:
   - "Software Factory"
   - "Claude Code"
   - "Consulting Model"
+updated: 2027-01-01
 draft: false
 ---
 
@@ -54,7 +55,7 @@ We spent the last two years building that factory. Here is how it works.
 
 ## The Factory Starts with Requirements
 
-This is the most counterintuitive lesson we have learned, so I will state it plainly: **when building software becomes ten times faster, requirements become the most important phase of the project.**
+This is the most counterintuitive lesson we have learned, so I will state it plainly: **when building software becomes this fast, requirements become the most important phase of the project.**
 
 When code took months to write, a misunderstood requirement was one problem among many. When code takes days to write, building the wrong thing is the dominant risk left. AI agents amplify whatever you feed them. Feed them a precise specification and they produce exactly what you asked for at remarkable speed. Feed them ambiguity and they produce the wrong thing at remarkable speed.
 
@@ -103,11 +104,11 @@ Consider a representative work item, and I want to be explicit that this is an i
 
 Under a typical hourly arrangement, that is two to three offshore developers over roughly six months. Call it 1,500 billed hours before your own team's meeting time.
 
-Through the factory, the same item is a spec week followed by roughly two weeks of build, review, and deployment. About three weeks, end to end, led by senior engineers.
+Through the factory, the same item starts with a written specification. Then it is built, tested and fixed until every requirement is met and every test passes, and your users test it before it ships. Senior engineers lead it from start to finish, and none of the billed hours go to ramp-up, rotation or status meetings.
 
-![Illustrative delivery timeline comparison: a typical hourly offshore team takes about 26 weeks for a representative ERP work item, while the JMJ Software Factory takes about 3 weeks](/images/blog/software-factory/delivery-timeline.svg)
+How much faster that is depends on the item, so we would rather show you than quote a number. [Try us on one backlog item](/software-factory/#benchmark) and compare the outcome, the timeline and the invoice with what you pay today.
 
-Ten times faster is not a slogan. It is what happens when you remove everything from the process that was only ever there because someone was billing for it.
+The speed is not a trick. It is what happens when you remove everything from the process that was only ever there because someone was billing for it.
 
 ## Quality Goes Up, Not Down
 
