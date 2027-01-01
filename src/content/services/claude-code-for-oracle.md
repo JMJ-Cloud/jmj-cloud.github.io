@@ -46,7 +46,7 @@ These are writing times from our own [EBS repository](/blog/oracle-ebs-monorepo/
 
 ## How do you keep it out of production?
 
-A person approves every deployment. On a [manufacturing system](/projects/manufacturing-execution-system-apex/) we are building with Claude Code and Codex, the rules are enforced by the tools as well as written down:
+A person approves every deployment. On a [manufacturing system](/projects/manufacturing-execution-system-apex/) we are building with Claude Code, the rules are enforced by the tools as well as written down:
 
 - Database connections are read-only by default, and the wrapper refuses to deploy without explicit approval.
 - Agents explain what would be deployed, then ask.
@@ -55,4 +55,4 @@ A person approves every deployment. On a [manufacturing system](/projects/manufa
 
 ## Do we have to use Claude Code?
 
-No. Most of the value is in the organized repository and written standards, and other coding agents can use the same files. We use Claude Code most, and Codex on some projects.
+No. Most of the value is in the organized repository and written standards, and other coding agents can use the same files. We use Claude Code ourselves.

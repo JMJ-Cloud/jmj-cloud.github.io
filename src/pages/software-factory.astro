@@ -12,7 +12,7 @@ const stations = [
   {
     num: '02',
     title: 'Agents build',
-    text: 'Claude Code and Codex work the spec in parallel, wired to live dev environments via MCP.',
+    text: 'Claude Code agents work the spec in parallel, wired to live dev environments via MCP.',
   },
   {
     num: '03',
@@ -29,6 +29,14 @@ const stations = [
     title: 'Ship',
     text: 'CI/CD deployment with documentation generated alongside the code.',
   },
+];
+
+// Who does what on a single work item, shown beside "What changed"
+const ticketSteps = [
+  { who: 'Senior engineer', person: true, what: 'Writes the specification and agrees it with you' },
+  { who: 'Claude Code', person: false, what: 'Builds it and runs the tests' },
+  { who: 'Second Claude review', person: false, what: 'Checks every line the first one wrote' },
+  { who: 'Senior engineer', person: true, what: 'Reviews, approves and deploys, with documentation' },
 ];
 
 const qualityPoints = [
@@ -153,7 +161,7 @@ const engagementPrinciples = [
         <p class="sf-eyebrow">What changed</p>
         <h2 class="sf-title-left">The engine is new.<br />The factory is ours.</h2>
         <p>
-          AI coding agents like Claude Code and Codex are not autocomplete. They read
+          AI coding agents like Claude Code are not autocomplete. They read
           an entire codebase, plan a change, write the code, run the tests, and
           document what they did. One senior engineer can direct several of them in
           parallel.
@@ -165,19 +173,17 @@ const engagementPrinciples = [
           years building ours.
         </p>
       </div>
-      <div class="sf-terminal" data-reveal aria-hidden="true">
-        <div class="sf-terminal-bar">
-          <span class="dot"></span><span class="dot"></span><span class="dot"></span>
-          <span class="sf-terminal-title">factory-floor</span>
-        </div>
-        <div class="sf-terminal-body">
-          <p><span class="prompt">$</span> claude "build AP invoice interface per spec 042"</p>
-          <p class="out">14 files changed &#183; tests passing</p>
-          <p><span class="prompt">$</span> codex review --adversarial</p>
-          <p class="out">2 findings raised &#183; resolved &#183; re-verified</p>
-          <p><span class="prompt">$</span> git push</p>
-          <p class="out">CI green &#183; deployed to DEV &#183; docs updated</p>
-        </div>
+      <div class="sf-ticket" data-reveal>
+        <p class="sf-ticket-title">One work item, start to finish</p>
+        <ol class="sf-ticket-steps">
+          {ticketSteps.map((step) => (
+            <li class="sf-ticket-step">
+              <span class={`sf-ticket-who ${step.person ? 'is-person' : ''}`}>{step.who}</span>
+              <span class="sf-ticket-what">{step.what}</span>
+            </li>
+          ))}
+        </ol>
+        <p class="sf-ticket-note">People decide. Claude does the typing.</p>
       </div>
     </div>
   </section>
@@ -527,57 +533,63 @@ const engagementPrinciples = [
     margin-bottom: var(--space-4);
   }
 
-  .sf-terminal {
-    background-color: var(--bg-code);
+  .sf-ticket {
+    background-color: var(--bg-secondary);
     border: 1px solid var(--border-subtle);
     border-radius: var(--radius-lg);
-    overflow: hidden;
+    padding: var(--space-6);
   }
 
-  .sf-terminal-bar {
-    display: flex;
-    align-items: center;
-    gap: var(--space-2);
-    padding: var(--space-3) var(--space-4);
-    background-color: var(--bg-elevated);
-    border-bottom: 1px solid var(--border-subtle);
-  }
-
-  .sf-terminal-bar .dot {
-    width: 10px;
-    height: 10px;
-    border-radius: 50%;
-    background-color: var(--border-subtle);
-  }
-
-  .sf-terminal-title {
+  .sf-ticket-title {
     font-family: var(--font-display);
     font-size: var(--text-xs);
-    color: var(--text-muted);
-    margin-left: var(--space-2);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--text-secondary);
+    margin-bottom: var(--space-4);
   }
 
-  .sf-terminal-body {
-    padding: var(--space-5);
-    font-family: var(--font-code);
+  .sf-ticket-steps {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: var(--space-3);
+  }
+
+  .sf-ticket-step {
+    display: grid;
+    gap: var(--space-1);
+    padding: var(--space-3) var(--space-4);
+    background-color: var(--bg-elevated);
+    border-left: 3px solid var(--accent-primary);
+    border-radius: var(--radius-md);
+  }
+
+  .sf-ticket-who {
+    font-family: var(--font-display);
     font-size: var(--text-sm);
-  }
-
-  .sf-terminal-body p {
-    margin-bottom: var(--space-2);
-    color: var(--text-primary);
-    line-height: 1.6;
-    overflow-wrap: break-word;
-  }
-
-  .sf-terminal-body .prompt {
     color: var(--accent-primary);
-    margin-right: var(--space-2);
   }
 
-  .sf-terminal-body .out {
-    color: var(--text-muted);
-    padding-left: var(--space-5);
+  .sf-ticket-who.is-person {
+    color: var(--text-primary);
+  }
+
+  .sf-ticket-step:has(.is-person) {
+    border-left-color: var(--text-primary);
+  }
+
+  .sf-ticket-what {
+    font-size: var(--text-sm);
+    color: var(--text-secondary);
+    line-height: 1.5;
+  }
+
+  .sf-ticket-note {
+    margin-top: var(--space-4);
+    font-size: var(--text-sm);
+    color: var(--text-secondary);
   }
 
   /* ---------- Foundations ---------- */
