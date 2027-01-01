@@ -93,7 +93,7 @@ In 2018 an EBS extension was usually a set of scripts and an application export.
 
 That structure is what makes AI coding agents useful on EBS. An agent that reads the repository knows our naming conventions, our logging pattern, and the four coordinated scripts that creating a custom table requires under Edition-Based Redefinition in R12.2. In our experience, a new table takes about 2 minutes with Claude Code against about 20 by hand. The agent never connects to the database. The repository is the context.
 
-Around that repository we run what we call the [software factory](/software-factory/): a written specification first, agents building against it, a second agent reviewing the first one's work, and a senior Oracle engineer as the final gate before anything ships.
+Around that repository we run what we call the [software factory](/software-factory/): a written specification first, agents building against it, testing and fixing until every requirement is met, and a senior Oracle engineer as the final gate before anything ships.
 
 APEX itself has moved the same way. APEX 26.1, released in May 2026, introduced APEXlang, which represents an application as plain-text files that can be versioned, diffed, validated with SQLcl, and reviewed like any other code. Many EBS environments are still on earlier APEX releases, so this is something you inherit when you upgrade, not something to assume on day one.
 

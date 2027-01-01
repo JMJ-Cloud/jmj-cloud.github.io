@@ -46,7 +46,7 @@ That era is over.
 
 ## What Changed
 
-In [Build vs. Buy in the Age of AI](/blog/build-vs-buy-age-of-ai/) I wrote about how AI-assisted development collapsed the cost of building custom software. Since then the tools have moved again. Claude Code and Codex are not autocomplete. They are coding agents: they read an entire codebase, plan a change, write the code, run the tests, and document what they did. One senior engineer can direct several of them in parallel.
+In [Build vs. Buy in the Age of AI](/blog/build-vs-buy-age-of-ai/) I wrote about how AI-assisted development collapsed the cost of building custom software. Since then the tools have moved again. Tools like Claude Code are not autocomplete. They are coding agents: they read an entire codebase, plan a change, write the code, run the tests, and document what they did. One senior engineer can direct several of them in parallel.
 
 But here is what the hype coverage misses: a raw coding agent, pointed at an Oracle ERP environment with no preparation, produces generic code that ignores your standards and your instance realities. The agent is an engine. The value is in the factory built around it.
 
@@ -81,13 +81,15 @@ This setup is not overhead. It is a permanent asset. Every future work item move
 
 ## How a Work Item Moves Through the Factory
 
-![The JMJ Cloud Software Factory pipeline: requirements and specification, parallel agent build, agent cross-review, verification and testing, then delivery, with senior Oracle engineers directing every station and the GitHub repository as the foundation](/images/blog/software-factory/factory-pipeline.svg)
+![The JMJ Cloud Software Factory pipeline: requirements and specification, parallel agent build, testing and bug fixing repeated until every test passes, user acceptance testing by your team, then delivery, with senior Oracle engineers directing every station and the GitHub repository as the foundation](/images/blog/software-factory/factory-pipeline.svg)
 
 With the spec written and the repository in place, delivery looks like this:
 
 **Agents build in parallel.** Multiple coding agents work the spec simultaneously. Through MCP connections to your development environment they see live database schemas and ERP REST APIs, so they verify their work against reality as they build, not in a test phase weeks later.
 
-**Agents review agents.** Every piece of code is adversarially reviewed by a second agent whose only job is to find problems with the first one's work. Tests are mandatory, not aspirational.
+**Build, test, fix, repeat.** Everything the agents build is tested against the specification. Bugs found in testing are fixed and the tests run again, until every requirement is met and every test passes. Tests are mandatory, not aspirational.
+
+**You test it before it ships.** Your users run user acceptance testing against their real work. Anything they find goes back through the same loop, and nothing moves to production without your sign-off.
 
 **A senior engineer is the final gate.** Nothing ships until an experienced Oracle engineer has reviewed and approved it. The agents multiply our engineers; they do not replace their judgment.
 
@@ -113,7 +115,7 @@ The reasonable objection: surely this speed costs quality. In a factory, the opp
 
 **Standards are enforced by construction.** Encoded conventions mean the five-hundredth package looks like the first. Consistency is no longer a function of who happened to be staffed.
 
-**Everything is reviewed twice.** An adversarial agent review plus a senior engineer review on every deliverable is more scrutiny than most traditional teams can afford on any deliverable.
+**Nothing ships until it passes.** Every deliverable is tested against its requirements, fixed until all tests pass, and then reviewed by a senior engineer. That is more scrutiny than most traditional teams can afford on any deliverable.
 
 **Tests always exist.** No one skips the test suite to protect a deadline, because writing the test suite no longer threatens the deadline.
 

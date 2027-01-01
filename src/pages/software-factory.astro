@@ -1,33 +1,63 @@
 ---
 // software-factory.astro
 // Marketing page for the JMJ Software Factory delivery model
+import FactoryStation from '../components/FactoryStation.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 
 const stations = [
   {
     num: '01',
     title: 'Requirements',
+    who: 'Senior architect',
+    person: true,
+    icon: 'M6 3h9l4 4v14H6z M15 3v4h4 M9 12h7 M9 16h7',
     text: 'A senior Oracle architect turns the ask into a precise, testable specification.',
+    out: 'Testable specification',
   },
   {
     num: '02',
-    title: 'Agents build',
-    text: 'Claude Code and Codex work the spec in parallel, wired to live dev environments via MCP.',
+    title: 'Build',
+    who: 'Claude Code',
+    person: false,
+    icon: 'M8 7l-5 5 5 5 M16 7l5 5-5 5 M13.5 5l-3 14',
+    text: 'Claude Code agents work the spec in parallel, wired to live dev environments via MCP.',
+    out: 'Working code in dev',
   },
   {
     num: '03',
-    title: 'Cross-review',
-    text: 'A second agent adversarially reviews every line the first one wrote.',
+    title: 'Test',
+    who: 'Test suite',
+    person: false,
+    icon: 'M12 3l8 3v6c0 4.5-3.2 7.8-8 9c-4.8-1.2-8-4.5-8-9V6z M8.5 12l2.5 2.5l4.5-5',
+    text: 'Mandatory tests run against real schemas and ERP APIs, not assumptions.',
+    out: 'A pass, or a list of bugs',
   },
   {
     num: '04',
-    title: 'Verify & test',
-    text: 'Mandatory tests run against real schemas and ERP APIs, not assumptions.',
+    title: 'Fix',
+    who: 'Claude Code',
+    person: false,
+    icon: 'M14.500 6.500a4 4 0 0 0 5 5L11 20a2.100 2.100 0 0 1-3-3z M17 4l3 3',
+    text: 'Every bug found in testing is fixed, then the tests run again.',
+    out: 'Back to Test',
   },
   {
     num: '05',
+    title: 'User acceptance',
+    who: 'Your team',
+    person: true,
+    icon: 'M9 11a3.500 3.500 0 1 0 0-7a3.500 3.500 0 0 0 0 7z M2.500 20c.600-3.500 3.200-5.500 6.500-5.500c1.400 0 2.700.400 3.700 1 M14.500 17.500l2.500 2.500l4.500-5',
+    text: 'Your users test it against their real work. Anything they find goes back through the loop.',
+    out: 'Your sign-off',
+  },
+  {
+    num: '06',
     title: 'Ship',
+    who: 'Engineer approves',
+    person: true,
+    icon: 'M12 16V4 M7 9l5-5 5 5 M4 20h16',
     text: 'CI/CD deployment with documentation generated alongside the code.',
+    out: 'Deployed, with documentation',
   },
 ];
 
@@ -37,8 +67,8 @@ const qualityPoints = [
     text: 'Our Oracle delivery standards are encoded as agent skills. The five-hundredth package looks like the first.',
   },
   {
-    title: 'Everything is reviewed twice',
-    text: 'An adversarial agent review plus a senior engineer review on every deliverable. Nothing ships on trust.',
+    title: 'Nothing ships until it passes',
+    text: 'Bugs found in testing are fixed until every requirement is met and every test passes. Then a senior engineer gives final approval.',
   },
   {
     title: 'Tests always exist',
@@ -72,7 +102,7 @@ const engagementPrinciples = [
 
 <BaseLayout
   title="The Software Factory: AI-Assisted Oracle Development"
-  description="The JMJ Software Factory: senior Oracle engineers directing AI coding agents to deliver EBS and Fusion ERP work ten times faster than hourly teams, billed in 30-minute increments with no minimum commitment."
+  description="The JMJ Software Factory: senior Oracle engineers directing AI coding agents to deliver EBS and Fusion ERP work much faster than hourly teams, billed in 30-minute increments with no minimum commitment."
   currentPath="/software-factory/"
 >
   <script is:inline>
@@ -92,7 +122,7 @@ const engagementPrinciples = [
         </h1>
         <p class="sf-hero-description">
           Senior Oracle engineers directing AI coding agents, on a factory line built
-          for E-Business Suite and Fusion Cloud ERP. Ten times faster than the
+          for E-Business Suite and Fusion Cloud ERP. Much faster than the
           40-hours-a-week model, and we bill in 30-minute increments with no
           minimum commitment.
         </p>
@@ -149,11 +179,13 @@ const engagementPrinciples = [
   <!-- What changed -->
   <section class="sf-changed">
     <div class="container sf-changed-inner">
-      <div class="sf-changed-copy" data-reveal>
+      <div class="sf-changed-head" data-reveal>
         <p class="sf-eyebrow">What changed</p>
         <h2 class="sf-title-left">The engine is new.<br />The factory is ours.</h2>
+      </div>
+      <div class="sf-changed-copy" data-reveal>
         <p>
-          AI coding agents like Claude Code and Codex are not autocomplete. They read
+          AI coding agents like Claude Code are not autocomplete. They read
           an entire codebase, plan a change, write the code, run the tests, and
           document what they did. One senior engineer can direct several of them in
           parallel.
@@ -164,20 +196,6 @@ const engagementPrinciples = [
           engine. The value is the factory built around it, and we have spent two
           years building ours.
         </p>
-      </div>
-      <div class="sf-terminal" data-reveal aria-hidden="true">
-        <div class="sf-terminal-bar">
-          <span class="dot"></span><span class="dot"></span><span class="dot"></span>
-          <span class="sf-terminal-title">factory-floor</span>
-        </div>
-        <div class="sf-terminal-body">
-          <p><span class="prompt">$</span> claude "build AP invoice interface per spec 042"</p>
-          <p class="out">14 files changed &#183; tests passing</p>
-          <p><span class="prompt">$</span> codex review --adversarial</p>
-          <p class="out">2 findings raised &#183; resolved &#183; re-verified</p>
-          <p><span class="prompt">$</span> git push</p>
-          <p class="out">CI green &#183; deployed to DEV &#183; docs updated</p>
-        </div>
       </div>
     </div>
   </section>
@@ -194,7 +212,7 @@ const engagementPrinciples = [
           <p class="sf-card-num">Foundation 1</p>
           <h3>Requirements, done by people who know Oracle</h3>
           <p>
-            When building becomes ten times faster, building the wrong thing becomes
+            When building becomes this fast, building the wrong thing becomes
             the dominant risk. Agents amplify whatever you feed them: feed them
             ambiguity and they produce the wrong thing at remarkable speed.
           </p>
@@ -229,7 +247,7 @@ const engagementPrinciples = [
     <div class="container">
       <div class="sf-section-header" data-reveal>
         <p class="sf-eyebrow">How it works</p>
-        <h2 class="sf-title">One work item, five stations</h2>
+        <h2 class="sf-title">Build, test, fix. Repeat until it passes.</h2>
       </div>
 
       <div class="sf-assembly" data-reveal>
@@ -242,22 +260,35 @@ const engagementPrinciples = [
         </div>
 
         <div class="sf-rail" aria-hidden="true">
-          <span class="sf-node" style="left: 10%"></span>
-          <span class="sf-node" style="left: 30%"></span>
-          <span class="sf-node" style="left: 50%"></span>
-          <span class="sf-node" style="left: 70%"></span>
-          <span class="sf-node" style="left: 90%"></span>
+          <span class="sf-node" style="left: 8.33%"></span>
+          <span class="sf-node" style="left: 25%"></span>
+          <span class="sf-node" style="left: 41.67%"></span>
+          <span class="sf-node" style="left: 58.33%"></span>
+          <span class="sf-node" style="left: 75%"></span>
+          <span class="sf-node" style="left: 91.67%"></span>
           <span class="sf-work-item"></span>
         </div>
 
         <ol class="sf-stations">
-          {stations.map((s) => (
-            <li class="sf-station">
-              <p class="sf-station-num">{s.num}</p>
-              <h3>{s.title}</h3>
-              <p class="sf-station-text">{s.text}</p>
-            </li>
-          ))}
+          <FactoryStation s={stations[0]} />
+          <li class="sf-loop">
+            <p class="sf-loop-label">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M20 12a8 8 0 1 1-2.300-5.600 M20 4v4h-4" />
+              </svg>
+              Repeat until every requirement is met and every test passes
+            </p>
+            <ol class="sf-loop-steps">
+              {stations.slice(1, 4).map((s) => <FactoryStation s={s} />)}
+            </ol>
+            <div class="sf-loop-return" aria-hidden="true"></div>
+            <p class="sf-loop-exits">
+              <span class="sf-loop-exit is-back">&#8593; Bugs found: fix and test again</span>
+              <span class="sf-loop-exit is-done">&#10003; All tests pass: on to your users &#8595;</span>
+            </p>
+          </li>
+          <FactoryStation s={stations[4]} />
+          <FactoryStation s={stations[5]} />
         </ol>
 
         <div class="sf-floor">
@@ -275,43 +306,23 @@ const engagementPrinciples = [
     </div>
   </section>
 
-  <!-- The math -->
+  <!-- The proof -->
   <section class="sf-math">
     <div class="container">
       <div class="sf-section-header" data-reveal>
-        <p class="sf-eyebrow">The math</p>
-        <h2 class="sf-title">The same work item, two ways</h2>
+        <p class="sf-eyebrow">The proof</p>
+        <h2 class="sf-title">Do not take our word for the speed</h2>
         <p class="sf-lede">
-          An illustrative scenario: a mid-size Fusion ERP integration or EBS extension
-          with a couple of forms and a workflow.
+          Any firm can draw a chart. A real comparison is worth more: give us one item
+          from your backlog, then set the outcome, the timeline and the invoice beside
+          your current arrangement.
         </p>
       </div>
-
-      <div class="sf-chart" data-reveal>
-        <div class="sf-chart-row">
-          <div class="sf-chart-label">
-            <p>Hourly offshore team</p>
-            <p class="sf-chart-sub">2-3 developers &#183; 40 hrs/week</p>
-          </div>
-          <div class="sf-chart-track">
-            <div class="sf-bar sf-bar-gray" style="--bar-w: 100%"></div>
-            <span class="sf-bar-value">&#8776; 26 weeks &#183; 1,500+ billed hours</span>
-          </div>
-        </div>
-        <div class="sf-chart-row">
-          <div class="sf-chart-label">
-            <p>JMJ Software Factory</p>
-            <p class="sf-chart-sub">senior-led &#183; agents in parallel</p>
-          </div>
-          <div class="sf-chart-track">
-            <div class="sf-bar sf-bar-accent" style="--bar-w: 11.5%"></div>
-            <span class="sf-bar-value">&#8776; 3 weeks &#183; 10&#215; faster</span>
-          </div>
-        </div>
-        <p class="sf-chart-note">
-          Illustrative timeline for a representative work item. Actual durations vary
-          with scope and environment access.
-        </p>
+      <div class="sf-proof-actions" data-reveal>
+        <a href="#benchmark" class="btn btn-primary">Try us on one backlog item</a>
+        <a href="/projects/ai-plant-statistics-apex-26/" class="sf-proof-link">
+          Or read a published example <span aria-hidden="true">→</span>
+        </a>
       </div>
     </div>
   </section>
@@ -373,8 +384,8 @@ const engagementPrinciples = [
           <p class="sf-stat-label">billing increments</p>
         </div>
         <div class="sf-stat">
-          <p class="sf-stat-value sf-stat-accent">10&#215;</p>
-          <p class="sf-stat-label">faster delivery</p>
+          <p class="sf-stat-value sf-stat-accent">1 item</p>
+          <p class="sf-stat-label">to benchmark us</p>
         </div>
         <div class="sf-stat">
           <p class="sf-stat-value">$0</p>
@@ -537,7 +548,7 @@ const engagementPrinciples = [
 
   .sf-changed-inner {
     display: grid;
-    gap: var(--space-10);
+    gap: var(--space-4);
     align-items: center;
   }
 
@@ -545,59 +556,6 @@ const engagementPrinciples = [
     color: var(--text-secondary);
     line-height: 1.7;
     margin-bottom: var(--space-4);
-  }
-
-  .sf-terminal {
-    background-color: var(--bg-code);
-    border: 1px solid var(--border-subtle);
-    border-radius: var(--radius-lg);
-    overflow: hidden;
-  }
-
-  .sf-terminal-bar {
-    display: flex;
-    align-items: center;
-    gap: var(--space-2);
-    padding: var(--space-3) var(--space-4);
-    background-color: var(--bg-elevated);
-    border-bottom: 1px solid var(--border-subtle);
-  }
-
-  .sf-terminal-bar .dot {
-    width: 10px;
-    height: 10px;
-    border-radius: 50%;
-    background-color: var(--border-subtle);
-  }
-
-  .sf-terminal-title {
-    font-family: var(--font-display);
-    font-size: var(--text-xs);
-    color: var(--text-muted);
-    margin-left: var(--space-2);
-  }
-
-  .sf-terminal-body {
-    padding: var(--space-5);
-    font-family: var(--font-code);
-    font-size: var(--text-sm);
-  }
-
-  .sf-terminal-body p {
-    margin-bottom: var(--space-2);
-    color: var(--text-primary);
-    line-height: 1.6;
-    overflow-wrap: break-word;
-  }
-
-  .sf-terminal-body .prompt {
-    color: var(--accent-primary);
-    margin-right: var(--space-2);
-  }
-
-  .sf-terminal-body .out {
-    color: var(--text-muted);
-    padding-left: var(--space-5);
   }
 
   /* ---------- Foundations ---------- */
@@ -694,7 +652,7 @@ const engagementPrinciples = [
   .sf-work-item {
     position: absolute;
     top: 50%;
-    left: 10%;
+    left: 8.33%;
     transform: translate(-50%, -50%);
     width: 14px;
     height: 14px;
@@ -705,48 +663,81 @@ const engagementPrinciples = [
   }
 
   @keyframes convey {
-    0%, 8%   { left: 10%; opacity: 1; }
-    18%, 28% { left: 30%; opacity: 1; }
-    38%, 48% { left: 50%; opacity: 1; }
-    58%, 68% { left: 70%; opacity: 1; }
-    78%, 90% { left: 90%; opacity: 1; }
-    95%      { left: 90%; opacity: 0; }
-    96%      { left: 10%; opacity: 0; }
-    100%     { left: 10%; opacity: 1; }
+    0%, 5%   { left: 8.33%; opacity: 1; }
+    11%, 17% { left: 25%; opacity: 1; }
+    23%, 29% { left: 41.67%; opacity: 1; }
+    35%, 41% { left: 58.33%; opacity: 1; }
+    47%, 53% { left: 41.67%; opacity: 1; }
+    62%, 70% { left: 75%; opacity: 1; }
+    79%, 90% { left: 91.67%; opacity: 1; }
+    95%      { left: 91.67%; opacity: 0; }
+    96%      { left: 8.33%; opacity: 0; }
+    100%     { left: 8.33%; opacity: 1; }
   }
 
-  .sf-stations {
+  .sf-stations,
+  .sf-loop-steps {
     list-style: none;
     padding: 0;
     display: grid;
     gap: var(--space-4);
+  }
+
+  .sf-stations {
     margin-bottom: var(--space-8);
   }
 
-  .sf-station {
-    background-color: var(--bg-secondary);
-    border: 1px solid var(--border-subtle);
-    border-radius: var(--radius-md);
-    padding: var(--space-5);
+  /* The build, test, fix loop */
+  .sf-loop {
+    border: 1px dashed var(--accent-primary);
+    border-radius: var(--radius-lg);
+    background-color: rgba(0, 212, 255, 0.04);
+    padding: var(--space-4);
   }
 
-  .sf-station-num {
+  .sf-loop-label {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    font-family: var(--font-display);
+    font-size: var(--text-sm);
+    color: var(--accent-primary);
+    margin-bottom: var(--space-4);
+  }
+
+  .sf-loop-label svg {
+    flex-shrink: 0;
+    animation: sf-spin 6s linear infinite;
+  }
+
+  @keyframes sf-spin {
+    to { transform: rotate(360deg); }
+  }
+
+  .sf-loop-return {
+    display: none;
+  }
+
+  .sf-loop-exits {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+    margin-top: var(--space-4);
+    padding-left: calc(44px + var(--space-4));
+  }
+
+  .sf-loop-exit {
     font-family: var(--font-display);
     font-size: var(--text-xs);
-    letter-spacing: 0.15em;
-    color: var(--accent-primary);
-    margin-bottom: var(--space-2);
-  }
-
-  .sf-station h3 {
-    font-size: var(--text-base);
-    margin-bottom: var(--space-2);
-  }
-
-  .sf-station-text {
-    font-size: var(--text-xs);
     color: var(--text-secondary);
-    line-height: 1.6;
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-sm);
+    padding: var(--space-1) var(--space-2);
+  }
+
+  .sf-loop-exit.is-done {
+    color: var(--accent-primary);
+    border-color: var(--accent-primary);
   }
 
   .sf-floor {
@@ -784,63 +775,22 @@ const engagementPrinciples = [
     background-color: var(--bg-secondary);
   }
 
-  .sf-chart {
-    max-width: 900px;
-    margin: 0 auto;
+  .sf-proof-actions {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-4);
   }
 
-  .sf-chart-row {
-    display: grid;
-    gap: var(--space-2);
-    margin-bottom: var(--space-8);
-  }
-
-  .sf-chart-label p {
-    font-size: var(--text-base);
-    color: var(--text-primary);
-  }
-
-  .sf-chart-sub {
-    font-size: var(--text-xs) !important;
-    color: var(--text-muted) !important;
-  }
-
-  .sf-chart-track {
-    position: relative;
-  }
-
-  .sf-bar {
-    height: 22px;
-    width: 0;
-    border-radius: 0 4px 4px 0;
-    transition: width 1.2s ease-out 0.2s;
-  }
-
-  .in-view .sf-bar,
-  :global(html:not(.sf-js)) .sf-bar {
-    width: var(--bar-w);
-  }
-
-  .sf-bar-gray {
-    background-color: var(--text-secondary);
-  }
-
-  .sf-bar-accent {
-    background-color: var(--accent-primary);
-    box-shadow: 0 0 16px rgba(0, 212, 255, 0.35);
-  }
-
-  .sf-bar-value {
-    display: block;
+  .sf-proof-link {
     font-family: var(--font-display);
     font-size: var(--text-sm);
-    color: var(--text-primary);
-    margin-top: var(--space-2);
+    color: var(--accent-primary);
+    text-decoration: none;
   }
 
-  .sf-chart-note {
-    font-size: var(--text-xs);
-    color: var(--text-muted);
+  .sf-proof-link:hover {
+    color: var(--accent-secondary);
   }
 
   /* ---------- Quality ---------- */
@@ -966,13 +916,9 @@ const engagementPrinciples = [
       transition: none;
     }
 
-    .sf-work-item {
+    .sf-work-item,
+    .sf-loop-label svg {
       animation: none;
-    }
-
-    .sf-bar {
-      transition: none;
-      width: var(--bar-w);
     }
   }
 
@@ -1005,16 +951,17 @@ const engagementPrinciples = [
       grid-template-columns: repeat(4, 1fr);
     }
 
-    .sf-chart-row {
-      grid-template-columns: 240px 1fr;
-      align-items: center;
+    .sf-proof-actions {
+      flex-direction: row;
+      justify-content: center;
       gap: var(--space-6);
     }
   }
 
   @media (min-width: 1024px) {
     .sf-changed-inner {
-      grid-template-columns: 1.1fr 0.9fr;
+      grid-template-columns: 0.9fr 1.1fr;
+      gap: var(--space-10);
     }
 
     .sf-rail {
@@ -1022,7 +969,53 @@ const engagementPrinciples = [
     }
 
     .sf-stations {
-      grid-template-columns: repeat(5, 1fr);
+      grid-template-columns: repeat(6, 1fr);
+      align-items: stretch;
+    }
+
+    .sf-loop {
+      grid-column: span 3;
+      display: flex;
+      flex-direction: column;
+      padding: var(--space-3);
+      margin: calc(-1 * var(--space-3)) calc(-1 * var(--space-2));
+    }
+
+    .sf-loop-exits {
+      display: none;
+    }
+
+    .sf-loop-label {
+      order: 3;
+      justify-content: center;
+      margin: var(--space-2) 0 0;
+    }
+
+    .sf-loop-steps {
+      grid-template-columns: repeat(3, 1fr);
+      flex: 1;
+    }
+
+    /* Return arrow from Fix back to Test */
+    .sf-loop-return {
+      display: block;
+      order: 2;
+      position: relative;
+      height: 18px;
+      margin: var(--space-2) 16.66% 0 50%;
+      border: 2px solid var(--accent-primary);
+      border-top: 0;
+      border-radius: 0 0 var(--radius-md) var(--radius-md);
+    }
+
+    .sf-loop-return::before {
+      content: '';
+      position: absolute;
+      left: -7px;
+      top: -4px;
+      border: 6px solid transparent;
+      border-top: 0;
+      border-bottom: 8px solid var(--accent-primary);
     }
   }
 </style>

@@ -53,7 +53,7 @@ For a boss, that means the same change control, audit trail and code review disc
 
 APEX has always been known for letting developers build useful, scalable applications in a short period of time. Once an application is text, an AI coding agent can read it and write it too. When we tested this on 26.1, the agent edited the source, ran the validator, read the errors and fixed them in a tight loop, and took us from a blank slate to a deployed, working application in a single focused effort.
 
-Your boss should hear the caveat as clearly as the promise. A raw agent with no preparation produces generic code that ignores your standards. The value comes from the process around it: a precise written specification, a repository that carries your conventions, automated checks, a second agent reviewing the first, and a senior engineer as the final gate before anything ships. The agents multiply experienced people. They do not replace their judgment. We describe that process in detail on our [Software Factory](/software-factory/) page.
+Your boss should hear the caveat as clearly as the promise. A raw agent with no preparation produces generic code that ignores your standards. The value comes from the process around it: a precise written specification, a repository that carries your conventions, automated tests that must pass, and a senior engineer as the final gate before anything ships. The agents multiply experienced people. They do not replace their judgment. We describe that process in detail on our [Software Factory](/software-factory/) page.
 
 ## An Integration Hub
 

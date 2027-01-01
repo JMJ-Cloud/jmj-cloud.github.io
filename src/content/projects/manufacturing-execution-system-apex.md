@@ -16,7 +16,6 @@ technologies:
   - "Oracle Fusion Cloud"
   - "Oracle Integration Cloud"
   - "GitHub"
-  - "Codex"
   - "Claude Code"
 industry: "Manufacturing"
 metrics:
@@ -43,7 +42,7 @@ flow:
 
 A steel processing manufacturer was replacing its legacy manufacturing execution system (MES) as part of a move to Oracle Fusion Cloud. The ERP would remain the system of record for items, inventory, work orders and cost, but operators on the shop floor needed their own purpose-built screens to schedule work, start and finish operations, split lots, record quality results and trace material from raw stock to finished goods.
 
-We are building that MES on Oracle APEX over Oracle Autonomous Database on OCI. The applications and every database object behind them live as readable source in a GitHub repository the client owns, and the work is delivered with AI coding agents (Codex and Claude Code) working under guardrails, with an engineer approving every deployment.
+We are building that MES on Oracle APEX over Oracle Autonomous Database on OCI. The applications and every database object behind them live as readable source in a GitHub repository the client owns, and the work is delivered with AI coding agents (Claude Code) working under guardrails, with an engineer approving every deployment.
 
 ## Business Challenge
 
@@ -147,7 +146,7 @@ This approach suits an MES build on the Oracle stack because it:
 
 - **Keeps ownership with the client:** The repository sits in the client's own GitHub organization, with full history
 - **Makes low-code readable:** APEXlang turns an APEX application into text files a developer or reviewer can read and diff
-- **Uses agents where they are strong:** Codex and Claude Code draft source, tests and documentation from the same shared instructions
+- **Uses agents where they are strong:** Claude Code drafts source, tests and documentation from the same shared instructions
 - **Keeps people in charge:** Agents cannot deploy without an engineer's approval, and new features are built in a development copy before they merge into the main application
 - **Integrates natively:** APEX, PL/SQL, scheduler jobs and staging tables all run inside the same Oracle database
 - **Leaves a trail:** Standards, change ledger, decision records and testing evidence are committed alongside the code
