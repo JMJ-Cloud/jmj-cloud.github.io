@@ -81,13 +81,15 @@ This setup is not overhead. It is a permanent asset. Every future work item move
 
 ## How a Work Item Moves Through the Factory
 
-![The JMJ Cloud Software Factory pipeline: requirements and specification, parallel agent build, then testing and bug fixing repeated until every test passes, then delivery, with senior Oracle engineers directing every station and the GitHub repository as the foundation](/images/blog/software-factory/factory-pipeline.svg)
+![The JMJ Cloud Software Factory pipeline: requirements and specification, parallel agent build, testing and bug fixing repeated until every test passes, user acceptance testing by your team, then delivery, with senior Oracle engineers directing every station and the GitHub repository as the foundation](/images/blog/software-factory/factory-pipeline.svg)
 
 With the spec written and the repository in place, delivery looks like this:
 
 **Agents build in parallel.** Multiple coding agents work the spec simultaneously. Through MCP connections to your development environment they see live database schemas and ERP REST APIs, so they verify their work against reality as they build, not in a test phase weeks later.
 
 **Build, test, fix, repeat.** Everything the agents build is tested against the specification. Bugs found in testing are fixed and the tests run again, until every requirement is met and every test passes. Tests are mandatory, not aspirational.
+
+**You test it before it ships.** Your users run user acceptance testing against their real work. Anything they find goes back through the same loop, and nothing moves to production without your sign-off.
 
 **A senior engineer is the final gate.** Nothing ships until an experienced Oracle engineer has reviewed and approved it. The agents multiply our engineers; they do not replace their judgment.
 

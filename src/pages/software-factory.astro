@@ -43,6 +43,15 @@ const stations = [
   },
   {
     num: '05',
+    title: 'User acceptance',
+    who: 'Your team',
+    person: true,
+    icon: 'M9 11a3.500 3.500 0 1 0 0-7a3.500 3.500 0 0 0 0 7z M2.500 20c.600-3.500 3.200-5.500 6.500-5.500c1.400 0 2.700.400 3.700 1 M14.500 17.500l2.500 2.500l4.500-5',
+    text: 'Your users test it against their real work. Anything they find goes back through the loop.',
+    out: 'Your sign-off',
+  },
+  {
+    num: '06',
     title: 'Ship',
     who: 'Engineer approves',
     person: true,
@@ -251,11 +260,12 @@ const engagementPrinciples = [
         </div>
 
         <div class="sf-rail" aria-hidden="true">
-          <span class="sf-node" style="left: 10%"></span>
-          <span class="sf-node" style="left: 30%"></span>
-          <span class="sf-node" style="left: 50%"></span>
-          <span class="sf-node" style="left: 70%"></span>
-          <span class="sf-node" style="left: 90%"></span>
+          <span class="sf-node" style="left: 8.33%"></span>
+          <span class="sf-node" style="left: 25%"></span>
+          <span class="sf-node" style="left: 41.67%"></span>
+          <span class="sf-node" style="left: 58.33%"></span>
+          <span class="sf-node" style="left: 75%"></span>
+          <span class="sf-node" style="left: 91.67%"></span>
           <span class="sf-work-item"></span>
         </div>
 
@@ -274,10 +284,11 @@ const engagementPrinciples = [
             <div class="sf-loop-return" aria-hidden="true"></div>
             <p class="sf-loop-exits">
               <span class="sf-loop-exit is-back">&#8593; Bugs found: fix and test again</span>
-              <span class="sf-loop-exit is-done">&#10003; All tests pass: on to Ship &#8595;</span>
+              <span class="sf-loop-exit is-done">&#10003; All tests pass: on to your users &#8595;</span>
             </p>
           </li>
           <FactoryStation s={stations[4]} />
+          <FactoryStation s={stations[5]} />
         </ol>
 
         <div class="sf-floor">
@@ -641,7 +652,7 @@ const engagementPrinciples = [
   .sf-work-item {
     position: absolute;
     top: 50%;
-    left: 10%;
+    left: 8.33%;
     transform: translate(-50%, -50%);
     width: 14px;
     height: 14px;
@@ -652,15 +663,16 @@ const engagementPrinciples = [
   }
 
   @keyframes convey {
-    0%, 6%   { left: 10%; opacity: 1; }
-    13%, 20% { left: 30%; opacity: 1; }
-    27%, 34% { left: 50%; opacity: 1; }
-    41%, 48% { left: 70%; opacity: 1; }
-    55%, 62% { left: 50%; opacity: 1; }
-    78%, 90% { left: 90%; opacity: 1; }
-    95%      { left: 90%; opacity: 0; }
-    96%      { left: 10%; opacity: 0; }
-    100%     { left: 10%; opacity: 1; }
+    0%, 5%   { left: 8.33%; opacity: 1; }
+    11%, 17% { left: 25%; opacity: 1; }
+    23%, 29% { left: 41.67%; opacity: 1; }
+    35%, 41% { left: 58.33%; opacity: 1; }
+    47%, 53% { left: 41.67%; opacity: 1; }
+    62%, 70% { left: 75%; opacity: 1; }
+    79%, 90% { left: 91.67%; opacity: 1; }
+    95%      { left: 91.67%; opacity: 0; }
+    96%      { left: 8.33%; opacity: 0; }
+    100%     { left: 8.33%; opacity: 1; }
   }
 
   .sf-stations,
@@ -957,7 +969,7 @@ const engagementPrinciples = [
     }
 
     .sf-stations {
-      grid-template-columns: repeat(5, 1fr);
+      grid-template-columns: repeat(6, 1fr);
       align-items: stretch;
     }
 
