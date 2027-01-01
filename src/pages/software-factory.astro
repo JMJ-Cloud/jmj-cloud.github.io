@@ -72,7 +72,7 @@ const engagementPrinciples = [
 
 <BaseLayout
   title="The Software Factory: AI-Assisted Oracle Development"
-  description="The JMJ Software Factory: senior Oracle engineers directing AI coding agents to deliver EBS and Fusion ERP work ten times faster than hourly teams, billed in 30-minute increments with no minimum commitment."
+  description="The JMJ Software Factory: senior Oracle engineers directing AI coding agents to deliver EBS and Fusion ERP work much faster than hourly teams, billed in 30-minute increments with no minimum commitment."
   currentPath="/software-factory/"
 >
   <script is:inline>
@@ -92,7 +92,7 @@ const engagementPrinciples = [
         </h1>
         <p class="sf-hero-description">
           Senior Oracle engineers directing AI coding agents, on a factory line built
-          for E-Business Suite and Fusion Cloud ERP. Ten times faster than the
+          for E-Business Suite and Fusion Cloud ERP. Much faster than the
           40-hours-a-week model, and we bill in 30-minute increments with no
           minimum commitment.
         </p>
@@ -194,7 +194,7 @@ const engagementPrinciples = [
           <p class="sf-card-num">Foundation 1</p>
           <h3>Requirements, done by people who know Oracle</h3>
           <p>
-            When building becomes ten times faster, building the wrong thing becomes
+            When building becomes this fast, building the wrong thing becomes
             the dominant risk. Agents amplify whatever you feed them: feed them
             ambiguity and they produce the wrong thing at remarkable speed.
           </p>
@@ -275,43 +275,23 @@ const engagementPrinciples = [
     </div>
   </section>
 
-  <!-- The math -->
+  <!-- The proof -->
   <section class="sf-math">
     <div class="container">
       <div class="sf-section-header" data-reveal>
-        <p class="sf-eyebrow">The math</p>
-        <h2 class="sf-title">The same work item, two ways</h2>
+        <p class="sf-eyebrow">The proof</p>
+        <h2 class="sf-title">Do not take our word for the speed</h2>
         <p class="sf-lede">
-          An illustrative scenario: a mid-size Fusion ERP integration or EBS extension
-          with a couple of forms and a workflow.
+          Any firm can draw a chart. A real comparison is worth more: give us one item
+          from your backlog, then set the outcome, the timeline and the invoice beside
+          your current arrangement.
         </p>
       </div>
-
-      <div class="sf-chart" data-reveal>
-        <div class="sf-chart-row">
-          <div class="sf-chart-label">
-            <p>Hourly offshore team</p>
-            <p class="sf-chart-sub">2-3 developers &#183; 40 hrs/week</p>
-          </div>
-          <div class="sf-chart-track">
-            <div class="sf-bar sf-bar-gray" style="--bar-w: 100%"></div>
-            <span class="sf-bar-value">&#8776; 26 weeks &#183; 1,500+ billed hours</span>
-          </div>
-        </div>
-        <div class="sf-chart-row">
-          <div class="sf-chart-label">
-            <p>JMJ Software Factory</p>
-            <p class="sf-chart-sub">senior-led &#183; agents in parallel</p>
-          </div>
-          <div class="sf-chart-track">
-            <div class="sf-bar sf-bar-accent" style="--bar-w: 11.5%"></div>
-            <span class="sf-bar-value">&#8776; 3 weeks &#183; 10&#215; faster</span>
-          </div>
-        </div>
-        <p class="sf-chart-note">
-          Illustrative timeline for a representative work item. Actual durations vary
-          with scope and environment access.
-        </p>
+      <div class="sf-proof-actions" data-reveal>
+        <a href="#benchmark" class="btn btn-primary">Try us on one backlog item</a>
+        <a href="/projects/ai-plant-statistics-apex-26/" class="sf-proof-link">
+          Or read a published example <span aria-hidden="true">→</span>
+        </a>
       </div>
     </div>
   </section>
@@ -373,8 +353,8 @@ const engagementPrinciples = [
           <p class="sf-stat-label">billing increments</p>
         </div>
         <div class="sf-stat">
-          <p class="sf-stat-value sf-stat-accent">10&#215;</p>
-          <p class="sf-stat-label">faster delivery</p>
+          <p class="sf-stat-value sf-stat-accent">1 item</p>
+          <p class="sf-stat-label">to benchmark us</p>
         </div>
         <div class="sf-stat">
           <p class="sf-stat-value">$0</p>
@@ -784,63 +764,22 @@ const engagementPrinciples = [
     background-color: var(--bg-secondary);
   }
 
-  .sf-chart {
-    max-width: 900px;
-    margin: 0 auto;
+  .sf-proof-actions {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-4);
   }
 
-  .sf-chart-row {
-    display: grid;
-    gap: var(--space-2);
-    margin-bottom: var(--space-8);
-  }
-
-  .sf-chart-label p {
-    font-size: var(--text-base);
-    color: var(--text-primary);
-  }
-
-  .sf-chart-sub {
-    font-size: var(--text-xs) !important;
-    color: var(--text-muted) !important;
-  }
-
-  .sf-chart-track {
-    position: relative;
-  }
-
-  .sf-bar {
-    height: 22px;
-    width: 0;
-    border-radius: 0 4px 4px 0;
-    transition: width 1.2s ease-out 0.2s;
-  }
-
-  .in-view .sf-bar,
-  :global(html:not(.sf-js)) .sf-bar {
-    width: var(--bar-w);
-  }
-
-  .sf-bar-gray {
-    background-color: var(--text-secondary);
-  }
-
-  .sf-bar-accent {
-    background-color: var(--accent-primary);
-    box-shadow: 0 0 16px rgba(0, 212, 255, 0.35);
-  }
-
-  .sf-bar-value {
-    display: block;
+  .sf-proof-link {
     font-family: var(--font-display);
     font-size: var(--text-sm);
-    color: var(--text-primary);
-    margin-top: var(--space-2);
+    color: var(--accent-primary);
+    text-decoration: none;
   }
 
-  .sf-chart-note {
-    font-size: var(--text-xs);
-    color: var(--text-muted);
+  .sf-proof-link:hover {
+    color: var(--accent-secondary);
   }
 
   /* ---------- Quality ---------- */
@@ -969,11 +908,6 @@ const engagementPrinciples = [
     .sf-work-item {
       animation: none;
     }
-
-    .sf-bar {
-      transition: none;
-      width: var(--bar-w);
-    }
   }
 
   /* ---------- Responsive ---------- */
@@ -1005,9 +939,9 @@ const engagementPrinciples = [
       grid-template-columns: repeat(4, 1fr);
     }
 
-    .sf-chart-row {
-      grid-template-columns: 240px 1fr;
-      align-items: center;
+    .sf-proof-actions {
+      flex-direction: row;
+      justify-content: center;
       gap: var(--space-6);
     }
   }
