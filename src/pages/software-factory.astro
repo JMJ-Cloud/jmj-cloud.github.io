@@ -51,14 +51,6 @@ const stations = [
   },
 ];
 
-// Who does what on a single work item, shown beside "What changed"
-const ticketSteps = [
-  { who: 'Senior engineer', person: true, what: 'Writes the specification and agrees it with you' },
-  { who: 'Claude Code', person: false, what: 'Builds it and runs the tests' },
-  { who: 'Second Claude review', person: false, what: 'Checks every line the first one wrote' },
-  { who: 'Senior engineer', person: true, what: 'Reviews, approves and deploys, with documentation' },
-];
-
 const qualityPoints = [
   {
     title: 'Standards enforced by construction',
@@ -177,9 +169,11 @@ const engagementPrinciples = [
   <!-- What changed -->
   <section class="sf-changed">
     <div class="container sf-changed-inner">
-      <div class="sf-changed-copy" data-reveal>
+      <div class="sf-changed-head" data-reveal>
         <p class="sf-eyebrow">What changed</p>
         <h2 class="sf-title-left">The engine is new.<br />The factory is ours.</h2>
+      </div>
+      <div class="sf-changed-copy" data-reveal>
         <p>
           AI coding agents like Claude Code are not autocomplete. They read
           an entire codebase, plan a change, write the code, run the tests, and
@@ -192,18 +186,6 @@ const engagementPrinciples = [
           engine. The value is the factory built around it, and we have spent two
           years building ours.
         </p>
-      </div>
-      <div class="sf-ticket" data-reveal>
-        <p class="sf-ticket-title">One work item, start to finish</p>
-        <ol class="sf-ticket-steps">
-          {ticketSteps.map((step) => (
-            <li class="sf-ticket-step">
-              <span class={`sf-ticket-who ${step.person ? 'is-person' : ''}`}>{step.who}</span>
-              <span class="sf-ticket-what">{step.what}</span>
-            </li>
-          ))}
-        </ol>
-        <p class="sf-ticket-note">People decide. Claude does the typing.</p>
       </div>
     </div>
   </section>
@@ -554,7 +536,7 @@ const engagementPrinciples = [
 
   .sf-changed-inner {
     display: grid;
-    gap: var(--space-10);
+    gap: var(--space-4);
     align-items: center;
   }
 
@@ -562,65 +544,6 @@ const engagementPrinciples = [
     color: var(--text-secondary);
     line-height: 1.7;
     margin-bottom: var(--space-4);
-  }
-
-  .sf-ticket {
-    background-color: var(--bg-secondary);
-    border: 1px solid var(--border-subtle);
-    border-radius: var(--radius-lg);
-    padding: var(--space-6);
-  }
-
-  .sf-ticket-title {
-    font-family: var(--font-display);
-    font-size: var(--text-xs);
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    color: var(--text-secondary);
-    margin-bottom: var(--space-4);
-  }
-
-  .sf-ticket-steps {
-    list-style: none;
-    margin: 0;
-    padding: 0;
-    display: grid;
-    gap: var(--space-3);
-  }
-
-  .sf-ticket-step {
-    display: grid;
-    gap: var(--space-1);
-    padding: var(--space-3) var(--space-4);
-    background-color: var(--bg-elevated);
-    border-left: 3px solid var(--accent-primary);
-    border-radius: var(--radius-md);
-  }
-
-  .sf-ticket-who {
-    font-family: var(--font-display);
-    font-size: var(--text-sm);
-    color: var(--accent-primary);
-  }
-
-  .sf-ticket-who.is-person {
-    color: var(--text-primary);
-  }
-
-  .sf-ticket-step:has(.is-person) {
-    border-left-color: var(--text-primary);
-  }
-
-  .sf-ticket-what {
-    font-size: var(--text-sm);
-    color: var(--text-secondary);
-    line-height: 1.5;
-  }
-
-  .sf-ticket-note {
-    margin-top: var(--space-4);
-    font-size: var(--text-sm);
-    color: var(--text-secondary);
   }
 
   /* ---------- Foundations ---------- */
@@ -1084,7 +1007,8 @@ const engagementPrinciples = [
 
   @media (min-width: 1024px) {
     .sf-changed-inner {
-      grid-template-columns: 1.1fr 0.9fr;
+      grid-template-columns: 0.9fr 1.1fr;
+      gap: var(--space-10);
     }
 
     .sf-rail {
